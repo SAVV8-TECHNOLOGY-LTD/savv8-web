@@ -5,18 +5,18 @@ import { ArrowLeft, Shield, Lock, Eye, Database, UserCheck, Mail, AlertCircle } 
 
 const PrivacyPolicy = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eaffc7] via-white to-[#d7ff94] py-20 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#E6FFF2] via-white to-[#4DF09E] py-20 px-4">
       <div className="container mx-auto max-w-4xl">
         {/* Header */}
         <div className="mb-8">
           <Link to="/">
-            <Button variant="ghost" className="mb-4 hover:bg-[#c4ff61]/20">
+            <Button variant="ghost" className="mb-4 hover:bg-[#1CE783]/20">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Home
             </Button>
           </Link>
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#b1ff2e] to-[#c4ff61] flex items-center justify-center">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#17c972] to-[#1CE783] flex items-center justify-center">
               <Shield className="w-8 h-8 text-black" />
             </div>
             <div>
@@ -29,7 +29,7 @@ const PrivacyPolicy = () => {
         </div>
 
         {/* Introduction */}
-        <Card className="mb-8 border-[#c4ff61]/20">
+        <Card className="mb-8 border-[#1CE783]/20">
           <CardContent className="p-6">
             <p className="text-gray-700">
               At Savv8, we take your privacy seriously. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you use our Service. Please read this privacy policy carefully. If you do not agree with the terms of this privacy policy, please do not access the Service.
@@ -41,10 +41,10 @@ const PrivacyPolicy = () => {
         <div className="space-y-8">
           {/* Section 1 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <Database className="w-6 h-6 text-[#b1ff2e]" />
+                  <Database className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     1. Information We Collect
                   </h2>
@@ -84,10 +84,10 @@ const PrivacyPolicy = () => {
 
           {/* Section 2 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <Eye className="w-6 h-6 text-[#b1ff2e]" />
+                  <Eye className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     2. How We Use Your Information
                   </h2>
@@ -113,10 +113,10 @@ const PrivacyPolicy = () => {
 
           {/* Section 3 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <Lock className="w-6 h-6 text-[#b1ff2e]" />
+                  <Lock className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     3. How We Share Your Information
                   </h2>
@@ -164,10 +164,10 @@ const PrivacyPolicy = () => {
 
           {/* Section 4 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <Lock className="w-6 h-6 text-[#b1ff2e]" />
+                  <Lock className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     4. Data Security
                   </h2>
@@ -194,10 +194,10 @@ const PrivacyPolicy = () => {
 
           {/* Section 5 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <UserCheck className="w-6 h-6 text-[#b1ff2e]" />
+                  <UserCheck className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     5. Your Privacy Rights
                   </h2>
@@ -223,7 +223,7 @@ const PrivacyPolicy = () => {
 
           {/* Section 6 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   6. Cookies and Tracking Technologies
@@ -240,7 +240,7 @@ const PrivacyPolicy = () => {
                     You can control cookies through your browser settings. However, disabling cookies may affect your ability to use certain features of the Service.
                   </p>
                   <p className="mt-4">
-                    For more information, please see our <Link to="/cookie-policy" className="text-[#b1ff2e] hover:underline">Cookie Policy</Link>.
+                    For more information, please see our <Link to="/cookie-policy" className="text-[#17c972] hover:underline">Cookie Policy</Link>.
                   </p>
                 </div>
               </CardContent>
@@ -249,7 +249,7 @@ const PrivacyPolicy = () => {
 
           {/* Section 7 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   7. Children's Privacy
@@ -265,7 +265,7 @@ const PrivacyPolicy = () => {
 
           {/* Section 8 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   8. International Data Transfers
@@ -284,7 +284,7 @@ const PrivacyPolicy = () => {
 
           {/* Section 9 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   9. Data Retention
@@ -303,7 +303,7 @@ const PrivacyPolicy = () => {
 
           {/* Section 10 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   10. Changes to This Privacy Policy
@@ -322,10 +322,10 @@ const PrivacyPolicy = () => {
 
           {/* Contact Section */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <Mail className="w-6 h-6 text-[#b1ff2e]" />
+                  <Mail className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     11. Contact Us
                   </h2>
@@ -345,9 +345,9 @@ const PrivacyPolicy = () => {
 
         {/* Footer CTA */}
         <div className="mt-12 text-center">
-          <Card className="border-[#c4ff61]/20 bg-gradient-to-br from-[#eaffc7] to-[#d7ff94]">
+          <Card className="border-[#1CE783]/20 bg-gradient-to-br from-[#E6FFF2] to-[#4DF09E]">
             <CardContent className="p-8">
-              <Shield className="w-12 h-12 mx-auto mb-4 text-[#b1ff2e]" />
+              <Shield className="w-12 h-12 mx-auto mb-4 text-[#17c972]" />
               <h3 className="text-2xl font-bold text-black mb-2">
                 Your Privacy is Protected
               </h3>
@@ -355,7 +355,7 @@ const PrivacyPolicy = () => {
                 We're committed to keeping your data safe and respecting your privacy rights.
               </p>
               <Link to="/">
-                <Button className="bg-[#c4ff61] hover:bg-[#b1ff2e] text-black font-semibold">
+                <Button className="bg-[#1CE783] hover:bg-[#17c972] text-black font-semibold">
                   Return to Home
                 </Button>
               </Link>

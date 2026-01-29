@@ -8,95 +8,94 @@ All colors MUST be HSL.
 
 @layer base {
   :root {
-    /* Savv8 Brand Colors - Lime Green & Black Palette */
-    /* Primary: #c4ff61 (Lime Green) - HSL: 81, 100%, 69% */
-    /* Black: #000000 - HSL: 0, 0%, 0% */
-    /* Light Lime: #d7ff94 - HSL: 81, 100%, 79% */
-    /* Bright Lime: #b1ff2e - HSL: 81, 100%, 59% */
-    /* Dark Gray: #1a1a1a - HSL: 0, 0%, 10% */
-    /* Pale Lime: #eaffc7 - HSL: 81, 100%, 89% */
+    /* Savv8 Brand Colors - Malachite Green & Woodsmoke Palette */
+    /* Primary: #1CE783 (Malachite) - HSL: 150, 81%, 51% */
+    /* White: #FFFFFF - HSL: 0, 0%, 100% */
+    /* Woodsmoke: #040405 - HSL: 240, 11%, 2% */
+    /* Light Malachite: #4DF09E */
+    /* Dark Malachite: #17c972 */
     
     --background: 0 0% 100%;
-    --foreground: 0 0% 0%;
+    --foreground: 240 11% 2%;
 
     --card: 0 0% 100%;
-    --card-foreground: 0 0% 0%;
+    --card-foreground: 240 11% 2%;
 
     --popover: 0 0% 100%;
-    --popover-foreground: 0 0% 0%;
+    --popover-foreground: 240 11% 2%;
 
-    /* Primary: Lime Green - Energy & Savings */
-    --primary: 81 100% 69%;
-    --primary-foreground: 0 0% 0%;
+    /* Primary: Malachite Green - Energy & Savings */
+    --primary: 150 81% 51%;
+    --primary-foreground: 240 11% 2%;
 
-    /* Secondary: Pale Lime */
-    --secondary: 81 100% 89%;
-    --secondary-foreground: 0 0% 10%;
+    /* Secondary: Light green tint */
+    --secondary: 150 100% 95%;
+    --secondary-foreground: 240 11% 2%;
 
     /* Muted: Light backgrounds */
-    --muted: 81 100% 95%;
+    --muted: 150 30% 96%;
     --muted-foreground: 0 0% 40%;
 
-    /* Accent: Bright Lime - Highlights */
-    --accent: 81 100% 59%;
-    --accent-foreground: 0 0% 0%;
+    /* Accent: Light Malachite - Highlights */
+    --accent: 150 81% 62%;
+    --accent-foreground: 240 11% 2%;
 
     --destructive: 0 84.2% 60.2%;
     --destructive-foreground: 0 0% 100%;
 
     --border: 0 0% 90%;
     --input: 0 0% 95%;
-    --ring: 81 100% 59%;
+    --ring: 150 81% 51%;
 
     --radius: 0.75rem;
     
-    /* Custom Savv8 Design Tokens - Lime Green Gradients */
-    --gradient-primary: linear-gradient(135deg, hsl(81, 100%, 59%) 0%, hsl(81, 100%, 69%) 100%);
-    --gradient-accent: linear-gradient(135deg, hsl(81, 100%, 69%) 0%, hsl(81, 100%, 79%) 100%);
-    --gradient-hero: linear-gradient(135deg, hsl(81, 100%, 59%) 0%, hsl(81, 100%, 69%) 50%, hsl(81, 100%, 79%) 100%);
-    --gradient-dark: linear-gradient(135deg, hsl(0, 0%, 10%) 0%, hsl(0, 0%, 0%) 100%);
-    --gradient-success: linear-gradient(135deg, hsl(81, 100%, 59%) 0%, hsl(81, 100%, 69%) 100%);
+    /* Custom Savv8 Design Tokens - Malachite Green Gradients */
+    --gradient-primary: linear-gradient(135deg, #17c972 0%, #1CE783 100%);
+    --gradient-accent: linear-gradient(135deg, #1CE783 0%, #4DF09E 100%);
+    --gradient-hero: linear-gradient(135deg, #17c972 0%, #1CE783 50%, #4DF09E 100%);
+    --gradient-dark: linear-gradient(135deg, #040405 0%, #1a1a1a 100%);
+    --gradient-success: linear-gradient(135deg, #17c972 0%, #1CE783 100%);
     
     /* Enhanced Shadows with Brand Colors */
-    --shadow-sm: 0 2px 8px hsl(81 100% 59% / 0.08);
-    --shadow-md: 0 4px 16px hsl(81 100% 59% / 0.12);
-    --shadow-lg: 0 8px 32px hsl(81 100% 59% / 0.16);
-    --shadow-glow: 0 0 40px hsl(81 100% 59% / 0.35), 0 0 80px hsl(81 100% 69% / 0.2);
-    --shadow-accent: 0 8px 32px hsl(81 100% 59% / 0.25);
+    --shadow-sm: 0 2px 8px hsl(150 81% 51% / 0.08);
+    --shadow-md: 0 4px 16px hsl(150 81% 51% / 0.12);
+    --shadow-lg: 0 8px 32px hsl(150 81% 51% / 0.16);
+    --shadow-glow: 0 0 40px hsl(150 81% 51% / 0.35), 0 0 80px hsl(150 81% 62% / 0.2);
+    --shadow-accent: 0 8px 32px hsl(150 81% 51% / 0.25);
     
     --transition-smooth: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
 
     --sidebar-background: 0 0% 98%;
 
-    --sidebar-foreground: 0 0% 0%;
+    --sidebar-foreground: 240 11% 2%;
 
-    --sidebar-primary: 0 0% 10%;
+    --sidebar-primary: 240 11% 2%;
 
-    --sidebar-primary-foreground: 81 100% 69%;
+    --sidebar-primary-foreground: 150 81% 51%;
 
-    --sidebar-accent: 81 100% 95%;
+    --sidebar-accent: 150 30% 96%;
 
-    --sidebar-accent-foreground: 0 0% 10%;
+    --sidebar-accent-foreground: 240 11% 2%;
 
     --sidebar-border: 0 0% 91%;
 
-    --sidebar-ring: 81 100% 59%;
+    --sidebar-ring: 150 81% 51%;
   }
 
   .dark {
-    /* Dark Mode - Savv8 Brand Colors (Black & Lime) */
-    --background: 0 0% 10%;
-    --foreground: 81 100% 89%;
+    /* Dark Mode - Savv8 Brand Colors (Woodsmoke & Malachite) */
+    --background: 240 11% 2%;
+    --foreground: 150 30% 90%;
 
-    --card: 0 0% 5%;
-    --card-foreground: 81 100% 89%;
+    --card: 240 11% 4%;
+    --card-foreground: 150 30% 90%;
 
-    --popover: 0 0% 5%;
-    --popover-foreground: 81 100% 89%;
+    --popover: 240 11% 4%;
+    --popover-foreground: 150 30% 90%;
 
-    /* Primary: Lime Green (brighter for dark mode) */
-    --primary: 81 100% 69%;
-    --primary-foreground: 0 0% 0%;
+    /* Primary: Malachite Green (brighter for dark mode) */
+    --primary: 150 81% 51%;
+    --primary-foreground: 240 11% 2%;
 
     --secondary: 0 0% 15%;
     --secondary-foreground: 81 100% 79%;

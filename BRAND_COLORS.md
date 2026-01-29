@@ -1,123 +1,143 @@
 # Savv8 Brand Colors Guide
 
-## 🎨 Color Palette
+## 🎨 Color Palette - Malachite Green Design System
 
 ### Primary Colors
 
-#### **Electric Purple** - Innovation & AI
-- **HSL**: `270° 85% 60%`
-- **RGB**: `rgb(153, 38, 242)`
-- **Hex**: `#9926F2`
-- **Usage**: Primary CTAs, headlines, AI-related features, brand identity
-- **Represents**: Innovation, technology, intelligence, premium experience
+#### **Malachite Green** - Energy & Savings
+- **HSL**: `150° 81% 51%`
+- **RGB**: `rgb(28, 231, 131)`
+- **Hex**: `#1CE783`
+- **Usage**: Primary CTAs, headlines, success states, brand identity, focus rings
+- **Represents**: Growth, prosperity, savings, freshness, energy
 
-#### **Vibrant Teal** - Savings & Growth
-- **HSL**: `180° 85% 55%`
-- **RGB**: `rgb(21, 230, 230)`
-- **Hex**: `#15E6E6`
-- **Usage**: Accent elements, savings highlights, success states, interactive elements
-- **Represents**: Money saved, financial growth, trust, freshness
+#### **White** - Clean & Modern
+- **HSL**: `0° 0% 100%`
+- **RGB**: `rgb(255, 255, 255)`
+- **Hex**: `#FFFFFF`
+- **Usage**: Backgrounds, cards, text on dark surfaces
+- **Represents**: Cleanliness, trust, modernity, simplicity
+
+#### **Woodsmoke** - Professional Dark
+- **HSL**: `240° 11% 2%`
+- **RGB**: `rgb(4, 4, 5)`
+- **Hex**: `#040405`
+- **Usage**: Primary text, text on green/white, dark mode backgrounds
+- **Represents**: Professionalism, elegance, strong contrast, premium
 
 ### Secondary Colors
 
-#### **Soft Lavender** - Background Accent
-- **HSL**: `260° 60% 95%`
+#### **Dark Malachite** - Hover States
+- **HSL**: `150° 81% 44%`
+- **Hex**: `#17c972`
+- **Usage**: Hover states, gradient endpoints, pressed states
+
+#### **Light Malachite** - Accents
+- **HSL**: `150° 81% 62%`
+- **Hex**: `#4DF09E`
+- **Usage**: Gradients, accent highlights, lighter elements
+
+#### **Very Light Green Tint** - Subtle Backgrounds
+- **HSL**: `150° 100% 95%`
+- **Hex**: `#E6FFF2`
 - **Usage**: Section backgrounds, cards, subtle highlights
-
-#### **Deep Charcoal** - Text
-- **HSL**: `240° 15% 15%`
-- **Usage**: Primary text, headings (light mode)
-
-#### **Neutral Gray-Blue** - Supporting
-- **HSL**: `240° 20% 94%`
-- **Usage**: Muted backgrounds, borders, input fields
 
 ### Gradient Combinations
 
-#### **Primary Gradient** - Purple Flow
+#### **Primary Gradient** - Malachite Flow
 ```css
-background: linear-gradient(135deg, hsl(270, 85%, 60%) 0%, hsl(260, 90%, 65%) 100%);
+background: linear-gradient(135deg, #17c972 0%, #1CE783 100%);
 ```
-- Used for: Primary buttons, hero backgrounds, premium features
+- Used for: Primary buttons, hero backgrounds, key features
 
-#### **Accent Gradient** - Teal Wave
+#### **Accent Gradient** - Light Malachite Wave
 ```css
-background: linear-gradient(135deg, hsl(180, 85%, 55%) 0%, hsl(195, 90%, 60%) 100%);
+background: linear-gradient(135deg, #1CE783 0%, #4DF09E 100%);
 ```
 - Used for: Accent highlights, savings indicators, success messages
 
-#### **Hero Gradient** - Full Spectrum
+#### **Hero Gradient** - Full Spectrum Green
 ```css
-background: linear-gradient(135deg, hsl(270, 85%, 55%) 0%, hsl(260, 80%, 50%) 50%, hsl(240, 75%, 45%) 100%);
+background: linear-gradient(135deg, #17c972 0%, #1CE783 50%, #4DF09E 100%);
 ```
 - Used for: Hero sections, full-screen backgrounds
 
-#### **Coral Gradient** - Warm Accent
+#### **Dark Gradient** - Woodsmoke Depth
 ```css
-background: linear-gradient(135deg, hsl(340, 90%, 65%) 0%, hsl(20, 90%, 60%) 100%);
+background: linear-gradient(135deg, #040405 0%, #1a1a1a 100%);
 ```
-- Used for: Special promotions, hot deals, urgent CTAs
-
-#### **Success Gradient** - Green Achievement
-```css
-background: linear-gradient(135deg, hsl(160, 85%, 55%) 0%, hsl(140, 80%, 50%) 100%);
-```
-- Used for: Completed actions, savings achieved, positive feedback
-
-## 🎯 Usage Guidelines
-
-### Primary Button
-- Background: Purple to Teal gradient
-- Text: White
-- Hover: Slightly reduced opacity with scale
-- Shadow: Brand glow effect
-
-### Accent Button (Hero)
-- Background: Teal to Purple gradient
-- Text: White
-- Hover: Glow shadow with scale increase
-- Best for: Main CTAs, waitlist signup
-
-### Text Gradients
-Use for emphasis on key phrases:
-- `.text-gradient-brand` - Purple gradient
-- `.text-gradient-teal` - Teal gradient
-
-### Shadows
-- **Brand Shadow**: Purple glow with teal undertones
-- **Accent Shadow**: Teal-focused glow
-- Use sparingly for key elements to maintain hierarchy
-
-## 🌓 Dark Mode Adaptations
-
-All colors have dark mode variants that:
-- Increase luminosity for primary colors
-- Reduce background brightness
-- Maintain brand identity while ensuring accessibility
-- Enhance glow effects for premium feel
-
-## ♿ Accessibility
-
-- All text colors meet WCAG AA standards for contrast
-- Interactive elements have clear hover/focus states
-- Color is never the only indicator of information
-- Gradient text includes fallback solid colors
-
-## 💡 Brand Personality
-
-**Electric Purple + Vibrant Teal** represents:
-- 🤖 AI-powered intelligence
-- 💰 Financial savings and growth
-- ✨ Premium, modern experience
-- 🔒 Trust and security
-- 🚀 Innovation and forward-thinking
-
-This color combination is:
-- Distinctive in the fintech/savings space
-- Energetic yet trustworthy
-- Modern and tech-forward
-- Memorable and scalable across platforms
+- Used for: Dark sections, footer, dark mode elements
 
 ---
 
-*Generated for Savv8 - AI-Powered Personalized Discount Platform*
+## 📱 Usage in Mobile App (React Native)
+
+Import colors from constants:
+```typescript
+import { Colors, Gradients } from '../constants';
+
+// Usage
+backgroundColor: Colors.primary     // #1CE783
+color: Colors.foreground           // #040405
+borderColor: Colors.primaryDark    // #17c972
+```
+
+---
+
+## 🌐 Usage in Web App (Tailwind CSS)
+
+### Via CSS Variables
+```css
+--primary: 150 81% 51%;           /* Malachite green */
+--primary-foreground: 240 11% 2%; /* Woodsmoke text */
+```
+
+### Via Tailwind Classes
+```jsx
+<button className="bg-primary text-primary-foreground">Save</button>
+<div className="text-primary">Malachite text</div>
+<div className="border-primary">Malachite border</div>
+```
+
+### Direct Hex Values
+```jsx
+<div className="bg-[#1CE783]">Malachite background</div>
+<div className="hover:bg-[#17c972]">Hover dark malachite</div>
+<div className="border-[#1CE783]/20">Semi-transparent border</div>
+```
+
+---
+
+## 🎭 Shadow Effects
+
+Brand-colored shadows for depth and glow:
+```css
+--shadow-sm: 0 2px 8px hsl(150 81% 51% / 0.08);
+--shadow-md: 0 4px 16px hsl(150 81% 51% / 0.12);
+--shadow-lg: 0 8px 32px hsl(150 81% 51% / 0.16);
+--shadow-glow: 0 0 40px hsl(150 81% 51% / 0.35), 0 0 80px hsl(150 81% 62% / 0.2);
+--shadow-accent: 0 8px 32px hsl(150 81% 51% / 0.25);
+```
+
+---
+
+## 🧠 Color Psychology
+
+| Color | Meaning | Application |
+|-------|---------|-------------|
+| **Malachite Green** | Growth, prosperity, savings | Money-saving features, CTAs, success |
+| **White** | Cleanliness, trust, simplicity | Backgrounds, content areas |
+| **Woodsmoke** | Professionalism, elegance | Text, dark elements |
+
+---
+
+## ✅ Quick Reference
+
+| Element | Light Mode | Dark Mode |
+|---------|------------|-----------|
+| Background | `#FFFFFF` | `#040405` |
+| Text | `#040405` | Light green tint |
+| Primary Button | `#1CE783` | `#1CE783` |
+| Button Hover | `#17c972` | `#17c972` |
+| Accent | `#4DF09E` | `#4DF09E` |
+| Borders | `#e5e5e5` | Dark gray |

@@ -1,7 +1,6 @@
 import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
-import { Badge } from "@/components/ui/badge";
-import { Menu, X, Search, Heart, User } from "lucide-react";
+import { Menu, X, Apple, Play } from "lucide-react";
 import { useNavigate, useLocation, Link } from "react-router-dom";
 import savv8Logo from "@/assets/savv8_logo.png";
 
@@ -10,6 +9,9 @@ const Navbar = () => {
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const navigate = useNavigate();
   const location = useLocation();
+
+  const appStoreUrl = "#"; // Replace with actual App Store URL
+  const playStoreUrl = "#"; // Replace with actual Play Store URL
 
   useEffect(() => {
     const handleScroll = () => {
@@ -25,10 +27,7 @@ const Navbar = () => {
   };
 
   const navItems = [
-    //{ label: "Home", path: "/" },
-    //{ label: "Offers", path: "/offers" },
-   // { label: "Categories", path: "/offers?tab=categories" },
-   // { label: "Brands", path: "/offers?tab=brands" },
+    { label: "About", path: "/about" },
   ];
 
   return (
@@ -55,8 +54,8 @@ const Navbar = () => {
                 to={item.path}
                 className={`font-medium transition-colors px-3 py-2 rounded-lg ${
                   location.pathname === item.path
-                    ? "text-black bg-[#c4ff61]" 
-                    : "text-gray-700 hover:text-black hover:bg-[#eaffc7]"
+                    ? "text-black bg-[#1CE783]" 
+                    : "text-gray-700 hover:text-black hover:bg-[#E6FFF2]"
                 }`}
               >
                 {item.label}
@@ -64,35 +63,26 @@ const Navbar = () => {
             ))}
           </div>
 
-          {/* Desktop Actions */}
+          {/* Desktop Actions - Download Buttons */}
           <div className="hidden md:flex items-center gap-3">
-            {/*  <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-full hover:bg-[#eaffc7]"
-            >
-              <Search className="w-5 h-5 text-gray-600" />
-            </Button>
-           <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-full hover:bg-[#eaffc7] relative"
-            >
-              <Heart className="w-5 h-5 text-gray-600" />
-              <Badge className="absolute -top-1 -right-1 bg-red-500 text-white border-0 w-5 h-5 flex items-center justify-center p-0 text-[10px]">
-                3
-              </Badge>
-            </Button> 
-            <Button
-              variant="ghost"
-              size="icon"
-              className="rounded-full hover:bg-[#eaffc7]"
-            >
-              <User className="w-5 h-5 text-gray-600" />
-            </Button>
-            <Button className="bg-[#c4ff61] hover:bg-[#b1ff2e] text-black font-semibold rounded-full px-6">
-              Get Started
-            </Button> */}
+            <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">
+              <Button
+                size="sm"
+                className="bg-black hover:bg-gray-800 text-white font-medium rounded-full px-4"
+              >
+                <Apple className="w-4 h-4 mr-2" />
+                App Store
+              </Button>
+            </a>
+            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer">
+              <Button
+                size="sm"
+                className="bg-[#1CE783] hover:bg-[#17c972] text-black font-medium rounded-full px-4"
+              >
+                <Play className="w-4 h-4 mr-2" />
+                Google Play
+              </Button>
+            </a>
           </div>
 
           {/* Mobile Menu Button */}
@@ -115,28 +105,32 @@ const Navbar = () => {
                   onClick={() => setIsMobileMenuOpen(false)}
                   className={`px-4 py-3 font-medium transition-colors rounded-lg mx-2 ${
                     location.pathname === item.path
-                      ? "text-black bg-[#c4ff61]" 
-                      : "text-gray-700 hover:text-black hover:bg-[#eaffc7]"
+                      ? "text-black bg-[#1CE783]" 
+                      : "text-gray-700 hover:text-black hover:bg-[#E6FFF2]"
                   }`}
                 >
                   {item.label}
                 </Link>
               ))}
               <div className="px-2 pt-4 space-y-2">
-                <Button
-                  variant="outline"
-                  className="w-full justify-start"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  <Heart className="w-4 h-4 mr-2" />
-                  Saved Offers
-                </Button>
-                <Button
-                  className="w-full bg-[#c4ff61] hover:bg-[#b1ff2e] text-black font-semibold"
-                  onClick={() => setIsMobileMenuOpen(false)}
-                >
-                  Get Started
-                </Button>
+                <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="block">
+                  <Button
+                    className="w-full bg-black hover:bg-gray-800 text-white font-medium"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <Apple className="w-4 h-4 mr-2" />
+                    Download on App Store
+                  </Button>
+                </a>
+                <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" className="block">
+                  <Button
+                    className="w-full bg-[#1CE783] hover:bg-[#17c972] text-black font-semibold"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    <Play className="w-4 h-4 mr-2" />
+                    Get on Google Play
+                  </Button>
+                </a>
               </div>
             </div>
           </div>

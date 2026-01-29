@@ -2,13 +2,12 @@ import { Toaster } from "@/components/ui/toaster";
 import { Toaster as Sonner } from "@/components/ui/sonner";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
-import { BrowserRouter, Routes, Route } from "react-router-dom";
+import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import Home from "./pages/Home";
-import Offers from "./pages/Offers";
-import OfferDetails from "./pages/OfferDetails";
+import AboutUs from "./pages/AboutUs";
 import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import CookiePolicy from "./pages/CookiePolicy";
@@ -29,8 +28,10 @@ const App = () => (
           <main>
             <Routes>
               <Route path="/" element={<Home />} />
-              <Route path="/offers" element={<Offers />} />
-              <Route path="/offer/:id" element={<OfferDetails />} />
+              {/* Redirect offers pages to home - all offers are in the app */}
+              <Route path="/offers" element={<Navigate to="/" replace />} />
+              <Route path="/offer/:id" element={<Navigate to="/" replace />} />
+              <Route path="/about" element={<AboutUs />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/cookie-policy" element={<CookiePolicy />} />

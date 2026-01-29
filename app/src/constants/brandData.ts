@@ -7,6 +7,13 @@ import boohooman_logo from "@/assets/brandLogos/boohooman_logo.png";
 import zara_logo from "@/assets/brandLogos/zara_logo.png";
 import fashionNova_logo from "@/assets/brandLogos/fashionNova_logo.png";
 import booking_com_logo from "@/assets/brandLogos/booking.com_logo.png";
+// CJ Partner brand logos
+import landsEnd_logo from "@/assets/brandLogos/LandsEnd_logo.png";
+import brandAlley_logo from "@/assets/brandLogos/BrandAlley_logos.png";
+import reg123_logo from "@/assets/brandLogos/123_reg_logos.png";
+import footshop_logo from "@/assets/brandLogos/footshop_logo.jpeg";
+import lyleScott_logo from "@/assets/brandLogos/Lyle-&-Scott_logo.png";
+import barcelo_logo from "@/assets/brandLogos/Barcelo-Hotel-Group_logo.png";
 
 export interface Brand {
   id: string;
@@ -15,8 +22,75 @@ export interface Brand {
   category: string;
   description: string;
   website: string;
+  color?: string;
+  isPartner?: boolean; // CJ/Awin partner brands
 }
 
+// CJ Partner Brands - These have actual offers in the app
+export const cjPartnerBrands: Brand[] = [
+  {
+    id: "landsend",
+    name: "Lands' End",
+    logo: landsEnd_logo,
+    category: "Fashion",
+    description: "Classic American clothing and home goods",
+    website: "https://landsend.co.uk",
+    color: "#1B5E20",
+    isPartner: true
+  },
+  {
+    id: "brandalley",
+    name: "BrandAlley",
+    logo: brandAlley_logo,
+    category: "Fashion",
+    description: "Designer fashion outlet with up to 80% off",
+    website: "https://brandalley.co.uk",
+    color: "#E91E63",
+    isPartner: true
+  },
+  {
+    id: "123reg",
+    name: "123 Reg",
+    logo: reg123_logo,
+    category: "Tech",
+    description: "Domain registration and web hosting",
+    website: "https://123-reg.co.uk",
+    color: "#2196F3",
+    isPartner: true
+  },
+  {
+    id: "footshop",
+    name: "Footshop",
+    logo: footshop_logo,
+    category: "Fashion",
+    description: "Premium sneakers and streetwear",
+    website: "https://footshop.co.uk",
+    color: "#FF5722",
+    isPartner: true
+  },
+  {
+    id: "lyleandscott",
+    name: "Lyle & Scott",
+    logo: lyleScott_logo,
+    category: "Fashion",
+    description: "Heritage British menswear brand",
+    website: "https://lyleandscott.com",
+    color: "#1A237E",
+    isPartner: true
+  },
+  {
+    id: "barcelo",
+    name: "Barceló Hotels",
+    logo: barcelo_logo,
+    category: "Travel",
+    description: "Luxury hotels and resorts worldwide",
+    website: "https://barcelo.com",
+    color: "#00BCD4",
+    isPartner: true
+  },
+];
+
+// Featured brands for showcase
 export const partnerBrands: Brand[] = [
   {
     id: "1",
@@ -90,7 +164,13 @@ export const partnerBrands: Brand[] = [
     description: "Travel and accommodation booking platform",
     website: "https://booking.com"
   },
-  
+  // Add CJ partners to main list
+  ...cjPartnerBrands,
+];
+
+// All brands for carousel (combining both lists)
+export const allBrandsForCarousel: Brand[] = [
+  ...partnerBrands,
 ];
 
 export const getBrandsByCategory = (category: string): Brand[] => {

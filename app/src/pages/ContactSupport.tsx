@@ -81,21 +81,21 @@ const ContactSupport = () => {
       title: "Email Support",
       detail: "support@savv8.com",
       description: "We'll respond within 24 hours",
-      color: "from-[#b1ff2e] to-[#c4ff61]"
+      color: "from-[#17c972] to-[#1CE783]"
     },
     {
       icon: MessageSquare,
       title: "Live Chat",
       detail: "Available 9am - 6pm GMT",
       description: "Chat with our team in real-time",
-      color: "from-[#c4ff61] to-[#d7ff94]"
+      color: "from-[#1CE783] to-[#4DF09E]"
     },
     {
       icon: Phone,
       title: "Phone Support",
       detail: "+44 20 1234 5678",
       description: "Mon-Fri, 9am - 6pm GMT",
-      color: "from-[#d7ff94] to-[#eaffc7]"
+      color: "from-[#4DF09E] to-[#E6FFF2]"
     }
   ];
 
@@ -119,18 +119,18 @@ const ContactSupport = () => {
   ];
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eaffc7] via-white to-[#d7ff94] py-20 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#E6FFF2] via-white to-[#4DF09E] py-20 px-4">
       <div className="container mx-auto max-w-6xl">
         {/* Header */}
         <div className="mb-12">
           <Link to="/">
-            <Button variant="ghost" className="mb-4 hover:bg-[#c4ff61]/20">
+            <Button variant="ghost" className="mb-4 hover:bg-[#1CE783]/20">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Home
             </Button>
           </Link>
           <div className="text-center">
-            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[#b1ff2e] to-[#c4ff61] flex items-center justify-center">
+            <div className="w-20 h-20 mx-auto mb-6 rounded-2xl bg-gradient-to-br from-[#17c972] to-[#1CE783] flex items-center justify-center">
               <MessageSquare className="w-10 h-10 text-black" />
             </div>
             <h1 className="text-4xl md:text-5xl font-bold text-black mb-4">
@@ -145,13 +145,13 @@ const ContactSupport = () => {
         {/* Contact Methods */}
         <div className="grid md:grid-cols-3 gap-6 mb-12">
           {contactMethods.map((method, index) => (
-            <Card key={index} className="border-[#c4ff61]/20 hover:shadow-lg transition-all">
+            <Card key={index} className="border-[#1CE783]/20 hover:shadow-lg transition-all">
               <CardContent className="p-6 text-center">
                 <div className={`w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br ${method.color} flex items-center justify-center`}>
                   <method.icon className="w-8 h-8 text-black" />
                 </div>
                 <h3 className="font-semibold text-lg text-black mb-2">{method.title}</h3>
-                <p className="text-[#b1ff2e] font-semibold mb-1">{method.detail}</p>
+                <p className="text-[#17c972] font-semibold mb-1">{method.detail}</p>
                 <p className="text-sm text-gray-600">{method.description}</p>
               </CardContent>
             </Card>
@@ -161,13 +161,13 @@ const ContactSupport = () => {
         <div className="grid lg:grid-cols-2 gap-8">
           {/* Contact Form */}
           <div>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-6">Send Us a Message</h2>
                 
                 {isSubmitted ? (
                   <div className="text-center py-12">
-                    <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#c4ff61] flex items-center justify-center">
+                    <div className="w-16 h-16 mx-auto mb-4 rounded-full bg-[#1CE783] flex items-center justify-center">
                       <CheckCircle className="w-8 h-8 text-black" />
                     </div>
                     <h3 className="text-xl font-semibold text-black mb-2">Message Sent!</h3>
@@ -189,7 +189,7 @@ const ContactSupport = () => {
                         onChange={handleChange}
                         placeholder="John Doe"
                         required
-                        className="border-gray-300 focus-visible:ring-[#c4ff61]"
+                        className="border-gray-300 focus-visible:ring-[#1CE783]"
                       />
                     </div>
 
@@ -205,7 +205,7 @@ const ContactSupport = () => {
                         onChange={handleChange}
                         placeholder="john@example.com"
                         required
-                        className="border-gray-300 focus-visible:ring-[#c4ff61]"
+                        className="border-gray-300 focus-visible:ring-[#1CE783]"
                       />
                     </div>
 
@@ -218,7 +218,7 @@ const ContactSupport = () => {
                         name="category"
                         value={formData.category}
                         onChange={handleChange}
-                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#c4ff61]"
+                        className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-[#1CE783]"
                         required
                       >
                         {supportCategories.map((cat) => (
@@ -241,7 +241,7 @@ const ContactSupport = () => {
                         onChange={handleChange}
                         placeholder="Brief description of your issue"
                         required
-                        className="border-gray-300 focus-visible:ring-[#c4ff61]"
+                        className="border-gray-300 focus-visible:ring-[#1CE783]"
                       />
                     </div>
 
@@ -257,7 +257,7 @@ const ContactSupport = () => {
                         placeholder="Please provide as much detail as possible..."
                         required
                         rows={6}
-                        className="border-gray-300 focus-visible:ring-[#c4ff61] resize-none"
+                        className="border-gray-300 focus-visible:ring-[#1CE783] resize-none"
                       />
                     </div>
 
@@ -265,7 +265,7 @@ const ContactSupport = () => {
                     <Button
                       type="submit"
                       disabled={isSubmitting}
-                      className="w-full bg-[#c4ff61] hover:bg-[#b1ff2e] text-black font-semibold py-6"
+                      className="w-full bg-[#1CE783] hover:bg-[#17c972] text-black font-semibold py-6"
                     >
                       {isSubmitting ? (
                         <>
@@ -288,14 +288,14 @@ const ContactSupport = () => {
           {/* FAQs and Additional Info */}
           <div className="space-y-6">
             {/* FAQs */}
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-6">Frequently Asked Questions</h2>
                 <div className="space-y-6">
                   {faqs.map((faq, index) => (
                     <div key={index}>
                       <h3 className="font-semibold text-black mb-2 flex items-start gap-2">
-                        <HelpCircle className="w-5 h-5 text-[#b1ff2e] flex-shrink-0 mt-0.5" />
+                        <HelpCircle className="w-5 h-5 text-[#17c972] flex-shrink-0 mt-0.5" />
                         {faq.question}
                       </h3>
                       <p className="text-gray-600 text-sm ml-7">{faq.answer}</p>
@@ -305,7 +305,7 @@ const ContactSupport = () => {
                 <div className="mt-6 pt-6 border-t border-gray-200">
                   <p className="text-sm text-gray-600 text-center">
                     Can't find what you're looking for?{" "}
-                    <a href="#contact-form" className="text-[#b1ff2e] hover:underline font-semibold">
+                    <a href="#contact-form" className="text-[#17c972] hover:underline font-semibold">
                       Send us a message
                     </a>
                   </p>
@@ -314,12 +314,12 @@ const ContactSupport = () => {
             </Card>
 
             {/* Office Info */}
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-6">Visit Our Office</h2>
                 <div className="space-y-4">
                   <div className="flex items-start gap-3">
-                    <MapPin className="w-5 h-5 text-[#b1ff2e] flex-shrink-0 mt-1" />
+                    <MapPin className="w-5 h-5 text-[#17c972] flex-shrink-0 mt-1" />
                     <div>
                       <p className="font-semibold text-black">Address</p>
                       <p className="text-sm text-gray-600">
@@ -331,7 +331,7 @@ const ContactSupport = () => {
                     </div>
                   </div>
                   <div className="flex items-start gap-3">
-                    <Clock className="w-5 h-5 text-[#b1ff2e] flex-shrink-0 mt-1" />
+                    <Clock className="w-5 h-5 text-[#17c972] flex-shrink-0 mt-1" />
                     <div>
                       <p className="font-semibold text-black">Business Hours</p>
                       <p className="text-sm text-gray-600">
@@ -346,27 +346,27 @@ const ContactSupport = () => {
             </Card>
 
             {/* Quick Tips */}
-            <Card className="border-[#c4ff61]/20 bg-gradient-to-br from-[#eaffc7] to-[#d7ff94]">
+            <Card className="border-[#1CE783]/20 bg-gradient-to-br from-[#E6FFF2] to-[#4DF09E]">
               <CardContent className="p-6">
                 <h3 className="font-semibold text-black mb-3 flex items-center gap-2">
-                  <Lightbulb className="w-5 h-5 text-[#b1ff2e]" />
+                  <Lightbulb className="w-5 h-5 text-[#17c972]" />
                   Quick Tips for Faster Support
                 </h3>
                 <ul className="space-y-2 text-sm text-gray-700">
                   <li className="flex items-start gap-2">
-                    <span className="text-[#b1ff2e] font-bold">•</span>
+                    <span className="text-[#17c972] font-bold">•</span>
                     Include relevant screenshots or error messages
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-[#b1ff2e] font-bold">•</span>
+                    <span className="text-[#17c972] font-bold">•</span>
                     Provide your account email for account-related issues
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-[#b1ff2e] font-bold">•</span>
+                    <span className="text-[#17c972] font-bold">•</span>
                     Mention the offer ID when asking about specific deals
                   </li>
                   <li className="flex items-start gap-2">
-                    <span className="text-[#b1ff2e] font-bold">•</span>
+                    <span className="text-[#17c972] font-bold">•</span>
                     Check our FAQs before submitting a ticket
                   </li>
                 </ul>
@@ -377,9 +377,9 @@ const ContactSupport = () => {
 
         {/* Bottom CTA */}
         <div className="mt-12 text-center">
-          <Card className="border-[#c4ff61]/20 bg-white">
+          <Card className="border-[#1CE783]/20 bg-white">
             <CardContent className="p-8">
-              <MessageSquare className="w-12 h-12 mx-auto mb-4 text-[#b1ff2e]" />
+              <MessageSquare className="w-12 h-12 mx-auto mb-4 text-[#17c972]" />
               <h3 className="text-2xl font-bold text-black mb-2">
                 Still Need Help?
               </h3>
@@ -387,12 +387,12 @@ const ContactSupport = () => {
                 Our dedicated support team is always ready to assist you with any questions or concerns.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button className="bg-[#c4ff61] hover:bg-[#b1ff2e] text-black font-semibold">
+                <Button className="bg-[#1CE783] hover:bg-[#17c972] text-black font-semibold">
                   <Mail className="w-4 h-4 mr-2" />
                   Email Us
                 </Button>
                 <Link to="/">
-                  <Button variant="outline" className="border-[#c4ff61] hover:bg-[#c4ff61]/10">
+                  <Button variant="outline" className="border-[#1CE783] hover:bg-[#1CE783]/10">
                     Return to Home
                   </Button>
                 </Link>

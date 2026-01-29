@@ -5,18 +5,18 @@ import { ArrowLeft, Cookie, Settings, AlertCircle, Shield, ToggleLeft } from "lu
 
 const CookiePolicy = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eaffc7] via-white to-[#d7ff94] py-20 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#E6FFF2] via-white to-[#4DF09E] py-20 px-4">
       <div className="container mx-auto max-w-4xl">
         {/* Header */}
         <div className="mb-8">
           <Link to="/">
-            <Button variant="ghost" className="mb-4 hover:bg-[#c4ff61]/20">
+            <Button variant="ghost" className="mb-4 hover:bg-[#1CE783]/20">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Home
             </Button>
           </Link>
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#b1ff2e] to-[#c4ff61] flex items-center justify-center">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#17c972] to-[#1CE783] flex items-center justify-center">
               <Cookie className="w-8 h-8 text-black" />
             </div>
             <div>
@@ -29,7 +29,7 @@ const CookiePolicy = () => {
         </div>
 
         {/* Introduction */}
-        <Card className="mb-8 border-[#c4ff61]/20">
+        <Card className="mb-8 border-[#1CE783]/20">
           <CardContent className="p-6">
             <p className="text-gray-700">
               This Cookie Policy explains how Savv8 ("we", "us", or "our") uses cookies and similar technologies when you visit our website and mobile application. This policy provides information about what cookies are, the cookies we use, and how you can control them.
@@ -41,10 +41,10 @@ const CookiePolicy = () => {
         <div className="space-y-8">
           {/* Section 1 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <Cookie className="w-6 h-6 text-[#b1ff2e]" />
+                  <Cookie className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     1. What Are Cookies?
                   </h2>
@@ -67,17 +67,17 @@ const CookiePolicy = () => {
 
           {/* Section 2 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <Settings className="w-6 h-6 text-[#b1ff2e]" />
+                  <Settings className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     2. Types of Cookies We Use
                   </h2>
                 </div>
                 <div className="space-y-6 text-gray-700">
                   {/* Essential Cookies */}
-                  <div className="border-l-4 border-[#c4ff61] pl-4">
+                  <div className="border-l-4 border-[#1CE783] pl-4">
                     <h3 className="font-semibold text-lg text-black mb-2">Essential Cookies</h3>
                     <p className="mb-2">These cookies are necessary for the website to function properly.</p>
                     <ul className="list-disc list-inside space-y-1 ml-4 text-sm">
@@ -90,7 +90,7 @@ const CookiePolicy = () => {
                   </div>
 
                   {/* Performance Cookies */}
-                  <div className="border-l-4 border-[#d7ff94] pl-4">
+                  <div className="border-l-4 border-[#4DF09E] pl-4">
                     <h3 className="font-semibold text-lg text-black mb-2">Performance & Analytics Cookies</h3>
                     <p className="mb-2">These cookies help us understand how visitors interact with our website.</p>
                     <ul className="list-disc list-inside space-y-1 ml-4 text-sm">
@@ -102,7 +102,7 @@ const CookiePolicy = () => {
                   </div>
 
                   {/* Functionality Cookies */}
-                  <div className="border-l-4 border-[#b1ff2e] pl-4">
+                  <div className="border-l-4 border-[#17c972] pl-4">
                     <h3 className="font-semibold text-lg text-black mb-2">Functionality Cookies</h3>
                     <p className="mb-2">These cookies enable enhanced functionality and personalization.</p>
                     <ul className="list-disc list-inside space-y-1 ml-4 text-sm">
@@ -114,7 +114,7 @@ const CookiePolicy = () => {
                   </div>
 
                   {/* Targeting Cookies */}
-                  <div className="border-l-4 border-[#eaffc7] pl-4">
+                  <div className="border-l-4 border-[#E6FFF2] pl-4">
                     <h3 className="font-semibold text-lg text-black mb-2">Targeting & Advertising Cookies</h3>
                     <p className="mb-2">These cookies track your browsing to show you relevant advertisements.</p>
                     <ul className="list-disc list-inside space-y-1 ml-4 text-sm">
@@ -131,7 +131,7 @@ const CookiePolicy = () => {
 
           {/* Section 3 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   3. Third-Party Cookies
@@ -168,10 +168,10 @@ const CookiePolicy = () => {
 
           {/* Section 4 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <div className="flex items-center gap-3 mb-4">
-                  <ToggleLeft className="w-6 h-6 text-[#b1ff2e]" />
+                  <ToggleLeft className="w-6 h-6 text-[#17c972]" />
                   <h2 className="text-2xl font-bold text-black">
                     4. How to Control Cookies
                   </h2>
@@ -207,9 +207,9 @@ const CookiePolicy = () => {
 
                   <p className="font-semibold mt-6">Opt-Out of Third-Party Cookies</p>
                   <ul className="list-disc list-inside space-y-2 ml-4">
-                    <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" className="text-[#b1ff2e] hover:underline" target="_blank" rel="noopener noreferrer">Opt-out browser add-on</a></li>
-                    <li>Facebook: <a href="https://www.facebook.com/help/568137493302217" className="text-[#b1ff2e] hover:underline" target="_blank" rel="noopener noreferrer">Ad preferences</a></li>
-                    <li>Google Ads: <a href="https://adssettings.google.com" className="text-[#b1ff2e] hover:underline" target="_blank" rel="noopener noreferrer">Ads Settings</a></li>
+                    <li>Google Analytics: <a href="https://tools.google.com/dlpage/gaoptout" className="text-[#17c972] hover:underline" target="_blank" rel="noopener noreferrer">Opt-out browser add-on</a></li>
+                    <li>Facebook: <a href="https://www.facebook.com/help/568137493302217" className="text-[#17c972] hover:underline" target="_blank" rel="noopener noreferrer">Ad preferences</a></li>
+                    <li>Google Ads: <a href="https://adssettings.google.com" className="text-[#17c972] hover:underline" target="_blank" rel="noopener noreferrer">Ads Settings</a></li>
                   </ul>
                 </div>
               </CardContent>
@@ -218,7 +218,7 @@ const CookiePolicy = () => {
 
           {/* Section 5 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   5. Mobile Application
@@ -247,7 +247,7 @@ const CookiePolicy = () => {
 
           {/* Section 6 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   6. Do Not Track Signals
@@ -263,7 +263,7 @@ const CookiePolicy = () => {
 
           {/* Section 7 */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   7. Updates to This Cookie Policy
@@ -279,7 +279,7 @@ const CookiePolicy = () => {
 
           {/* Contact Section */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   8. Contact Us
@@ -291,7 +291,7 @@ const CookiePolicy = () => {
                     <li><strong>Address:</strong> Savv8 Ltd, London, United Kingdom</li>
                   </ul>
                   <p className="mt-4">
-                    For more information about how we handle your data, please see our <Link to="/privacy-policy" className="text-[#b1ff2e] hover:underline">Privacy Policy</Link>.
+                    For more information about how we handle your data, please see our <Link to="/privacy-policy" className="text-[#17c972] hover:underline">Privacy Policy</Link>.
                   </p>
                 </div>
               </CardContent>
@@ -301,14 +301,14 @@ const CookiePolicy = () => {
 
         {/* Cookie Table */}
         <div className="mt-8">
-          <Card className="border-[#c4ff61]/20">
+          <Card className="border-[#1CE783]/20">
             <CardContent className="p-8">
               <h2 className="text-2xl font-bold text-black mb-4">
                 Detailed Cookie List
               </h2>
               <div className="overflow-x-auto">
                 <table className="w-full text-sm">
-                  <thead className="bg-[#eaffc7]">
+                  <thead className="bg-[#E6FFF2]">
                     <tr>
                       <th className="p-3 text-left font-semibold">Cookie Name</th>
                       <th className="p-3 text-left font-semibold">Type</th>
@@ -362,9 +362,9 @@ const CookiePolicy = () => {
 
         {/* Footer CTA */}
         <div className="mt-12 text-center">
-          <Card className="border-[#c4ff61]/20 bg-gradient-to-br from-[#eaffc7] to-[#d7ff94]">
+          <Card className="border-[#1CE783]/20 bg-gradient-to-br from-[#E6FFF2] to-[#4DF09E]">
             <CardContent className="p-8">
-              <Cookie className="w-12 h-12 mx-auto mb-4 text-[#b1ff2e]" />
+              <Cookie className="w-12 h-12 mx-auto mb-4 text-[#17c972]" />
               <h3 className="text-2xl font-bold text-black mb-2">
                 Cookie Transparency
               </h3>
@@ -372,11 +372,11 @@ const CookiePolicy = () => {
                 We believe in being transparent about how we use cookies to improve your experience.
               </p>
               <div className="flex flex-col sm:flex-row gap-4 justify-center">
-                <Button className="bg-[#c4ff61] hover:bg-[#b1ff2e] text-black font-semibold">
+                <Button className="bg-[#1CE783] hover:bg-[#17c972] text-black font-semibold">
                   Manage Cookie Preferences
                 </Button>
                 <Link to="/">
-                  <Button variant="outline" className="border-[#c4ff61] hover:bg-[#c4ff61]/10">
+                  <Button variant="outline" className="border-[#1CE783] hover:bg-[#1CE783]/10">
                     Return to Home
                   </Button>
                 </Link>

@@ -1,9 +1,13 @@
-import { Linkedin, Twitter, Instagram, Mail } from "lucide-react";
+import { Linkedin, Twitter, Instagram, Mail, Apple, Play } from "lucide-react";
 import { Link } from "react-router-dom";
+import { Button } from "@/components/ui/button";
 import savv8Logo from "@/assets/savv8_logo.png";
 
 const Footer = () => {
   const currentYear = new Date().getFullYear();
+
+  const appStoreUrl = "#"; // Replace with actual App Store URL
+  const playStoreUrl = "#"; // Replace with actual Play Store URL
 
   return (
     <footer className="bg-white/95 backdrop-blur-lg text-primary-foreground">
@@ -19,9 +23,30 @@ const Footer = () => {
               />
             </div>
             <p className="text-primary-foreground/80 mb-6 max-w-md">
-              Making savings smarter with AI-powered personalization. Join
+              Making savings smarter with AI-powered personalization. Download our app and join
               thousands discovering better deals every day.
             </p>
+            {/* App Download Buttons */}
+            <div className="flex flex-wrap gap-3 mb-6">
+              <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">
+                <Button
+                  size="sm"
+                  className="bg-black hover:bg-gray-800 text-white font-medium rounded-lg"
+                >
+                  <Apple className="w-4 h-4 mr-2" />
+                  App Store
+                </Button>
+              </a>
+              <a href={playStoreUrl} target="_blank" rel="noopener noreferrer">
+                <Button
+                  size="sm"
+                  className="bg-[#1CE783] hover:bg-[#17c972] text-black font-medium rounded-lg"
+                >
+                  <Play className="w-4 h-4 mr-2" />
+                  Google Play
+                </Button>
+              </a>
+            </div>
             <div className="flex gap-4">
               <a
                 href="#"
@@ -59,36 +84,36 @@ const Footer = () => {
             <h3 className="font-semibold text-lg mb-4">Company</h3>
             <ul className="space-y-2">
               <li>
-                <a
-                  href="#about"
+                <Link
+                  to="/about"
                   className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
                 >
                   About Us
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#features"
+                <Link
+                  to="/"
                   className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
                 >
                   Features
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#how-it-works"
+                <Link
+                  to="/"
                   className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
                 >
                   How It Works
-                </a>
+                </Link>
               </li>
               <li>
-                <a
-                  href="#waitlist"
+                <Link
+                  to="/contact-support"
                   className="text-primary-foreground/80 hover:text-primary-foreground transition-colors"
                 >
-                  Join Waitlist
-                </a>
+                  Contact Us
+                </Link>
               </li>
             </ul>
           </div>

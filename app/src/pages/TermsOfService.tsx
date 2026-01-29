@@ -5,18 +5,18 @@ import { ArrowLeft, FileText, AlertCircle, Shield, Scale } from "lucide-react";
 
 const TermsOfService = () => {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-[#eaffc7] via-white to-[#d7ff94] py-20 px-4">
+    <div className="min-h-screen bg-gradient-to-br from-[#E6FFF2] via-white to-[#4DF09E] py-20 px-4">
       <div className="container mx-auto max-w-4xl">
         {/* Header */}
         <div className="mb-8">
           <Link to="/">
-            <Button variant="ghost" className="mb-4 hover:bg-[#c4ff61]/20">
+            <Button variant="ghost" className="mb-4 hover:bg-[#1CE783]/20">
               <ArrowLeft className="w-4 h-4 mr-2" />
               Back to Home
             </Button>
           </Link>
           <div className="flex items-center gap-4 mb-4">
-            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#b1ff2e] to-[#c4ff61] flex items-center justify-center">
+            <div className="w-16 h-16 rounded-2xl bg-gradient-to-br from-[#17c972] to-[#1CE783] flex items-center justify-center">
               <Scale className="w-8 h-8 text-black" />
             </div>
             <div>
@@ -29,10 +29,10 @@ const TermsOfService = () => {
         </div>
 
         {/* Quick Navigation */}
-        <Card className="mb-8 border-[#c4ff61]/20">
+        <Card className="mb-8 border-[#1CE783]/20">
           <CardContent className="p-6">
             <h3 className="font-semibold text-lg mb-4 flex items-center gap-2">
-              <FileText className="w-5 h-5 text-[#b1ff2e]" />
+              <FileText className="w-5 h-5 text-[#17c972]" />
               Quick Navigation
             </h3>
             <div className="grid md:grid-cols-2 gap-2">
@@ -49,7 +49,7 @@ const TermsOfService = () => {
                 <a
                   key={index}
                   href={`#${item.toLowerCase().replace(/\s+/g, "-")}`}
-                  className="text-sm text-gray-600 hover:text-[#b1ff2e] transition-colors"
+                  className="text-sm text-gray-600 hover:text-[#17c972] transition-colors"
                 >
                   {index + 1}. {item}
                 </a>
@@ -62,7 +62,7 @@ const TermsOfService = () => {
         <div className="space-y-8">
           {/* Section 1 */}
           <section id="acceptance-of-terms">
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   1. Acceptance of Terms
@@ -81,7 +81,7 @@ const TermsOfService = () => {
 
           {/* Section 2 */}
           <section id="user-accounts">
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   2. User Accounts
@@ -106,7 +106,7 @@ const TermsOfService = () => {
 
           {/* Section 3 */}
           <section id="use-of-service">
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   3. Use of Service
@@ -127,7 +127,7 @@ const TermsOfService = () => {
 
           {/* Section 4 */}
           <section id="discount-offers">
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   4. Discount Offers
@@ -161,7 +161,7 @@ const TermsOfService = () => {
 
           {/* Section 5 */}
           <section id="prohibited-activities">
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   5. Prohibited Activities
@@ -185,7 +185,7 @@ const TermsOfService = () => {
 
           {/* Section 6 */}
           <section id="intellectual-property">
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   6. Intellectual Property
@@ -209,7 +209,7 @@ const TermsOfService = () => {
 
           {/* Section 7 */}
           <section id="limitation-of-liability">
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   7. Limitation of Liability
@@ -233,7 +233,7 @@ const TermsOfService = () => {
 
           {/* Section 8 */}
           <section id="changes-to-terms">
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   8. Changes to Terms
@@ -252,7 +252,7 @@ const TermsOfService = () => {
 
           {/* Additional Sections */}
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   9. Governing Law
@@ -267,7 +267,7 @@ const TermsOfService = () => {
           </section>
 
           <section>
-            <Card className="border-[#c4ff61]/20">
+            <Card className="border-[#1CE783]/20">
               <CardContent className="p-8">
                 <h2 className="text-2xl font-bold text-black mb-4">
                   10. Contact Us
@@ -286,9 +286,9 @@ const TermsOfService = () => {
 
         {/* Footer CTA */}
         <div className="mt-12 text-center">
-          <Card className="border-[#c4ff61]/20 bg-gradient-to-br from-[#eaffc7] to-[#d7ff94]">
+          <Card className="border-[#1CE783]/20 bg-gradient-to-br from-[#E6FFF2] to-[#4DF09E]">
             <CardContent className="p-8">
-              <Shield className="w-12 h-12 mx-auto mb-4 text-[#b1ff2e]" />
+              <Shield className="w-12 h-12 mx-auto mb-4 text-[#17c972]" />
               <h3 className="text-2xl font-bold text-black mb-2">
                 Your Trust Matters
               </h3>
@@ -296,7 +296,7 @@ const TermsOfService = () => {
                 We're committed to providing a safe and transparent platform for discovering amazing deals.
               </p>
               <Link to="/">
-                <Button className="bg-[#c4ff61] hover:bg-[#b1ff2e] text-black font-semibold">
+                <Button className="bg-[#1CE783] hover:bg-[#17c972] text-black font-semibold">
                   Return to Home
                 </Button>
               </Link>
