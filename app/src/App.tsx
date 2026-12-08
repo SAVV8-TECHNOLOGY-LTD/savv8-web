@@ -11,7 +11,7 @@ import AboutUs from "./pages/AboutUs";
 import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
 import CookiePolicy from "./pages/CookiePolicy";
-import ContactSupport from "./pages/ContactSupport";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
@@ -23,19 +23,20 @@ const App = () => (
       <Sonner />
       <BrowserRouter>
         <ScrollToTop />
-        <div className="min-h-screen font-['Inter',sans-serif]">
+        <div className="min-h-screen font-sans">
           <Navbar />
           <main>
             <Routes>
               <Route path="/" element={<Home />} />
-              {/* Redirect offers pages to home - all offers are in the app */}
+              {/* Old savings app routes */}
               <Route path="/offers" element={<Navigate to="/" replace />} />
               <Route path="/offer/:id" element={<Navigate to="/" replace />} />
               <Route path="/about" element={<AboutUs />} />
               <Route path="/terms-of-service" element={<TermsOfService />} />
               <Route path="/privacy-policy" element={<PrivacyPolicy />} />
               <Route path="/cookie-policy" element={<CookiePolicy />} />
-              <Route path="/contact-support" element={<ContactSupport />} />
+              <Route path="/contact" element={<Contact />} />
+              <Route path="/contact-support" element={<Navigate to="/contact" replace />} />
               {/* ADD ALL CUSTOM ROUTES ABOVE THE CATCH-ALL "*" ROUTE */}
               <Route path="*" element={<NotFound />} />
             </Routes>

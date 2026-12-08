@@ -13,7 +13,15 @@ export default {
       },
     },
     extend: {
+      fontFamily: {
+        display: ['"Bricolage Grotesque"', "Inter", "sans-serif"],
+        sans: ["Inter", "sans-serif"],
+        chalk: ['"Caveat Brush"', "cursive"],
+      },
       colors: {
+        board: { DEFAULT: "#1E2B26", line: "#3A4C44" },
+        malachite: { DEFAULT: "#1CE783", deep: "#0B7A45", tint: "#E6FFF2" },
+        mist: "#F1F5F3",
         border: "hsl(var(--border))",
         input: "hsl(var(--input))",
         ring: "hsl(var(--ring))",

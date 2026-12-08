@@ -1,142 +1,95 @@
-import { useState, useEffect } from "react";
+import { useEffect, useState } from "react";
+import { Link } from "react-router-dom";
+import { Menu, X } from "lucide-react";
 import { Button } from "@/components/ui/button";
-import { Menu, X, Apple, Play } from "lucide-react";
-import { useNavigate, useLocation, Link } from "react-router-dom";
-import savv8Logo from "@/assets/savv8_logo.png";
+import wordmark from "@/assets/savv8_wordmark.png";
+
+const links = [
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Packages", href: "/#packages" },
+  { label: "Questions", href: "/#faq" },
+  { label: "About", href: "/about" },
+];
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const appStoreUrl = "#"; // Replace with actual App Store URL
-  const playStoreUrl = "#"; // Replace with actual Play Store URL
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleLogoClick = () => {
-    navigate('/');
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
-
-  const navItems = [
-    { label: "About", path: "/about" },
-  ];
-
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-white/95 backdrop-blur-lg shadow-md" 
-          : "bg-white/95 backdrop-blur-sm"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur transition-shadow ${
+        scrolled ? "shadow-[0_1px_0_rgba(4,4,5,0.08)]" : ""
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <div className="flex items-center gap-3 cursor-pointer" onClick={handleLogoClick}>
-              <img src={savv8Logo} alt="Savv8" className="w-[150px] h-[350px]  object-contain" />
-            
-          </div>
+      <nav className="container flex h-16 max-w-6xl items-center justify-between md:h-20" aria-label="Main">
+        <Link to="/" className="rounded-md focus-visible:outline-2" onClick={() => setOpen(false)}>
+          <img src={wordmark} alt="Savv8 home" className="h-7 w-auto md:h-8" />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`font-medium transition-colors px-3 py-2 rounded-lg ${
-                  location.pathname === item.path
-                    ? "text-black bg-[#1CE783]" 
-                    : "text-gray-700 hover:text-black hover:bg-[#E6FFF2]"
-                }`}
+        <ul className="hidden items-center gap-1 md:flex">
+          {links.map((l) => (
+            <li key={l.href}>
+              <a
+                href={l.href}
+                className="rounded-full px-4 py-2 text-[15px] font-medium text-gray-700 transition-colors hover:bg-mist hover:text-[#040405]"
               >
-                {item.label}
-              </Link>
-            ))}
-          </div>
+                {l.label}
+              </a>
+            </li>
+          ))}
+        </ul>
 
-          {/* Desktop Actions - Download Buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">
-              <Button
-                size="sm"
-                className="bg-black hover:bg-gray-800 text-white font-medium rounded-full px-4"
-              >
-                <Apple className="w-4 h-4 mr-2" />
-                App Store
-              </Button>
-            </a>
-            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer">
-              <Button
-                size="sm"
-                className="bg-[#1CE783] hover:bg-[#17c972] text-black font-medium rounded-full px-4"
-              >
-                <Play className="w-4 h-4 mr-2" />
-                Google Play
-              </Button>
-            </a>
-          </div>
+        <Button
+          asChild
+          className="hidden h-11 rounded-full bg-[#040405] px-6 font-semibold text-white hover:bg-board md:inline-flex"
+        >
+          <a href="/#contact">Free website check</a>
+        </Button>
 
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-gray-700"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
+        <button
+          type="button"
+          className="rounded-md p-2 text-[#040405] md:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
 
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-200 animate-fade-in">
-            <div className="flex flex-col space-y-1 py-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`px-4 py-3 font-medium transition-colors rounded-lg mx-2 ${
-                    location.pathname === item.path
-                      ? "text-black bg-[#1CE783]" 
-                      : "text-gray-700 hover:text-black hover:bg-[#E6FFF2]"
-                  }`}
+      {open && (
+        <div id="mobile-menu" className="border-t border-gray-200 bg-white md:hidden">
+          <ul className="container flex flex-col gap-1 py-4">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="block rounded-lg px-3 py-3 font-medium text-gray-800 hover:bg-mist"
                 >
-                  {item.label}
-                </Link>
-              ))}
-              <div className="px-2 pt-4 space-y-2">
-                <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="block">
-                  <Button
-                    className="w-full bg-black hover:bg-gray-800 text-white font-medium"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Apple className="w-4 h-4 mr-2" />
-                    Download on App Store
-                  </Button>
+                  {l.label}
                 </a>
-                <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" className="block">
-                  <Button
-                    className="w-full bg-[#1CE783] hover:bg-[#17c972] text-black font-semibold"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Play className="w-4 h-4 mr-2" />
-                    Get on Google Play
-                  </Button>
+              </li>
+            ))}
+            <li className="pt-3">
+              <Button asChild className="h-12 w-full rounded-full bg-[#040405] font-semibold text-white">
+                <a href="/#contact" onClick={() => setOpen(false)}>
+                  Book a free website check
                 </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+              </Button>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 };
 
