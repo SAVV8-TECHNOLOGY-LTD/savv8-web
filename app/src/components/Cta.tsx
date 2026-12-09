@@ -6,7 +6,7 @@ type Variant = "primary" | "ink" | "light" | "outline" | "outline-dark";
 
 const variants: Record<Variant, { pill: string; chip: string }> = {
   primary: {
-    pill: "bg-malachite text-ink hover:bg-[#3df095]",
+    pill: "bg-malachite text-ink hover:bg-malachite-hover",
     chip: "bg-ink text-malachite",
   },
   ink: {

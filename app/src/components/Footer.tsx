@@ -1,11 +1,14 @@
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import wordmarkLight from "@/assets/savv8_wordmark_light.png";
 import Cta from "@/components/Cta";
-import { contact } from "@/content/site";
+import { contact, websiteCheck } from "@/content/site";
 import { company } from "@/content/legal";
 
 const Footer = () => {
   const year = new Date().getFullYear();
+  const { pathname } = useLocation();
+  // Same rule as the header: pages with their own form scroll to it.
+  const ctaHref = pathname === "/" || pathname === "/pubs-bars-restaurants" ? "#contact" : "/contact";
   const linkCls = "text-white/75 transition-colors hover:text-white hover:underline";
 
   return (
@@ -17,8 +20,8 @@ const Footer = () => {
             Websites for independent local businesses, built and kept up to date for one monthly fee.
           </p>
           <div className="mt-8 flex flex-wrap items-center gap-x-6 gap-y-4">
-            <Cta to="/contact" variant="primary">
-              Book a free website check
+            <Cta to={ctaHref} variant="primary">
+              {websiteCheck.cta}
             </Cta>
             <a href={`mailto:${contact.email}`} className="font-semibold text-lime underline">
               {contact.email}
@@ -29,8 +32,8 @@ const Footer = () => {
         <nav aria-label="Savv8">
           <h2 className="text-sm font-semibold text-white/60">Savv8</h2>
           <ul className="mt-4 space-y-3">
-            <li><a href="/#sectors" className={linkCls}>Who we help</a></li>
-            <li><a href="/#how-it-works" className={linkCls}>How it works</a></li>
+            <li><Link to="/#sectors" className={linkCls}>Who we help</Link></li>
+            <li><Link to="/#how-it-works" className={linkCls}>How it works</Link></li>
             <li><Link to="/pubs-bars-restaurants" className={linkCls}>Pubs, bars and restaurants</Link></li>
             <li><Link to="/about" className={linkCls}>About</Link></li>
             <li><Link to="/contact" className={linkCls}>Contact</Link></li>

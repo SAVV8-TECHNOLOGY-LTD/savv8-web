@@ -15,7 +15,7 @@ const Contact = () => {
         aria-labelledby="contact-title"
       >
         <div>
-          <h1 id="contact-title" className="display-1 rise max-w-[9ch]">
+          <h1 id="contact-title" className="display-1 rise-text max-w-[9ch]">
             Talk to Savv8
           </h1>
           <p className="lede rise mt-7 max-w-md text-pine-soft" style={{ ["--d" as string]: "120ms" }}>

@@ -24,7 +24,7 @@ const AboutUs = () => (
     <section className="pt-[104px] md:pt-32" aria-labelledby="about-title">
       <div className="wrap grid items-end gap-12 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28">
         <div>
-          <h1 id="about-title" className="display-1 rise max-w-[12ch]">
+          <h1 id="about-title" className="display-1 rise-text max-w-[12ch]">
             Websites that keep up with your business.
           </h1>
           <p className="lede rise mt-8 max-w-xl text-stone" style={{ ["--d" as string]: "120ms" }}>

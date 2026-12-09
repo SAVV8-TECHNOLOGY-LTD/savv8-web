@@ -306,13 +306,22 @@ Confident pills with a working arrow.
 ### Inputs / Fields
 - **Style:** paper fill, 12px radius, 48px tall, a 1px inset ink/12 ring instead of a border; 16px text so phones do not zoom.
 - **Focus:** fill turns white and the ring becomes 2px solid ink. Caret is deep malachite.
-- **Error:** a full-width alert-tint banner with alert text. Success replaces the form with a lime 20px card.
+- **Error:** each invalid field gets a 2px alert ring and a one-line alert message under it that names the fix; with more than one, an alert-tint banner above the button names them. Phone and email share one requirement (either is enough). Focus moves to the first invalid field. Success replaces the form with a lime 20px card; the email-app fallback replaces it with a paper card that says to press send and gives the address.
 
 ### Navigation
 White fixed header (68px mobile, 80px desktop) with the wordmark left, stone 15px links in pill hit-areas (hover to paper fill and ink text), the current page underlined in malachite, and the primary pill button right. Below 1024px a 44px round menu toggle opens a full-height white sheet of display-face 24px links separated by hairlines, ending with a full-width primary button.
 
 ### Change Request Card (signature)
-A white 22px floating card captioned "Change request" with an "Example" tag, the request in a paper chat bubble, and a status line that flips once from "Sent to Savv8" (pending dot) to "Live on your site" (lime check). In the home hero, four of these stack inside a 32px pine card and go live one by one. With reduced motion they render already live. They are always labelled as examples.
+A white 22px floating card captioned "Example change request", the request in a paper chat bubble, and a status line that flips once from "Sent to Savv8" (still dot) to "Live on your site" (lime check), starting only once the card is in view. Used on the pub page hero. With reduced motion it renders already live. Not a live region. Always labelled as an example.
+
+### Website Check Card (home hero)
+A white 24px floating card titled "Website check" with an "Example" tag, overlapping the hero photo's left edge from sm up; on phones it stands alone at full width as the hero visual. Four findings each keep what was found and reserve a line for the fix beneath it. About 2.4s after the card comes into view, the fixes land one by one: the red alert cross becomes a lime tick, the found text is struck through and the fix fades in. The footer counts "4 found · N fixed" in words and adds "then kept up to date" at the end. With reduced motion it shows all four fixed at once. Screen readers hear "Found:" and "Fixed:" for each line.
+
+### Business-Type Chooser (home)
+A pine band in two columns. Left: the question, one line of guidance, then the pub card (photo under an ink gradient, white "Full details and prices" pill, malachite "See the pub page" link). Right: "Everyone else", a hairline-ruled list of the other five types, each with its name in the title style, its one-line blurb in pine-soft and a white round arrow-down chip ("Book a check" beside it from sm). Picking a row adds `?type=` to the URL, scrolls to the contact panel and pre-selects that type in the form; it never leaves the page.
+
+### Mobile Check Bar
+Below 1024px, a slim white bar with a full-width primary "Book a free website check" button slides up from the bottom once the hero has scrolled away, and hides while the form or footer is on screen.
 
 ### Price Card
 Three cards on the ink band: ink-raised with a white/10 ring for the standard tiers, solid malachite with ink text for the featured tier. Name in title-small, price in the numeral style, a ruled feature list with check icons, and a full-width button (light on ink-raised, ink on malachite).

@@ -3,6 +3,10 @@
 export const contact = {
   email: "contact@savv8.com",
   area: "Essex",
+  // Optional. When set, shown beside the enquiry forms as a tap-to-call number, e.g. "01245 000000".
+  phone: "",
+  // Optional. When set, shown under the form's button, e.g. "We reply within one working day."
+  replyPromise: "",
 };
 
 // Pub, bar and restaurant problems. The old or broken website comes first: it's the lead selling point.
@@ -127,6 +131,30 @@ export const faqs = [
   },
 ];
 
+// Questions on the neutral home, in order. Prices stay on the sector pages.
+export const homeFaqs = [
+  {
+    q: "How much does it cost?",
+    a: "One fixed monthly fee, agreed before we start. There are three monthly packages, and the difference between them is how many changes you need each month: a few, regular updates, or same-day. Setup is a one-off fee, waived when you sign for 12 months. Nothing else lands on your invoice unless you've agreed it first.",
+  },
+  {
+    q: "How long does it take?",
+    a: "Most sites go live in about a week once we have your logo, photos and details.",
+  },
+  {
+    q: "Am I tied in?",
+    a: "Packages run for 12 months. After that your plan continues month to month, and you can cancel with 30 days' notice.",
+  },
+  {
+    q: "Who owns the domain and the website?",
+    a: "Your domain is registered in your name. The website is licensed to you while you subscribe, and if you leave you can buy it outright for a fixed fee set in your agreement.",
+  },
+  {
+    q: "Where do you work?",
+    a: "We're based in Essex and visit businesses across the county. We can also work with businesses further afield by phone and video.",
+  },
+];
+
 // What a Savv8 site keeps current. Shown under the hero.
 export const keptCurrent = ["Menus", "Opening hours", "Events", "Bookings", "Google listing"];
 
@@ -172,7 +200,7 @@ export const sectors: Sector[] = [
   {
     slug: "other",
     name: "Something else",
-    blurb: "Tell us about your business and we'll tell you honestly whether we can help.",
+    blurb: "Most local businesses need the same things online: correct hours, clear prices and an easy way to get in touch. Tell us about yours.",
   },
 ];
 
@@ -199,32 +227,43 @@ export const customTier = {
 // Neutral home page: lead with the old or broken website, then the promise.
 export const homeHero = {
   title: ["Old website?", "We rebuild it", "and keep it", "up to date."],
-  lede:
-    "Wrong opening hours, last year's prices, a contact form that doesn't send, a page that falls apart on a phone. Savv8 builds you a new website and keeps it up to date every month, for one fixed fee. You send the changes; there's no technical work for you.",
+  lede: "Savv8 builds you a new website, then keeps it up to date every month for one fixed fee. You send the changes; we do the rest.",
 };
 
 // The free website check: the main call to action everywhere.
 export const websiteCheck = {
   cta: "Book a free website check",
+  // What happens after someone books, shown beside the forms.
+  next: [
+    "We call you to arrange a time that suits you.",
+    "We go through your website and Google listing together, on your phone.",
+    "You see what's out of date or broken, and what we'd do about it. No obligation.",
+  ],
   pitch: "We'll show you what's out of date or broken on your current site.",
   detail:
     "We'll go through your website and Google listing with you, on your phone, and show you what's out of date or broken, and what it's costing you. Free, and no hard sell.",
 };
 
-// Problems on the neutral home. The old or broken website leads.
-export const generalProblems = [
-  {
-    title: "Your website is old or broken",
-    examples: [
-      "Wrong opening hours",
-      "Out-of-date menu or prices",
-      "A contact or booking form that doesn't work",
-      "Slow, or a mess on a phone",
-    ],
-  },
-  { title: "Nobody knows how to change it, or the person who built it has gone" },
-  { title: "Google shows the wrong hours or old photos" },
+// What the free website check covers, shown on the neutral home in place of a problem list.
+export const checkCovers = [
+  { title: "Your website on a phone", body: "Is it readable, quick to load and easy to use one-handed?" },
+  { title: "Hours, prices and menus", body: "Does what's online match what's true today?" },
+  { title: "Contact and booking forms", body: "Do they actually reach you? We send a test." },
+  { title: "Your Google listing", body: "Hours, photos and phone number, as customers see them." },
+  { title: "Who can change it", body: "Who has the logins, and how long a simple update takes." },
 ];
+
+// An example finding from a website check, used as the home hero's proof.
+// Labelled "Example" on the page: it shows how a check reads, it is not a real customer.
+export const exampleCheck = {
+  business: "Example café",
+  findings: [
+    { area: "Opening hours", found: "Site says closed Mondays; Google says open", fixed: "Matches everywhere" },
+    { area: "Winter menu", found: "Last year's menu and prices", fixed: "This week's menu is up" },
+    { area: "Contact form", found: "Messages don't arrive", fixed: "Sends to your inbox" },
+    { area: "On a phone", found: "Text too small, menu cut off", fixed: "Built for phones first" },
+  ],
+};
 
 // What every Savv8 site includes, shown on the neutral home.
 export const included = [
