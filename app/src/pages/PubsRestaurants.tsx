@@ -9,7 +9,8 @@ import {
 import Cta from "@/components/Cta";
 import HeroCollage from "@/components/HeroCollage";
 import ExampleVenue from "@/components/ExampleVenue";
-import LeadForm from "@/components/LeadForm";
+import CheckContact from "@/components/CheckContact";
+import MobileCheckBar from "@/components/MobileCheckBar";
 import menuOrder from "@/assets/photos/menu-order.webp";
 import chefPlating from "@/assets/photos/chef-plating.webp";
 import {
@@ -45,10 +46,10 @@ const PubsRestaurants = () => {
   return (
     <div className="text-ink">
       {/* Hero */}
-      <section className="overflow-hidden pt-[104px] md:pt-32" aria-labelledby="hero-title">
+      <section id="hero" className="overflow-hidden pt-[104px] md:pt-32" aria-labelledby="hero-title">
         <div className="wrap grid items-center gap-14 pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24">
           <div>
-            <h1 id="hero-title" className="display-1 rise max-w-[11ch]">
+            <h1 id="hero-title" className="display-1 rise-text max-w-[11ch]">
               Your website, kept as current as your specials board.
             </h1>
             <p className="lede rise mt-7 max-w-[34rem] text-stone" style={{ ["--d" as string]: "120ms" }}>
@@ -121,7 +122,7 @@ const PubsRestaurants = () => {
             <ul className="mt-4 grid gap-x-10 sm:grid-cols-2">
               {problems.map((p) => (
                 <li key={p} className="flex gap-4 border-t border-border py-5">
-                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#FBE4E1] text-[#A3261A]">
+                  <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-alert-tint text-alert">
                     <X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
                   </span>
                   <span className="text-[17px] font-medium leading-snug">{p}</span>
@@ -448,30 +449,9 @@ const PubsRestaurants = () => {
         </div>
       </section>
 
-      {/* Contact */}
-      <section id="contact" className="scroll-mt-20 pb-24 md:pb-32" aria-labelledby="contact-title">
-        <div className="wrap">
-          <div className="on-dark grid gap-10 rounded-[32px] bg-pine p-5 text-white sm:gap-12 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:p-14">
-            <div>
-              <h2 id="contact-title" className="display-2 max-w-[12ch]">
-                See what your customers see.
-              </h2>
-              <p className="lede mt-6 max-w-md text-pine-soft">
-                {websiteCheck.detail}
-              </p>
-              <p className="mt-8 text-pine-soft">
-                Prefer email?{" "}
-                <a className="font-semibold text-lime underline" href={`mailto:${contact.email}`}>
-                  {contact.email}
-                </a>
-              </p>
-            </div>
-            <div className="min-w-0 rounded-[24px] bg-white p-5 text-ink [--focus:#040405] sm:p-8">
-              <LeadForm businessType="Pubs, bars and restaurants" />
-            </div>
-          </div>
-        </div>
-      </section>
+      <CheckContact businessType="Pubs, bars and restaurants" />
+
+      <MobileCheckBar after="hero" until="contact" />
     </div>
   );
 };

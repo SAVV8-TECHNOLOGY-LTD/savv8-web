@@ -3,7 +3,9 @@ import { useLocation } from "react-router-dom";
 
 // On a new page, start at the top; if the URL has a #section, scroll to it once it has rendered.
 const ScrollToTop = () => {
-  const { pathname, hash } = useLocation();
+  // Keyed on every navigation, so picking a second business type on the home page
+  // scrolls to the form again even though the #contact hash hasn't changed.
+  const { pathname, hash, key } = useLocation();
 
   useEffect(() => {
     if (hash) {
@@ -13,7 +15,7 @@ const ScrollToTop = () => {
       return () => window.clearTimeout(id);
     }
     window.scrollTo({ top: 0, left: 0 });
-  }, [pathname, hash]);
+  }, [pathname, hash, key]);
 
   return null;
 };

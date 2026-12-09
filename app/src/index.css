@@ -155,11 +155,23 @@
   }
 }
 
-/* One authored entrance: the hero settles in once. Content is visible by default. */
+/* One authored entrance: the hero settles in once.
+   .rise fades in (content is hidden only for its short delay plus 0.9s).
+   .rise-text never hides: the headline is readable from the first frame and only comes
+   into focus, so a paused or throttled tab still shows it. */
 @media (prefers-reduced-motion: no-preference) {
   .rise {
     animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
     animation-delay: var(--d, 0ms);
+  }
+
+  .rise-text {
+    animation: rise-text 1s cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* A finding in the example check turning from found to fixed. */
+  .check-swap {
+    animation: check-swap 0.5s cubic-bezier(0.16, 1, 0.3, 1);
   }
 
   @keyframes rise {
@@ -167,6 +179,20 @@
       opacity: 0;
       transform: translateY(18px);
       filter: blur(6px);
+    }
+  }
+
+  @keyframes rise-text {
+    from {
+      transform: translateY(14px);
+      filter: blur(5px);
+    }
+  }
+
+  @keyframes check-swap {
+    from {
+      opacity: 0;
+      filter: blur(3px);
     }
   }
 }
