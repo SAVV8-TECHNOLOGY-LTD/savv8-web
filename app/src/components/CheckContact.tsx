@@ -4,6 +4,8 @@ import { contact, websiteCheck } from "@/content/site";
 type Props = {
   /** Fixed business type for the form, e.g. on a sector page. */
   businessType?: string;
+  /** Pre-selected type, e.g. picked in the home page's chooser. */
+  defaultType?: string;
 };
 
 /**
@@ -12,7 +14,7 @@ type Props = {
  * fields; "What happens next" follows it. From lg the heading and the steps share the
  * left column beside the form.
  */
-const CheckContact = ({ businessType }: Props) => (
+const CheckContact = ({ businessType, defaultType }: Props) => (
   <section id="contact" className="scroll-mt-20 pb-24 md:pb-32" aria-labelledby="contact-title">
     <div className="wrap">
       <div className="on-dark grid gap-8 rounded-[32px] bg-pine p-5 text-white sm:gap-10 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10 lg:p-14">
@@ -24,7 +26,7 @@ const CheckContact = ({ businessType }: Props) => (
         </div>
 
         <div className="min-w-0 rounded-[24px] bg-white p-5 text-ink [--focus:#040405] sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
-          <LeadForm businessType={businessType} />
+          <LeadForm key={defaultType ?? "none"} businessType={businessType} defaultType={defaultType} />
         </div>
 
         <div className="lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col">

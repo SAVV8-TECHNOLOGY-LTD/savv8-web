@@ -317,6 +317,9 @@ A white 22px floating card captioned "Example change request", the request in a 
 ### Website Check Card (home hero)
 A white 24px floating card titled "Website check" with an "Example" tag, overlapping the hero photo's left edge from sm up; on phones it stands alone at full width as the hero visual. Four findings each keep what was found and reserve a line for the fix beneath it. About 2.4s after the card comes into view, the fixes land one by one: the red alert cross becomes a lime tick, the found text is struck through and the fix fades in. The footer counts "4 found · N fixed" in words and adds "then kept up to date" at the end. With reduced motion it shows all four fixed at once. Screen readers hear "Found:" and "Fixed:" for each line.
 
+### Business-Type Chooser (home)
+A pine band in two columns. Left: the question, one line of guidance, then the pub card (photo under an ink gradient, white "Full details and prices" pill, malachite "See the pub page" link). Right: "Everyone else", a hairline-ruled list of the other five types, each with its name in the title style, its one-line blurb in pine-soft and a white round arrow-down chip ("Book a check" beside it from sm). Picking a row adds `?type=` to the URL, scrolls to the contact panel and pre-selects that type in the form; it never leaves the page.
+
 ### Mobile Check Bar
 Below 1024px, a slim white bar with a full-width primary "Book a free website check" button slides up from the bottom once the hero has scrolled away, and hides while the form or footer is on screen.
 
