@@ -92,7 +92,7 @@ export const calendar = [
 ];
 
 export const comparison = [
-  { label: "Who it's for", agency: "Anyone", savv8: "Pubs, bars and restaurants only" },
+  { label: "Who it's for", agency: "Anyone", savv8: "Built for pubs, bars and restaurants" },
   { label: "Pricing", agency: "A custom quote every time", savv8: "Three fixed monthly packages" },
   { label: "After launch", agency: "Job finished", savv8: "Ongoing updates and care" },
   { label: "Changes", agency: "Charged per job, when they get round to it", savv8: "Included, with set turnaround times" },
@@ -124,3 +124,72 @@ export const faqs = [
     a: "We're based in Essex and visit venues across the county. We can also work with venues further afield by phone and video.",
   },
 ];
+
+// What a Savv8 site keeps current. Shown under the hero.
+export const keptCurrent = ["Menus", "Opening hours", "Events", "Bookings", "Google listing"];
+
+// Booking tools named in the FAQ. Text only: these are tools we connect, not clients.
+export const bookingTools = ["ResDiary", "OpenTable", "DesignMyNight", "Your own enquiry form"];
+
+// Business types on the neutral home page. Only hospitality has its own page so far;
+// the rest open the enquiry form with the type filled in.
+export type Sector = {
+  slug: string;
+  name: string;
+  blurb: string;
+  href?: string;
+};
+
+export const sectors: Sector[] = [
+  {
+    slug: "pubs-bars-restaurants",
+    name: "Pubs, bars and restaurants",
+    blurb: "Menus, events, bookings and opening hours, kept as current as the board behind the bar.",
+    href: "/pubs-bars-restaurants",
+  },
+  {
+    slug: "cafes-takeaways",
+    name: "Cafés and takeaways",
+    blurb: "Menus, opening hours and ordering links, all in one place.",
+  },
+  {
+    slug: "salons-beauty",
+    name: "Salons and beauty",
+    blurb: "Treatments, prices and booking, easy to find on a phone.",
+  },
+  {
+    slug: "trades-home-services",
+    name: "Trades and home services",
+    blurb: "The jobs you do, the areas you cover and a quick way to ask for a quote.",
+  },
+  {
+    slug: "shops-retail",
+    name: "Shops and local retail",
+    blurb: "Opening hours, what's new in store and how to find you.",
+  },
+  {
+    slug: "other",
+    name: "Something else",
+    blurb: "Tell us about your business and we'll tell you honestly whether we can help.",
+  },
+];
+
+export const sectorBySlug = (slug: string | null) => sectors.find((s) => s.slug === slug);
+
+// Quoted tier above the three monthly packages. No prices are shown: it is a setup fee
+// plus a higher monthly fee, quoted per job.
+export const customTier = {
+  name: "Custom",
+  price: "Quoted",
+  summary:
+    "For busy venues and small groups that need a fully featured website or web application.",
+  pricing: "A setup fee plus a higher monthly fee, quoted for your venue.",
+  features: [
+    "Online ordering and table QR ordering",
+    "Multi-venue groups: one site with a page per venue, or a shared brand across sites",
+    "Ticketed events and private-hire enquiries",
+    "Gift vouchers and loyalty",
+    "A fully custom design",
+  ],
+  cta: "Talk to us about a custom build",
+};

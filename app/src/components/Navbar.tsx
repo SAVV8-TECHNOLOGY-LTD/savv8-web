@@ -1,19 +1,23 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import Cta from "@/components/Cta";
 import wordmark from "@/assets/savv8_wordmark.png";
 
 const links = [
+  { label: "Who we help", href: "/#sectors" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Packages", href: "/#packages" },
-  { label: "Questions", href: "/#faq" },
+  { label: "Pubs & restaurants", href: "/pubs-bars-restaurants" },
   { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
 ];
 
 const Navbar = () => {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  // Pages with their own form scroll to it; everywhere else goes to the contact page.
+  const ctaHref = pathname === "/" || pathname === "/pubs-bars-restaurants" ? "#contact" : "/contact";
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12);
@@ -22,40 +26,58 @@ const Navbar = () => {
     return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
+  useEffect(() => setOpen(false), [pathname]);
+
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
+
   return (
     <header
-      className={`fixed inset-x-0 top-0 z-50 bg-white/95 backdrop-blur transition-shadow ${
-        scrolled ? "shadow-[0_1px_0_rgba(4,4,5,0.08)]" : ""
+      className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow duration-300 ${
+        scrolled || open ? "shadow-[0_1px_0_rgba(4,4,5,0.08)]" : ""
       }`}
     >
-      <nav className="container flex h-16 max-w-6xl items-center justify-between md:h-20" aria-label="Main">
-        <Link to="/" className="rounded-md focus-visible:outline-2" onClick={() => setOpen(false)}>
-          <img src={wordmark} alt="Savv8 home" className="h-7 w-auto md:h-8" />
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <nav className="wrap flex h-[68px] items-center justify-between gap-6 md:h-20" aria-label="Main">
+        <Link to="/" className="shrink-0 rounded-md">
+          <img src={wordmark} alt="Savv8 home" width={255} height={76} className="h-8 w-auto md:h-9" />
         </Link>
 
-        <ul className="hidden items-center gap-1 md:flex">
-          {links.map((l) => (
-            <li key={l.href}>
-              <a
-                href={l.href}
-                className="rounded-full px-4 py-2 text-[15px] font-medium text-gray-700 transition-colors hover:bg-mist hover:text-[#040405]"
-              >
-                {l.label}
-              </a>
-            </li>
-          ))}
+        <ul className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => {
+            const current = !l.href.includes("#") && pathname === l.href;
+            return (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium transition-colors xl:px-4 hover:bg-paper hover:text-ink ${
+                    current ? "text-ink underline decoration-malachite decoration-2" : "text-stone"
+                  }`}
+                >
+                  {l.label}
+                </a>
+              </li>
+            );
+          })}
         </ul>
 
-        <Button
-          asChild
-          className="hidden h-11 rounded-full bg-[#040405] px-6 font-semibold text-white hover:bg-board md:inline-flex"
-        >
-          <a href="/#contact">Free website check</a>
-        </Button>
+        <Cta to={ctaHref} className="hidden lg:inline-flex">
+          Free website check
+        </Cta>
 
         <button
           type="button"
-          className="rounded-md p-2 text-[#040405] md:hidden"
+          className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink hover:bg-paper lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -66,25 +88,23 @@ const Navbar = () => {
       </nav>
 
       {open && (
-        <div id="mobile-menu" className="border-t border-gray-200 bg-white md:hidden">
-          <ul className="container flex flex-col gap-1 py-4">
+        <div id="mobile-menu" className="h-[calc(100dvh-68px)] overflow-y-auto border-t border-border bg-white lg:hidden">
+          <ul className="wrap flex flex-col py-3">
             {links.map((l) => (
               <li key={l.href}>
                 <a
                   href={l.href}
                   onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-3 font-medium text-gray-800 hover:bg-mist"
+                  className="flex items-center justify-between border-b border-border py-4 font-display text-2xl font-medium tracking-[-0.02em] text-ink"
                 >
                   {l.label}
                 </a>
               </li>
             ))}
-            <li className="pt-3">
-              <Button asChild className="h-12 w-full rounded-full bg-[#040405] font-semibold text-white">
-                <a href="/#contact" onClick={() => setOpen(false)}>
-                  Book a free website check
-                </a>
-              </Button>
+            <li className="pt-5 pb-3">
+              <Cta to={ctaHref} onClick={() => setOpen(false)} className="w-full">
+                Book a free website check
+              </Cta>
             </li>
           </ul>
         </div>

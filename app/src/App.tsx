@@ -7,6 +7,7 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import ScrollToTop from "@/components/ScrollToTop";
 import Home from "./pages/Home";
+import PubsRestaurants from "./pages/PubsRestaurants";
 import AboutUs from "./pages/AboutUs";
 import TermsOfService from "./pages/TermsOfService";
 import PrivacyPolicy from "./pages/PrivacyPolicy";
@@ -25,9 +26,10 @@ const App = () => (
         <ScrollToTop />
         <div className="min-h-screen font-sans">
           <Navbar />
-          <main>
+          <main id="main">
             <Routes>
               <Route path="/" element={<Home />} />
+              <Route path="/pubs-bars-restaurants" element={<PubsRestaurants />} />
               {/* Old savings app routes */}
               <Route path="/offers" element={<Navigate to="/" replace />} />
               <Route path="/offer/:id" element={<Navigate to="/" replace />} />
