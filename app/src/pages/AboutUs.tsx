@@ -28,7 +28,7 @@ const AboutUs = () => (
             Websites that keep up with your business.
           </h1>
           <p className="lede rise mt-8 max-w-xl text-stone" style={{ ["--d" as string]: "120ms" }}>
-            Savv8 Technology Ltd builds and looks after websites for independent local businesses,
+            Savv8 builds and looks after websites for independent local businesses,
             starting with pubs, bars and restaurants in {contact.area}. Instead of a one-off build that goes out of date,
             every client gets their site, hosting, updates and Google listing care for one monthly fee.
           </p>

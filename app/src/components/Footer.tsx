@@ -2,6 +2,7 @@ import { Link } from "react-router-dom";
 import wordmarkLight from "@/assets/savv8_wordmark_light.png";
 import Cta from "@/components/Cta";
 import { contact } from "@/content/site";
+import { company } from "@/content/legal";
 
 const Footer = () => {
   const year = new Date().getFullYear();
@@ -47,7 +48,7 @@ const Footer = () => {
       </div>
       <div className="border-t border-white/10">
         <div className="wrap flex flex-col gap-2 py-6 text-sm text-white/60 sm:flex-row sm:justify-between">
-          <p>© {year} Savv8 Technology Ltd. All rights reserved.</p>
+          <p>© {year} {company.name}. Registered in England and Wales, company number {company.number}. All rights reserved.</p>
           <p>Based in {contact.area}, working with businesses across the county.</p>
         </div>
       </div>

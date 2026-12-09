@@ -1,13 +1,13 @@
 // Legal pages for savv8.com. Plain-English drafts for a solicitor to check before launch.
 //
-// TO CONFIRM before merging to main: every value in `company` marked TO CONFIRM.
-// UK law requires the company number and registered office on the website.
+// Company details match attable.io (same company). UK law requires the company number and
+// registered office on the website. Add the ICO registration number once it is issued.
 
 export const company = {
-  name: "Savv8 Technology Ltd",
-  number: "TO CONFIRM",
-  registeredOffice: "TO CONFIRM",
-  icoNumber: "TO CONFIRM",
+  name: "SAVV8 LIMITED",
+  number: "16906390",
+  registeredOffice: "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom",
+  icoNumber: "", // leave empty until registered; the privacy policy then omits the sentence
   email: "hello@savv8.com",
 };
 
@@ -16,7 +16,7 @@ export const lastUpdated = "9 December 2026";
 export type LegalSection = { heading: string; paragraphs?: string[]; bullets?: string[]; after?: string[] };
 export type LegalDoc = { title: string; intro: string; sections: LegalSection[] };
 
-const who = `${company.name} (company number ${company.number}, registered office ${company.registeredOffice})`;
+const who = `${company.name}, a company registered in England and Wales (company number ${company.number}, registered office ${company.registeredOffice})`;
 
 export const privacyPolicy: LegalDoc = {
   title: "Privacy policy",
@@ -25,7 +25,9 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "Who we are",
       paragraphs: [
-        `${who} is the controller of the personal information described here. We are registered with the Information Commissioner's Office under registration number ${company.icoNumber}.`,
+        `${who} is the controller of the personal information described here.${
+          company.icoNumber ? ` We are registered with the Information Commissioner's Office under registration number ${company.icoNumber}.` : ""
+        }`,
         `Questions about this policy or your information: email ${company.email}.`,
       ],
     },
