@@ -1,535 +1,342 @@
-import { Badge } from "@/components/ui/badge";
-import { Button } from "@/components/ui/button";
-import { Card, CardContent } from "@/components/ui/card";
-import BrandCarousel from "@/components/BrandCarousel";
-import appScreenshot1 from "@/assets/screenshots/app-home.png";
-import appScreenshot2 from "@/assets/screenshots/app-offers.png";
+import { Link } from "react-router-dom";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import {
-  Sparkles,
-  TrendingUp,
-  Tag,
-  Users,
-  Smartphone,
-  Bell,
-  Shield,
-  Wallet,
-  Heart,
-  CheckCircle,
-  Download,
-  Apple,
-  Play,
-  Star,
-} from "lucide-react";
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from "@/components/ui/accordion";
+import Cta from "@/components/Cta";
+import ChangeRequestCard from "@/components/ChangeRequestCard";
+import LeadForm from "@/components/LeadForm";
+import pubBar from "@/assets/photos/pub-bar.webp";
+import cafeOwner from "@/assets/photos/cafe-owner.webp";
+import salonStylist from "@/assets/photos/salon-stylist.webp";
+import tradesDrill from "@/assets/photos/trades-drill.webp";
+import shopOwner from "@/assets/photos/shop-owner.webp";
+import {
+  contact,
+  faqs,
+  generalProblems,
+  homeHero,
+  included,
+  sectors,
+  websiteCheck,
+} from "@/content/site";
+
+const photos: Record<string, { src: string; alt: string; w: number; h: number }> = {
+  "pubs-bars-restaurants": { src: pubBar, alt: "Regulars at the wooden bar of a traditional pub", w: 1100, h: 1650 },
+  "cafes-takeaways": { src: cafeOwner, alt: "A café owner smiling behind her counter", w: 1000, h: 563 },
+  "salons-beauty": { src: salonStylist, alt: "A stylist putting a cape on a client in a salon", w: 900, h: 600 },
+  "trades-home-services": { src: tradesDrill, alt: "A tradesman using a drill on a timber wall", w: 900, h: 600 },
+  "shops-retail": { src: shopOwner, alt: "A shop owner sitting among the clothes in her shop", w: 900, h: 601 },
+};
+
+const steps = [
+  { title: "Book a free website check", body: "We show you what's out of date or broken on your current website and Google listing." },
+  { title: "Send us what you've got", body: "Logo, photos, prices, opening hours, and how customers get in touch or book." },
+  { title: "We build and launch", body: "Your new site goes live on your own domain, and we tidy up your Google listing." },
+  { title: "Message us changes", body: "New prices, new hours, a new offer: send it over and we update it for you." },
+];
+
+
+// General questions only; hospitality-specific ones live on the pub page.
+const generalFaqs = faqs.filter((f) => /domain|email|Where do you work/i.test(f.q));
 
 const Home = () => {
-  const stats = [
-    { label: "Active Offers", value: "500+", icon: Tag },
-    { label: "Happy Users", value: "10K+", icon: Users },
-    { label: "Partner Brands", value: "200+", icon: Sparkles },
-    { label: "Avg Savings", value: "35%", icon: TrendingUp },
-  ];
-
-  const appStoreUrl = "#"; // Replace with actual App Store URL
-  const playStoreUrl = "#"; // Replace with actual Play Store URL
+  const [featured, ...rest] = sectors;
+  const other = rest.find((s) => s.slug === "other")!;
+  const others = rest.filter((s) => s.slug !== "other");
 
   return (
-    <div className="min-h-screen bg-gradient-to-br from-purple-50 via-white to-blue-50">
-      {/* Hero Section - App Focused */}
-      <section className="relative overflow-hidden pt-20 pb-32 px-4 bg-black">
-        <div className="absolute inset-0 bg-grid-pattern opacity-5" />
-        <div className="absolute top-20 right-10 w-72 h-72 bg-[#1CE783] rounded-full mix-blend-screen filter blur-xl opacity-10 animate-blob" />
-        <div className="absolute top-40 left-10 w-72 h-72 bg-[#17c972] rounded-full mix-blend-screen filter blur-xl opacity-10 animate-blob animation-delay-2000" />
-        <div className="absolute bottom-20 left-1/2 w-72 h-72 bg-[#4DF09E] rounded-full mix-blend-screen filter blur-xl opacity-10 animate-blob animation-delay-4000" />
-
-        <div className="container mx-auto max-w-6xl relative z-10">
-          <div className="grid lg:grid-cols-2 gap-12 items-center my-12">
-            {/* Left: Hero Content */}
-            <div className="text-center lg:text-left space-y-8 order-2 lg:order-1">
-              <Badge className="bg-[#1CE783]/20 text-[#1CE783] border-0 px-4 py-2">
-                <Smartphone className="w-4 h-4 mr-2" />
-                Your Smart Savings App
-              </Badge>
-
-              <h1 className="text-5xl md:text-6xl font-bold text-[#1CE783] leading-tight">
-                Save Money
-                <br />
-                <span className="text-white">Effortlessly</span>
-              </h1>
-
-              <p className="text-xl text-gray-300 leading-relaxed max-w-lg mx-auto lg:mx-0">
-                Discover exclusive offers, promo codes, and cashback deals from 
-                top brands worldwide. All in one beautiful app.
-              </p>
-
-              {/* Download Buttons - Primary CTA */}
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
-                <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    className="w-full sm:w-auto bg-[#1CE783] text-black hover:bg-[#17c972] font-semibold px-8 py-7 rounded-xl text-lg"
-                  >
-                    <Apple className="w-6 h-6 mr-3" />
-                    Download on App Store
-                  </Button>
-                </a>
-                <a href={playStoreUrl} target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="w-full sm:w-auto bg-[#1CE783]/10 text-[#1CE783] border-[#1CE783]/30 hover:bg-[#1CE783]/20 px-8 py-7 rounded-xl text-lg backdrop-blur-sm"
-                  >
-                    <Play className="w-6 h-6 mr-3" />
-                    Get on Google Play
-                  </Button>
-                </a>
-              </div>
-
-              <p className="text-gray-400 text-sm">
-                ✓ Free to download &nbsp; ✓ No hidden fees &nbsp; ✓ 10K+ happy users
-              </p>
+    <div className="text-ink">
+      {/* Hero */}
+      <section className="overflow-hidden pt-[104px] md:pt-32" aria-labelledby="hero-title">
+        <div className="wrap grid items-center gap-14 pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24">
+          <div>
+            <h1 id="hero-title" className="display-1 rise">
+              {homeHero.title.map((line, i) => (
+                <span key={line} className={i === 0 ? "block" : "sm:block"}>
+                  {line}
+                  {i < homeHero.title.length - 1 ? " " : ""}
+                </span>
+              ))}
+            </h1>
+            <p className="lede rise mt-7 max-w-[34rem] text-stone" style={{ ["--d" as string]: "120ms" }}>
+              {homeHero.lede}
+            </p>
+            <div
+              className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
+              style={{ ["--d" as string]: "220ms" }}
+            >
+              <Cta to="#contact">{websiteCheck.cta}</Cta>
+              <Cta to="#sectors" variant="outline">
+                Find your type of business
+              </Cta>
             </div>
-
-            {/* Right: App Screenshots */}
-            <div className="relative order-1 lg:order-2 flex justify-center lg:justify-end">
-              <div className="flex gap-4 md:gap-6">
-                {/* First Phone */}
-                <div className="relative w-[180px] sm:w-[220px] md:w-[240px]">
-                  <div className="absolute -inset-4 bg-[#1CE783] rounded-[3rem] blur-2xl opacity-20" />
-                  <div className="relative bg-gray-900 rounded-[2.5rem] p-1.5 shadow-2xl border-2 border-gray-800">
-                    <div className="bg-black rounded-[2rem] overflow-hidden">
-                      <div className="aspect-[9/19.5] relative overflow-hidden">
-                        <img
-                          src={appScreenshot1}
-                          alt="Savv8 Mobile App Home Screen"
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Second Phone */}
-                <div className="relative w-[180px] sm:w-[220px] md:w-[240px] translate-y-8 hidden sm:block">
-                  <div className="absolute -inset-4 bg-[#1CE783] rounded-[3rem] blur-2xl opacity-20" />
-                  <div className="relative bg-gray-900 rounded-[2.5rem] p-1.5 shadow-2xl border-2 border-gray-800">
-                    <div className="bg-black rounded-[2rem] overflow-hidden">
-                      <div className="aspect-[9/19.5] relative overflow-hidden">
-                        <img
-                          src={appScreenshot2}
-                          alt="Savv8 Mobile App Offers Screen"
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
+            <p className="rise mt-4 text-[15px] text-stone" style={{ ["--d" as string]: "280ms" }}>
+              {websiteCheck.pitch}
+            </p>
           </div>
 
-          {/* Stats Grid */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 mt-16">
-            {stats.map((stat, index) => (
-              <Card
-                key={index}
-                className="border-0 bg-white/10 backdrop-blur-sm shadow-lg hover:shadow-xl transition-all"
-              >
-                <CardContent className="p-6 text-center">
-                  <stat.icon className="w-8 h-8 mx-auto mb-3 text-[#1CE783]" />
-                  <div className="text-3xl font-bold text-white">{stat.value}</div>
-                  <div className="text-sm text-gray-400 mt-1">{stat.label}</div>
-                </CardContent>
-              </Card>
-            ))}
+          {/* Photo collage with example change requests floating over it */}
+          <div className="relative mx-auto w-full max-w-[560px] pb-28 pt-24 sm:pb-16 sm:pt-0 lg:max-w-none lg:pb-10">
+            <div className="relative ml-auto w-[86%] sm:w-[78%]">
+              <img
+                src={cafeOwner}
+                alt="A café owner smiling behind her counter"
+                width={1000}
+                height={563}
+                fetchPriority="high"
+                className="aspect-[4/5] w-full rounded-[28px] object-cover object-[45%_center]"
+              />
+            </div>
+            <ChangeRequestCard
+              business="Electrician"
+              request="Please add Chelmsford and Braintree to the areas we cover."
+              flipAt={1700}
+              delay={450}
+              className="absolute left-0 top-0 w-[82%] max-w-[320px] sm:top-10 lg:-left-6 lg:max-w-[280px] xl:max-w-[320px]"
+            />
+            <ChangeRequestCard
+              business="Café"
+              request="New winter menu is attached. Can it go up this week?"
+              flipAt={2500}
+              delay={650}
+              className="absolute bottom-0 right-0 w-[82%] max-w-[320px] sm:bottom-2 lg:right-0 lg:max-w-[280px] xl:max-w-[320px]"
+            />
           </div>
         </div>
       </section>
 
-      {/* What is Savv8 Section */}
-      <section className="py-20 px-4 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-16">
-            <Badge className="bg-[#E6FFF2] text-black border-0 mb-3">
-              <Sparkles className="w-3 h-3 mr-1" />
-              What We Do
-            </Badge>
-            <h2 className="text-4xl md:text-5xl font-bold text-gray-900 mb-4">
-              Your Smart Savings Companion
+      {/* Sector chooser: the green band docks straight under the hero */}
+      <section
+        id="sectors"
+        className="on-dark scroll-mt-20 bg-pine py-24 text-white md:py-28"
+        aria-labelledby="sectors-title"
+      >
+        <div className="wrap">
+          <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr] lg:items-end">
+            <h2 id="sectors-title" className="display-2 max-w-[16ch]">
+              What kind of business are you?
             </h2>
-            <p className="text-xl text-gray-600 max-w-3xl mx-auto">
-              Savv8 is your all-in-one mobile app for discovering and managing exclusive discounts,
-              promo codes, and cashback deals from top brands worldwide.
+            <p className="lede max-w-md text-pine-soft lg:justify-self-end">
+              Pick yours to see how we'd help. Not listed? Choose "Something else" and tell us about it.
             </p>
           </div>
 
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mb-16">
-            <Card className="border-0 shadow-lg hover:shadow-xl transition-all">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#E6FFF2] to-[#4DF09E] flex items-center justify-center">
-                  <Bell className="w-8 h-8 text-black" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">Real-Time Alerts</h3>
-                <p className="text-gray-600 text-sm">
-                  Get instant notifications when new deals match your interests
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-0 shadow-lg hover:shadow-xl transition-all">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#4DF09E] to-[#1CE783] flex items-center justify-center">
-                  <Shield className="w-8 h-8 text-black" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">Verified Deals</h3>
-                <p className="text-gray-600 text-sm">
-                  All offers are verified and tested to ensure they work
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-0 shadow-lg hover:shadow-xl transition-all">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#1CE783] to-[#17c972] flex items-center justify-center">
-                  <Wallet className="w-8 h-8 text-black" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">Track Savings</h3>
-                <p className="text-gray-600 text-sm">
-                  Monitor how much you've saved with detailed analytics
-                </p>
-              </CardContent>
-            </Card>
-
-            <Card className="border-0 shadow-lg hover:shadow-xl transition-all">
-              <CardContent className="p-6 text-center">
-                <div className="w-16 h-16 mx-auto mb-4 rounded-2xl bg-gradient-to-br from-[#E6FFF2] to-[#4DF09E] flex items-center justify-center">
-                  <Heart className="w-8 h-8 text-black" />
-                </div>
-                <h3 className="font-semibold text-lg mb-2">Personalized</h3>
-                <p className="text-gray-600 text-sm">
-                  AI-powered recommendations based on your preferences
-                </p>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* How It Works */}
-          <div className="bg-gradient-to-br from-[#E6FFF2] to-[#4DF09E] rounded-3xl p-8 md:p-12">
-            <div className="text-center mb-12">
-              <h3 className="text-3xl font-bold text-gray-900 mb-3">How Savv8 Works</h3>
-              <p className="text-gray-600">Get started in three simple steps</p>
-            </div>
-
-            <div className="grid md:grid-cols-3 gap-8">
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-black text-[#1CE783] flex items-center justify-center text-3xl font-bold shadow-lg">
-                  1
-                </div>
-                <h4 className="font-semibold text-xl mb-3">Download the App</h4>
-                <p className="text-gray-600">
-                  Get Savv8 free on the App Store or Google Play
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-black text-[#1CE783] flex items-center justify-center text-3xl font-bold shadow-lg">
-                  2
-                </div>
-                <h4 className="font-semibold text-xl mb-3">Set Your Preferences</h4>
-                <p className="text-gray-600">
-                  Tell us your favorite brands and categories
-                </p>
-              </div>
-
-              <div className="text-center">
-                <div className="w-20 h-20 mx-auto mb-6 rounded-full bg-black text-[#1CE783] flex items-center justify-center text-3xl font-bold shadow-lg">
-                  3
-                </div>
-                <h4 className="font-semibold text-xl mb-3">Start Saving</h4>
-                <p className="text-gray-600">
-                  Browse deals and watch your savings grow
-                </p>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* App Features Section */}
-      <section className="py-20 px-4 bg-gradient-to-br from-black via-[#1a1a1a] to-black text-white overflow-hidden">
-        <div className="container mx-auto max-w-6xl">
-          <div className="grid lg:grid-cols-2 gap-12 items-center">
-            {/* Left: App Info */}
-            <div>
-              <Badge className="bg-[#1CE783]/20 text-[#1CE783] border-0 mb-4">
-                <Download className="w-3 h-3 mr-1" />
-                Mobile App
-              </Badge>
-              <h2 className="text-4xl md:text-5xl font-bold mb-6 text-[#1CE783]">
-                Why Choose Our App?
-              </h2>
-              <p className="text-lg text-gray-300 mb-8">
-                Experience the best way to save money. Our mobile app gives you 
-                access to exclusive deals you won't find anywhere else.
-              </p>
-
-              {/* Features List */}
-              <div className="space-y-4 mb-8">
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-6 h-6 text-[#1CE783] flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-semibold mb-1">Mobile-Exclusive Deals</h4>
-                    <p className="text-gray-400 text-sm">
-                      Access special offers only available on the app
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-6 h-6 text-[#1CE783] flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-semibold mb-1">Push Notifications</h4>
-                    <p className="text-gray-400 text-sm">
-                      Never miss a deal with smart, personalized alerts
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-6 h-6 text-[#1CE783] flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-semibold mb-1">One-Tap Redemption</h4>
-                    <p className="text-gray-400 text-sm">
-                      Redeem offers instantly with a single tap
-                    </p>
-                  </div>
-                </div>
-                <div className="flex items-start gap-3">
-                  <CheckCircle className="w-6 h-6 text-[#1CE783] flex-shrink-0 mt-1" />
-                  <div>
-                    <h4 className="font-semibold mb-1">Offline Access</h4>
-                    <p className="text-gray-400 text-sm">
-                      View saved offers even without internet
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Download Buttons */}
-              <div className="flex flex-col sm:flex-row gap-4">
-                <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    className="w-full sm:w-auto bg-[#1CE783] text-black hover:bg-[#17c972] font-semibold px-6 py-6 rounded-xl"
-                  >
-                    <Apple className="w-5 h-5 mr-2" />
-                    App Store
-                  </Button>
-                </a>
-                <a href={playStoreUrl} target="_blank" rel="noopener noreferrer">
-                  <Button
-                    size="lg"
-                    variant="outline"
-                    className="w-full sm:w-auto bg-[#1CE783]/10 text-[#1CE783] border-[#1CE783]/30 hover:bg-[#1CE783]/20 px-6 py-6 rounded-xl backdrop-blur-sm"
-                  >
-                    <Play className="w-5 h-5 mr-2" />
-                    Google Play
-                  </Button>
-                </a>
-              </div>
-            </div>
-
-            {/* Right: App Screenshots */}
-            <div className="relative">
-              <div className="relative z-10 flex gap-6 justify-center">
-                {/* Phone */}
-                <div className="relative w-[240px] md:w-[280px]">
-                  <div className="absolute inset-0 bg-[#1CE783] rounded-[3rem] blur-2xl opacity-30" />
-                  <div className="relative bg-gray-900 rounded-[3rem] p-2 shadow-2xl border-4 border-gray-800">
-                    <div className="bg-black rounded-[2.5rem] overflow-hidden">
-                      <div className="bg-black aspect-[9/19.5] relative overflow-hidden">
-                        <img
-                          src={appScreenshot1}
-                          alt="Savv8 Mobile App"
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Second Phone - hidden on mobile */}
-                <div className="relative w-[240px] md:w-[280px] hidden md:block translate-y-12">
-                  <div className="absolute inset-0 bg-[#1CE783] rounded-[3rem] blur-2xl opacity-30" />
-                  <div className="relative bg-gray-900 rounded-[3rem] p-2 shadow-2xl border-4 border-gray-800">
-                    <div className="bg-black rounded-[2.5rem] overflow-hidden">
-                      <div className="bg-black aspect-[9/19.5] relative overflow-hidden">
-                        <img
-                          src={appScreenshot2}
-                          alt="Savv8 Mobile App Offers"
-                          className="w-full h-full object-cover object-top"
-                        />
-                      </div>
-                    </div>
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Top Brands Section with Carousel */}
-      <section className="py-20 px-4 bg-white overflow-hidden">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <Badge className="bg-purple-100 text-purple-700 border-0 mb-3">
-              <Sparkles className="w-3 h-3 mr-1" />
-              Partners
-            </Badge>
-            <h2 className="text-4xl font-bold text-gray-900">Brands You'll Love</h2>
-            <p className="text-gray-600 mt-2">
-              Access exclusive deals from 200+ top brands in the app
-            </p>
-          </div>
-
-          {/* Infinite scrolling brand carousel */}
-          <BrandCarousel speed={40} pauseOnHover={true} />
-
-          <div className="text-center mt-12">
-            <p className="text-gray-600 mb-6">
-              And many more brands available exclusively in the app!
-            </p>
-          </div>
-        </div>
-      </section>
-
-      {/* Who Can Save Section */}
-      <section className="py-20 px-4 bg-gradient-to-br from-[#E6FFF2] to-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl md:text-5xl font-bold mb-6 text-black">
-              Who Can Save with Savv8?
-            </h2>
-            <p className="text-xl text-gray-700 max-w-3xl mx-auto">
-              Savv8 is for everyone! Whether you're a frontline hero, a student, or simply
-              looking to save money, we have exclusive discounts tailored for you.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4">
-            {[
-              "Students & Graduates",
-              "Healthcare Workers",
-              "Emergency Services",
-              "Armed Forces & Veterans",
-              "Teachers & Educators",
-              "Social Care Workers",
-              "Families & Parents",
-              "Young Professionals",
-              "Seniors & Retirees",
-              "Small Business Owners",
-              "Freelancers",
-              "Everyone Else",
-            ].map((group, index) => (
-              <div
-                key={index}
-                className="flex items-center gap-2 p-4 bg-white rounded-xl border border-[#1CE783]/20 hover:border-[#1CE783] transition-all hover:shadow-lg"
+          <ul className="mt-14 grid gap-4 md:grid-cols-2 lg:grid-cols-3 lg:grid-rows-[auto_auto]">
+            <li className="md:col-span-2 lg:col-span-1 lg:row-span-2">
+              <Link
+                to={featured.href!}
+                className="group relative flex h-full min-h-[360px] flex-col sm:min-h-[420px] justify-end overflow-hidden rounded-[28px] bg-ink p-7 text-white sm:p-8"
               >
-                <CheckCircle className="w-5 h-5 text-[#17c972] flex-shrink-0" />
-                <span className="text-sm font-medium text-gray-800">{group}</span>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Testimonials Section */}
-      <section className="py-20 px-4 bg-white">
-        <div className="container mx-auto max-w-6xl">
-          <div className="text-center mb-12">
-            <Badge className="bg-[#E6FFF2] text-black border-0 mb-3">
-              <Star className="w-3 h-3 mr-1" />
-              User Reviews
-            </Badge>
-            <h2 className="text-4xl font-bold text-gray-900">What Our Users Say</h2>
-          </div>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                name: "Sarah M.",
-                review:
-                  "Saved over £200 in my first month! The app makes it so easy to find deals I actually want.",
-                rating: 5,
-              },
-              {
-                name: "James K.",
-                review:
-                  "As a healthcare worker, I love the exclusive discounts. The notifications are really helpful too.",
-                rating: 5,
-              },
-              {
-                name: "Emily R.",
-                review:
-                  "Best savings app I've used. Clean design and the deals are always verified and working.",
-                rating: 5,
-              },
-            ].map((testimonial, index) => (
-              <Card key={index} className="border-0 shadow-lg">
-                <CardContent className="p-6">
-                  <div className="flex mb-4">
-                    {[...Array(testimonial.rating)].map((_, i) => (
-                      <Star
-                        key={i}
-                        className="w-5 h-5 text-yellow-400 fill-yellow-400"
+                <img
+                  src={photos[featured.slug].src}
+                  alt=""
+                  width={photos[featured.slug].w}
+                  height={photos[featured.slug].h}
+                  loading="lazy"
+                  className="absolute inset-0 h-full w-full object-cover opacity-70 transition-transform duration-700 ease-out group-hover:scale-[1.03]"
+                />
+                <span className="absolute inset-0 bg-gradient-to-t from-ink via-ink/50 to-transparent" aria-hidden="true" />
+                <span className="relative">
+                  <span className="inline-flex rounded-full bg-white px-3 py-1 text-xs font-semibold text-ink">
+                    Full details and prices
+                  </span>
+                  <span className="display-3 mt-4 block">{featured.name}</span>
+                  <span className="mt-2 block max-w-sm text-white/80">{featured.blurb}</span>
+                  <span className="mt-6 inline-flex items-center gap-2 font-semibold text-malachite">
+                    See how it works for you
+                    <ArrowUpRight className="h-5 w-5 transition-transform group-hover:rotate-45" aria-hidden="true" />
+                  </span>
+                </span>
+              </Link>
+            </li>
+            {others.map((s) => {
+              const photo = photos[s.slug];
+              return (
+                <li key={s.slug}>
+                  <Link
+                    to={`/contact?type=${s.slug}`}
+                    className="group flex h-full flex-row overflow-hidden rounded-[24px] bg-pine-raised sm:flex-col ring-1 ring-inset ring-pine-line transition-colors hover:bg-[#174634]"
+                  >
+                    {photo && (
+                      <img
+                        src={photo.src}
+                        alt=""
+                        width={photo.w}
+                        height={photo.h}
+                        loading="lazy"
+                        className="w-28 shrink-0 object-cover sm:aspect-[16/9] sm:w-full"
                       />
-                    ))}
-                  </div>
-                  <p className="text-gray-600 mb-4">"{testimonial.review}"</p>
-                  <p className="font-semibold text-gray-900">{testimonial.name}</p>
-                </CardContent>
-              </Card>
-            ))}
+                    )}
+                    <span className="flex min-w-0 flex-1 flex-col p-4 sm:p-6">
+                      <span className="font-display text-xl font-medium tracking-[-0.01em]">{s.name}</span>
+                      <span className="mt-1.5 flex-1 text-[15px] text-pine-soft sm:mt-2 sm:text-base">{s.blurb}</span>
+                      <span className="mt-3 inline-flex items-center gap-2 text-sm font-semibold text-white sm:mt-5">
+                        <span>
+                          Talk to us<span className="hidden sm:inline"> about your business</span>
+                        </span>
+                        <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+                      </span>
+                    </span>
+                  </Link>
+                </li>
+              );
+            })}
+          </ul>
+
+          <Link
+            to={`/contact?type=${other.slug}`}
+            className="group mt-4 flex flex-col gap-4 rounded-[24px] p-6 ring-1 ring-inset ring-pine-line transition-colors hover:bg-pine-raised sm:flex-row sm:items-center sm:justify-between sm:p-7"
+          >
+            <span>
+              <span className="font-display text-xl font-medium tracking-[-0.01em]">{other.name}?</span>
+              <span className="mt-1 block text-pine-soft">{other.blurb}</span>
+            </span>
+            <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-malachite">
+              Talk to us about your business
+              <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
+            </span>
+          </Link>
+        </div>
+      </section>
+
+      {/* The problem first (old or broken website), then what we do about it */}
+      <section className="py-24 md:py-32" aria-labelledby="problems-title">
+        <div className="wrap">
+          <h2 id="problems-title" className="display-2 max-w-[24ch]">
+            Customers check you online before they visit.{" "}
+            <span className="text-stone/70">
+              When your website is old or broken, they go somewhere else.
+            </span>
+          </h2>
+          <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <h3 className="font-display text-xl font-medium">Sound familiar?</h3>
+              <ul className="mt-4 border-t border-border">
+                {generalProblems.map((p) => (
+                  <li key={p.title} className="flex gap-4 border-b border-border py-5">
+                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#FBE4E1] text-[#A3261A]">
+                      <X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block text-[17px] font-medium leading-snug">{p.title}</span>
+                      {p.examples && (
+                        <span className="mt-3 flex flex-wrap gap-2">
+                          {p.examples.map((e) => (
+                            <span key={e} className="rounded-full bg-paper px-3 py-1 text-sm text-ink/80">
+                              {e}
+                            </span>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-display text-xl font-medium">What we do about it</h3>
+              <ul className="mt-4 border-t border-border">
+                {included.map((item) => (
+                  <li key={item} className="flex items-center gap-4 border-b border-border py-4 text-[17px] font-medium">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-malachite-tint text-malachite-deep">
+                      <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <Cta to="#contact">{websiteCheck.cta}</Cta>
+              </div>
+            </div>
           </div>
         </div>
       </section>
 
-      {/* Final CTA Section */}
-      <section className="py-24 px-4 bg-gradient-to-br from-black via-[#1a1a1a] to-black">
-        <div className="container mx-auto max-w-4xl text-center text-white">
-          <Sparkles className="w-16 h-16 mx-auto mb-6 animate-pulse text-[#1CE783]" />
-          <h2 className="text-4xl md:text-5xl font-bold mb-6 text-[#1CE783]">
-            Ready to Start Saving?
+      {/* How it works: a real sequence, so numbered */}
+      <section id="how-it-works" className="scroll-mt-20 bg-paper py-24 md:py-32" aria-labelledby="how-title">
+        <div className="wrap">
+          <h2 id="how-title" className="display-2 max-w-[18ch]">
+            No briefs, no jargon, no logins to remember.
           </h2>
-          <p className="text-xl text-gray-300 mb-10 max-w-2xl mx-auto">
-            Join thousands of savvy shoppers and get access to exclusive deals
-            tailored just for you. Download the app now — it's free!
-          </p>
+          <ol className="mt-14 grid gap-px overflow-hidden rounded-[28px] bg-border sm:grid-cols-2 lg:grid-cols-4">
+            {steps.map((s, i) => (
+              <li key={s.title} className="flex flex-col bg-white p-7 md:p-8">
+                <span
+                  className="font-display text-4xl font-medium leading-none tracking-[-0.03em] text-malachite-deep"
+                  aria-hidden="true"
+                >
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-10 font-display text-xl font-medium tracking-[-0.01em]">
+                  <span className="sr-only">Step {i + 1}: </span>
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-stone">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
 
-          {/* Download Buttons - Final CTA */}
-          <div className="flex flex-col sm:flex-row gap-4 justify-center">
-            <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                className="w-full sm:w-auto bg-[#1CE783] text-black hover:bg-[#17c972] font-semibold px-10 py-7 rounded-xl text-lg"
-              >
-                <Apple className="w-6 h-6 mr-3" />
-                Download on App Store
-              </Button>
-            </a>
-            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer">
-              <Button
-                size="lg"
-                variant="outline"
-                className="w-full sm:w-auto bg-[#1CE783]/10 text-[#1CE783] border-[#1CE783]/30 hover:bg-[#1CE783]/20 px-10 py-7 rounded-xl text-lg backdrop-blur-sm"
-              >
-                <Play className="w-6 h-6 mr-3" />
-                Get on Google Play
-              </Button>
-            </a>
+      {/* FAQ */}
+      <section id="faq" className="scroll-mt-24 py-24 md:py-32" aria-labelledby="faq-title">
+        <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
+          <div>
+            <h2 id="faq-title" className="display-2">Good to know</h2>
+            <p className="mt-5 max-w-sm text-stone">
+              Prices and details for pubs, bars and restaurants are on{" "}
+              <Link to={featured.href!} className="font-semibold text-malachite-deep underline">
+                their own page
+              </Link>
+              . Anything else? Email{" "}
+              <a className="font-semibold text-malachite-deep underline" href={`mailto:${contact.email}`}>
+                {contact.email}
+              </a>
+              .
+            </p>
           </div>
+          <Accordion type="single" collapsible className="border-t border-border">
+            {generalFaqs.map((f) => (
+              <AccordionItem key={f.q} value={f.q} className="border-border">
+                <AccordionTrigger className="gap-6 py-6 text-left font-display text-xl font-medium tracking-[-0.01em] hover:no-underline [&>svg]:h-5 [&>svg]:w-5">
+                  {f.q}
+                </AccordionTrigger>
+                <AccordionContent className="max-w-2xl pb-6 text-base leading-relaxed text-stone">
+                  {f.a}
+                </AccordionContent>
+              </AccordionItem>
+            ))}
+          </Accordion>
+        </div>
+      </section>
 
-          <p className="text-gray-500 text-sm mt-8">
-            Free to download • No hidden fees • Cancel anytime
-          </p>
+      {/* Contact */}
+      <section id="contact" className="scroll-mt-20 pb-24 md:pb-32" aria-labelledby="contact-title">
+        <div className="wrap">
+          <div className="on-dark grid gap-10 rounded-[32px] bg-pine p-5 text-white sm:gap-12 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16 lg:p-14">
+            <div>
+              <h2 id="contact-title" className="display-2 max-w-[12ch]">
+                See what your customers see.
+              </h2>
+              <p className="lede mt-6 max-w-md text-pine-soft">
+                {websiteCheck.detail}
+              </p>
+              <p className="mt-8 text-pine-soft">
+                Prefer email?{" "}
+                <a className="font-semibold text-lime underline" href={`mailto:${contact.email}`}>
+                  {contact.email}
+                </a>
+              </p>
+            </div>
+            <div className="min-w-0 rounded-[24px] bg-white p-5 text-ink [--focus:#040405] sm:p-8">
+              <LeadForm />
+            </div>
+          </div>
         </div>
       </section>
     </div>

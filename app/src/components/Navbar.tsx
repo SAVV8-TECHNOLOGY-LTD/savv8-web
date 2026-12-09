@@ -1,142 +1,115 @@
-import { useState, useEffect } from "react";
-import { Button } from "@/components/ui/button";
-import { Menu, X, Apple, Play } from "lucide-react";
-import { useNavigate, useLocation, Link } from "react-router-dom";
-import savv8Logo from "@/assets/savv8_logo.png";
+import { useEffect, useState } from "react";
+import { Link, useLocation } from "react-router-dom";
+import { Menu, X } from "lucide-react";
+import Cta from "@/components/Cta";
+import wordmark from "@/assets/savv8_wordmark.png";
+
+const links = [
+  { label: "Who we help", href: "/#sectors" },
+  { label: "How it works", href: "/#how-it-works" },
+  { label: "Pubs & restaurants", href: "/pubs-bars-restaurants" },
+  { label: "About", href: "/about" },
+  { label: "Contact", href: "/contact" },
+];
 
 const Navbar = () => {
-  const [isScrolled, setIsScrolled] = useState(false);
-  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const navigate = useNavigate();
-  const location = useLocation();
-
-  const appStoreUrl = "#"; // Replace with actual App Store URL
-  const playStoreUrl = "#"; // Replace with actual Play Store URL
+  const [scrolled, setScrolled] = useState(false);
+  const [open, setOpen] = useState(false);
+  const { pathname } = useLocation();
+  // Pages with their own form scroll to it; everywhere else goes to the contact page.
+  const ctaHref = pathname === "/" || pathname === "/pubs-bars-restaurants" ? "#contact" : "/contact";
 
   useEffect(() => {
-    const handleScroll = () => {
-      setIsScrolled(window.scrollY > 20);
-    };
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
   }, []);
 
-  const handleLogoClick = () => {
-    navigate('/');
-    window.scrollTo({ top: 0, behavior: "smooth" });
-  };
+  useEffect(() => setOpen(false), [pathname]);
 
-  const navItems = [
-    { label: "About", path: "/about" },
-  ];
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setOpen(false);
+    window.addEventListener("keydown", onKey);
+    return () => window.removeEventListener("keydown", onKey);
+  }, [open]);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        isScrolled 
-          ? "bg-white/95 backdrop-blur-lg shadow-md" 
-          : "bg-white/95 backdrop-blur-sm"
+    <header
+      className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow duration-300 ${
+        scrolled || open ? "shadow-[0_1px_0_rgba(4,4,5,0.08)]" : ""
       }`}
     >
-      <div className="container mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16 md:h-20">
-          {/* Logo */}
-          <div className="flex items-center gap-3 cursor-pointer" onClick={handleLogoClick}>
-              <img src={savv8Logo} alt="Savv8" className="w-[150px] h-[350px]  object-contain" />
-            
-          </div>
+      <a
+        href="#main"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+      >
+        Skip to content
+      </a>
+      <nav className="wrap flex h-[68px] items-center justify-between gap-6 md:h-20" aria-label="Main">
+        <Link to="/" className="shrink-0 rounded-md">
+          <img src={wordmark} alt="Savv8 home" width={255} height={76} className="h-8 w-auto md:h-9" />
+        </Link>
 
-          {/* Desktop Navigation */}
-          <div className="hidden md:flex items-center gap-6">
-            {navItems.map((item) => (
-              <Link
-                key={item.path}
-                to={item.path}
-                className={`font-medium transition-colors px-3 py-2 rounded-lg ${
-                  location.pathname === item.path
-                    ? "text-black bg-[#1CE783]" 
-                    : "text-gray-700 hover:text-black hover:bg-[#E6FFF2]"
-                }`}
-              >
-                {item.label}
-              </Link>
-            ))}
-          </div>
-
-          {/* Desktop Actions - Download Buttons */}
-          <div className="hidden md:flex items-center gap-3">
-            <a href={appStoreUrl} target="_blank" rel="noopener noreferrer">
-              <Button
-                size="sm"
-                className="bg-black hover:bg-gray-800 text-white font-medium rounded-full px-4"
-              >
-                <Apple className="w-4 h-4 mr-2" />
-                App Store
-              </Button>
-            </a>
-            <a href={playStoreUrl} target="_blank" rel="noopener noreferrer">
-              <Button
-                size="sm"
-                className="bg-[#1CE783] hover:bg-[#17c972] text-black font-medium rounded-full px-4"
-              >
-                <Play className="w-4 h-4 mr-2" />
-                Google Play
-              </Button>
-            </a>
-          </div>
-
-          {/* Mobile Menu Button */}
-          <button
-            className="md:hidden text-gray-700"
-            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
-          >
-            {isMobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
-          </button>
-        </div>
-
-        {/* Mobile Menu */}
-        {isMobileMenuOpen && (
-          <div className="md:hidden bg-white border-t border-gray-200 animate-fade-in">
-            <div className="flex flex-col space-y-1 py-4">
-              {navItems.map((item) => (
-                <Link
-                  key={item.path}
-                  to={item.path}
-                  onClick={() => setIsMobileMenuOpen(false)}
-                  className={`px-4 py-3 font-medium transition-colors rounded-lg mx-2 ${
-                    location.pathname === item.path
-                      ? "text-black bg-[#1CE783]" 
-                      : "text-gray-700 hover:text-black hover:bg-[#E6FFF2]"
+        <ul className="hidden items-center gap-1 lg:flex">
+          {links.map((l) => {
+            const current = !l.href.includes("#") && pathname === l.href;
+            return (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  aria-current={current ? "page" : undefined}
+                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium transition-colors xl:px-4 hover:bg-paper hover:text-ink ${
+                    current ? "text-ink underline decoration-malachite decoration-2" : "text-stone"
                   }`}
                 >
-                  {item.label}
-                </Link>
-              ))}
-              <div className="px-2 pt-4 space-y-2">
-                <a href={appStoreUrl} target="_blank" rel="noopener noreferrer" className="block">
-                  <Button
-                    className="w-full bg-black hover:bg-gray-800 text-white font-medium"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Apple className="w-4 h-4 mr-2" />
-                    Download on App Store
-                  </Button>
+                  {l.label}
                 </a>
-                <a href={playStoreUrl} target="_blank" rel="noopener noreferrer" className="block">
-                  <Button
-                    className="w-full bg-[#1CE783] hover:bg-[#17c972] text-black font-semibold"
-                    onClick={() => setIsMobileMenuOpen(false)}
-                  >
-                    <Play className="w-4 h-4 mr-2" />
-                    Get on Google Play
-                  </Button>
+              </li>
+            );
+          })}
+        </ul>
+
+        <Cta to={ctaHref} className="hidden lg:inline-flex">
+          Free website check
+        </Cta>
+
+        <button
+          type="button"
+          className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink hover:bg-paper lg:hidden"
+          aria-expanded={open}
+          aria-controls="mobile-menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          onClick={() => setOpen((o) => !o)}
+        >
+          {open ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
+        </button>
+      </nav>
+
+      {open && (
+        <div id="mobile-menu" className="h-[calc(100dvh-68px)] overflow-y-auto border-t border-border bg-white lg:hidden">
+          <ul className="wrap flex flex-col py-3">
+            {links.map((l) => (
+              <li key={l.href}>
+                <a
+                  href={l.href}
+                  onClick={() => setOpen(false)}
+                  className="flex items-center justify-between border-b border-border py-4 font-display text-2xl font-medium tracking-[-0.02em] text-ink"
+                >
+                  {l.label}
                 </a>
-              </div>
-            </div>
-          </div>
-        )}
-      </div>
-    </nav>
+              </li>
+            ))}
+            <li className="pt-5 pb-3">
+              <Cta to={ctaHref} onClick={() => setOpen(false)} className="w-full">
+                Book a free website check
+              </Cta>
+            </li>
+          </ul>
+        </div>
+      )}
+    </header>
   );
 };
 
