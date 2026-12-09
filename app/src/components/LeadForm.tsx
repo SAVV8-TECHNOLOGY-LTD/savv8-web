@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { Fragment, useState } from "react";
 import { ArrowUpRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
@@ -24,6 +24,8 @@ type Field = {
   placeholder?: string;
   /** Checks a filled-in value; returns an error message or null. */
   check?: (v: string) => string | null;
+  /** Phone and email: either one is enough. */
+  either?: boolean;
 };
 
 const fields: Field[] = [
@@ -33,7 +35,8 @@ const fields: Field[] = [
     id: "phone",
     label: "Phone",
     type: "tel",
-    required: true,
+    required: false,
+    either: true,
     autoComplete: "tel",
     inputMode: "tel",
     check: (v) =>
@@ -45,7 +48,8 @@ const fields: Field[] = [
     id: "email",
     label: "Email",
     type: "email",
-    required: true,
+    required: false,
+    either: true,
     autoComplete: "email",
     inputMode: "email",
     check: (v) => (/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? null : "Enter an email address, like you@yourbusiness.co.uk."),
@@ -57,8 +61,7 @@ const fields: Field[] = [
     required: false,
     autoComplete: "url",
     inputMode: "url",
-    placeholder: "yourbusiness.co.uk",
-    check: (v) => (/^\S+\.\S+$/.test(v) ? null : "Enter the web address, like yourbusiness.co.uk."),
+    placeholder: "e.g. yourbusiness.co.uk or a Facebook page",
   },
 ];
 
@@ -66,8 +69,17 @@ const missing: Record<string, string> = {
   business: "Choose your type of business.",
   venue: "Enter your business name.",
   name: "Enter your name.",
-  phone: "Enter a phone number so we can arrange the check.",
-  email: "Enter your email address.",
+  contact: "Enter a phone number or an email address, so we can arrange your check.",
+};
+
+// Names used in the error summary.
+const names: Record<string, string> = {
+  business: "Type of business",
+  venue: "Business name",
+  name: "Your name",
+  contact: "Phone or email",
+  phone: "Phone",
+  email: "Email",
 };
 
 const validate = (data: Record<string, string>, needsType: boolean) => {
@@ -82,6 +94,7 @@ const validate = (data: Record<string, string>, needsType: boolean) => {
       if (msg) errors[f.id] = msg;
     }
   }
+  if (!(data.phone ?? "").trim() && !(data.email ?? "").trim()) errors.contact = missing.contact;
   return errors;
 };
 
@@ -99,13 +112,16 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
   // Clear a field's error as soon as it's fixed.
   const recheck = (e: React.SyntheticEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name } = e.currentTarget;
-    if (!errors[name] || !e.currentTarget.form) return;
+    const keys = name === "phone" || name === "email" ? [name, "contact"] : [name];
+    if (!keys.some((k) => errors[k]) || !e.currentTarget.form) return;
     const data = Object.fromEntries(new FormData(e.currentTarget.form)) as Record<string, string>;
     const next = validate(data, !businessType);
     setErrors((prev) => {
       const copy = { ...prev };
-      if (next[name]) copy[name] = next[name];
-      else delete copy[name];
+      for (const k of keys) {
+        if (next[k]) copy[k] = next[k];
+        else delete copy[k];
+      }
       return copy;
     });
   };
@@ -119,7 +135,7 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
     setErrors(found);
     const first = Object.keys(found)[0];
     if (first) {
-      (form.elements.namedItem(first) as HTMLElement | null)?.focus();
+      (form.elements.namedItem(first === "contact" ? "phone" : first) as HTMLElement | null)?.focus();
       return;
     }
 
@@ -236,10 +252,19 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
         </div>
       )}
       {fields.map((f) => (
-        <div key={f.id} className={f.id === "website" ? "sm:col-span-2" : ""}>
+        <Fragment key={f.id}>
+        {f.id === "phone" && (
+          <div className="-mb-2 sm:col-span-2">
+            <p id="contact-hint" className="text-sm text-stone">
+              Phone or email: one is enough.
+            </p>
+            {errorText("contact")}
+          </div>
+        )}
+        <div className={f.id === "website" ? "sm:col-span-2" : ""}>
           <Label htmlFor={f.id} className="text-sm font-medium text-ink">
             {f.id === "venue" && businessType?.startsWith("Pub") ? "Venue name" : f.label}
-            {!f.required && <span className="font-normal text-stone"> (optional)</span>}
+            {!f.required && !f.either && <span className="font-normal text-stone"> (optional)</span>}
           </Label>
           <Input
             id={f.id}
@@ -250,12 +275,17 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
             inputMode={f.inputMode}
             placeholder={f.placeholder}
             onBlur={recheck}
-            aria-invalid={errors[f.id] ? true : undefined}
-            aria-describedby={errorId(f.id)}
-            className={inputCls + invalidCls(f.id) + " h-12 placeholder:text-stone"}
+            aria-invalid={errors[f.id] || (f.either && errors.contact) ? true : undefined}
+            aria-describedby={
+              [f.either ? "contact-hint" : "", f.either ? errorId("contact") : "", errorId(f.id)]
+                .filter(Boolean)
+                .join(" ") || undefined
+            }
+            className={inputCls + invalidCls(f.id) + (f.either ? invalidCls("contact") : "") + " h-12 placeholder:text-stone"}
           />
           {errorText(f.id)}
         </div>
+        </Fragment>
       ))}
       <div className="sm:col-span-2">
         <Label htmlFor="message" className="text-sm font-medium text-ink">
@@ -263,6 +293,15 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
         </Label>
         <Textarea id="message" name="message" rows={4} className={inputCls + " py-3"} />
       </div>
+      {Object.keys(errors).length > 1 && (
+        <p role="alert" className="rounded-xl bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
+          Check these before we can book your check:{" "}
+          {Object.keys(errors)
+            .map((k) => names[k] ?? k)
+            .join(", ")}
+          .
+        </p>
+      )}
       <div className="flex flex-col items-start gap-3 sm:col-span-2">
         <button
           type="submit"
@@ -278,15 +317,10 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
           </span>
         </button>
         <p className="text-sm text-stone">
-          Free, no obligation. {contact.replyPromise || "We'll call to arrange a time."}
+          Free, no obligation. {contact.replyPromise || "We'll call or email to arrange a time."}
           {!endpoint && " Pressing the button opens your email app with your details filled in."}
         </p>
       </div>
-      {Object.keys(errors).length > 1 && (
-        <p role="alert" className="rounded-xl bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
-          {Object.keys(errors).length} fields need a look before we can book your check.
-        </p>
-      )}
       {status === "error" && (
         <p role="alert" className="rounded-xl bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
           Your request didn't send. Check your connection and try again, or email {contact.email}.

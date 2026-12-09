@@ -7,31 +7,30 @@ import { prefersReducedMotion, useInViewOnce } from "@/hooks/useInViewOnce";
 type Props = { className?: string; delay?: number };
 
 /**
- * The home hero's proof: an example website check. Each finding starts as what we found
- * and turns, one by one, into what it looks like once Savv8 looks after the site.
- * Starts when the card is in view; with reduced motion it shows both states at once.
+ * The home hero's proof: an example website check. Every finding keeps what we found
+ * (struck through once fixed) with what it looks like after Savv8 takes over beneath it,
+ * so the card ends on the before and the after together. Fixes land one by one after
+ * the card has been in view long enough to read the problems; with reduced motion all
+ * four show fixed straight away. The space for each fix is reserved, so nothing jumps.
  * Always labelled "Example": it shows how a check reads, not a real customer's results.
  */
 const CheckReport = ({ className, delay = 400 }: Props) => {
   const [ref, seen] = useInViewOnce<HTMLDivElement>(0.5);
   const [fixedCount, setFixedCount] = useState(0);
-  const [still, setStill] = useState(false);
   const total = exampleCheck.findings.length;
 
   useEffect(() => {
     if (prefersReducedMotion()) {
-      setStill(true);
       setFixedCount(total);
       return;
     }
     if (!seen) return;
+    // Give the visitor time to read the headline and the problems first.
     const timers = exampleCheck.findings.map((_, i) =>
-      window.setTimeout(() => setFixedCount(i + 1), 1100 + i * 650),
+      window.setTimeout(() => setFixedCount(i + 1), 2400 + i * 750),
     );
     return () => timers.forEach(clearTimeout);
   }, [seen, total]);
-
-  const allFixed = fixedCount === total;
 
   return (
     <div
@@ -51,7 +50,7 @@ const CheckReport = ({ className, delay = 400 }: Props) => {
         {exampleCheck.findings.map((f, i) => {
           const fixed = i < fixedCount;
           return (
-            <li key={f.area} className="grid grid-cols-[1.75rem_1fr] gap-x-3 py-3.5">
+            <li key={f.area} className="grid grid-cols-[1.75rem_1fr] gap-x-3 py-3">
               <span
                 className={cn(
                   "mt-0.5 grid h-7 w-7 place-items-center rounded-full transition-colors duration-500",
@@ -63,40 +62,42 @@ const CheckReport = ({ className, delay = 400 }: Props) => {
               </span>
               <span className="min-w-0">
                 <span className="block text-[15px] font-semibold leading-snug">{f.area}</span>
-                {still ? (
-                  <>
-                    <span className="mt-0.5 block text-sm text-stone">
-                      <span className="sr-only">Found: </span>
-                      <s className="decoration-stone/50">{f.found}</s>
-                    </span>
-                    <span className="block text-sm font-medium text-malachite-deep">
-                      <span className="sr-only">After: </span>
-                      {f.fixed}
-                    </span>
-                  </>
-                ) : (
-                  <span
-                    key={fixed ? "fixed" : "found"}
-                    className={cn("check-swap mt-0.5 block text-sm", fixed ? "font-medium text-malachite-deep" : "text-stone")}
-                  >
-                    {fixed ? f.fixed : f.found}
-                  </span>
-                )}
+                <span
+                  className={cn(
+                    "mt-0.5 block text-sm text-stone decoration-stone/60 transition-[text-decoration-color] duration-500",
+                    fixed && "line-through",
+                  )}
+                >
+                  <span className="sr-only">Found: </span>
+                  {f.found}
+                </span>
+                <span
+                  className={cn(
+                    "block text-sm font-medium text-malachite-deep",
+                    fixed ? "check-swap visible" : "invisible",
+                  )}
+                >
+                  <span className="sr-only">Fixed: </span>
+                  {f.fixed}
+                </span>
               </span>
             </li>
           );
         })}
       </ul>
 
-      <p className="mt-4 flex items-center justify-between gap-3 text-sm font-semibold">
-        <span>{allFixed ? "Kept up to date every month" : `${total - fixedCount} things out of date or broken`}</span>
+      <p className="mt-4 flex items-center gap-2.5 text-sm font-semibold">
         <span
           className={cn(
             "h-2 w-2 shrink-0 rounded-full transition-colors duration-500",
-            allFixed ? "bg-malachite" : "bg-alert",
+            fixedCount === total ? "bg-malachite" : "bg-alert",
           )}
           aria-hidden="true"
         />
+        <span>
+          {total} found · {fixedCount} fixed
+          {fixedCount === total && <span className="font-medium text-stone"> · then kept up to date</span>}
+        </span>
       </p>
     </div>
   );

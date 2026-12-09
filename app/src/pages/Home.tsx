@@ -35,7 +35,7 @@ const photos: Record<string, { src: string; alt: string; w: number; h: number }>
 };
 
 const steps = [
-  { title: "Book a free website check", body: "We show you what's out of date or broken on your current website and Google listing." },
+  { title: "We check your current site", body: "Free: we go through your website and Google listing with you, on your phone, and show you what's out of date or broken." },
   { title: "Send us what you've got", body: "Logo, photos, prices, opening hours, and how customers get in touch or book." },
   { title: "We build and launch", body: "Your new site goes live on your own domain, and we tidy up your Google listing." },
   { title: "Message us changes", body: "New prices, new hours, a new offer: send it over and we update it for you." },
@@ -83,7 +83,8 @@ const Home = () => {
 
           {/* A real business, and an example of what the free check finds and what we fix */}
           <div className="relative mx-auto w-full max-w-[560px] lg:max-w-none">
-            <div className="relative ml-auto w-[72%] sm:w-[70%]">
+            {/* On phones the check card is the visual; the photo joins it from sm up */}
+            <div className="relative ml-auto hidden w-[70%] sm:block">
               <img
                 src={cafeOwner}
                 alt="A café owner smiling behind her counter"
@@ -95,7 +96,7 @@ const Home = () => {
             </div>
             <CheckReport
               delay={350}
-              className="relative -mt-[58%] mr-auto w-[88%] max-w-[360px] sm:-mt-[62%] lg:absolute lg:-left-4 lg:top-1/2 lg:mt-0 lg:w-[62%] lg:-translate-y-1/2 xl:max-w-[380px]"
+              className="relative w-full sm:-mt-[62%] sm:mr-auto sm:w-[88%] sm:max-w-[360px] lg:absolute lg:-left-4 lg:top-1/2 lg:mt-0 lg:w-[62%] lg:-translate-y-1/2 xl:max-w-[380px]"
             />
           </div>
         </div>
@@ -185,7 +186,7 @@ const Home = () => {
               <span className="font-display text-xl font-medium tracking-[-0.01em]">{other.name}?</span>
               <span className="mt-1 block text-pine-soft">{other.blurb}</span>
             </span>
-            <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-malachite">
+            <span className="inline-flex shrink-0 items-center gap-2 text-sm font-semibold text-white">
               Ask about your business
               <ArrowUpRight className="h-4 w-4 transition-transform group-hover:rotate-45" aria-hidden="true" />
             </span>

@@ -8,7 +8,7 @@ import { websiteCheck } from "@/content/site";
 const links = [
   { label: "Who we help", href: "/#sectors" },
   { label: "How it works", href: "/#how-it-works" },
-  { label: "Pubs & restaurants", href: "/pubs-bars-restaurants" },
+  { label: "Pubs, bars and restaurants", href: "/pubs-bars-restaurants" },
   { label: "About", href: "/about" },
   { label: "Contact", href: "/contact" },
 ];
@@ -57,7 +57,8 @@ const Navbar = () => {
           {links.map((l) => {
             const current = !l.href.includes("#") && pathname === l.href;
             return (
-              <li key={l.href}>
+              // "How it works" waits for xl so the header fits on one line at 1024.
+              <li key={l.href} className={l.href === "/#how-it-works" ? "hidden xl:block" : undefined}>
                 <Link
                   to={l.href}
                   aria-current={current ? "page" : undefined}

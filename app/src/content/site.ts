@@ -135,7 +135,7 @@ export const faqs = [
 export const homeFaqs = [
   {
     q: "How much does it cost?",
-    a: "One fixed monthly fee, agreed up front. There are three monthly packages, depending on how often your details change, plus a one-off setup fee that's waived when you sign for 12 months. We'll tell you the exact figure for your business at your free website check.",
+    a: "One fixed monthly fee, agreed before we start. There are three monthly packages, and the difference between them is how many changes you need each month: a few, regular updates, or same-day. Setup is a one-off fee, waived when you sign for 12 months. Nothing else lands on your invoice unless you've agreed it first.",
   },
   {
     q: "How long does it take?",
