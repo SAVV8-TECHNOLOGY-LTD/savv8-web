@@ -8,7 +8,7 @@ export const company = {
   number: "16906390",
   registeredOffice: "71-75 Shelton Street, Covent Garden, London, WC2H 9JQ, United Kingdom",
   icoNumber: "", // leave empty until registered; the privacy policy then omits the sentence
-  email: "hello@savv8.com",
+  email: "contact@savv8.com",
 };
 
 export const lastUpdated = "9 December 2026";

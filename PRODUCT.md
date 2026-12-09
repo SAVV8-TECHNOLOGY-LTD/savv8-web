@@ -26,7 +26,7 @@ Local businesses, starting with hospitality; three fixed monthly packages, and o
 - Custom tier (added 9 Dec 2026; approved by the owner via the Savv8 planning session and recorded in its blueprint doc): priced "Quoted" (a setup fee plus a higher monthly fee, no numbers shown) for busy venues and small groups needing a fully featured site or web application: online and table QR ordering, multi-venue group sites, ticketed events and private-hire enquiries, gift vouchers and loyalty, fully custom design. The three monthly packages stay the main offer.
 - Domain registered in the venue's name; website licensed while subscribed, with a fixed buy-out fee.
 - Works with existing booking systems (e.g. ResDiary, OpenTable, DesignMyNight) or adds a booking enquiry form. Email is not included.
-- Lead form posts to `VITE_LEAD_FORM_ENDPOINT`, or falls back to a mailto to hello@savv8.com.
+- Lead form posts to `VITE_LEAD_FORM_ENDPOINT`, or falls back to a mailto to contact@savv8.com.
 - Stack: React + Vite + Tailwind + shadcn in `app/`, deployed on Vercel.
 
 ## Brand Commitments

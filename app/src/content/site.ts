@@ -1,7 +1,7 @@
 // All copy for the Savv8 pub websites site lives here so it can be edited in one place.
 
 export const contact = {
-  email: "hello@savv8.com",
+  email: "contact@savv8.com",
   area: "Essex",
 };
 
