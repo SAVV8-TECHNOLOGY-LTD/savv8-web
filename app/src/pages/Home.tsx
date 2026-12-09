@@ -71,13 +71,6 @@ const Home = () => {
                 Free website check
               </Cta>
             </div>
-            <p className="mt-10 border-t border-border pt-5 text-stone">
-              Starting with{" "}
-              <Link to={featured.href!} className="font-semibold text-ink underline decoration-malachite decoration-2">
-                pubs, bars and restaurants in {contact.area}
-              </Link>
-              .
-            </p>
           </div>
 
           {/* Photo collage with example change requests floating over it */}
