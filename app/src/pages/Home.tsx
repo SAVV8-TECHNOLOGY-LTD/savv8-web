@@ -207,7 +207,7 @@ const Home = () => {
                 {checkCovers.map((c) => (
                   <div key={c.title} className="grid gap-1 border-b border-border py-4 sm:grid-cols-[13rem_1fr] sm:gap-6">
                     <dt className="text-[17px] font-medium leading-snug">{c.title}</dt>
-                    <dd className="text-stone">{c.body}</dd>
+                    <dd className="text-stone [text-wrap:pretty]">{c.body}</dd>
                   </div>
                 ))}
               </dl>
