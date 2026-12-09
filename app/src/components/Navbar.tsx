@@ -3,6 +3,7 @@ import { Link, useLocation } from "react-router-dom";
 import { Menu, X } from "lucide-react";
 import Cta from "@/components/Cta";
 import wordmark from "@/assets/savv8_wordmark.png";
+import { websiteCheck } from "@/content/site";
 
 const links = [
   { label: "Who we help", href: "/#sectors" },
@@ -57,22 +58,22 @@ const Navbar = () => {
             const current = !l.href.includes("#") && pathname === l.href;
             return (
               <li key={l.href}>
-                <a
-                  href={l.href}
+                <Link
+                  to={l.href}
                   aria-current={current ? "page" : undefined}
                   className={`whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium transition-colors xl:px-4 hover:bg-paper hover:text-ink ${
                     current ? "text-ink underline decoration-malachite decoration-2" : "text-stone"
                   }`}
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             );
           })}
         </ul>
 
         <Cta to={ctaHref} className="hidden lg:inline-flex">
-          Free website check
+          {websiteCheck.cta}
         </Cta>
 
         <button
@@ -92,18 +93,18 @@ const Navbar = () => {
           <ul className="wrap flex flex-col py-3">
             {links.map((l) => (
               <li key={l.href}>
-                <a
-                  href={l.href}
+                <Link
+                  to={l.href}
                   onClick={() => setOpen(false)}
                   className="flex items-center justify-between border-b border-border py-4 font-display text-2xl font-medium tracking-[-0.02em] text-ink"
                 >
                   {l.label}
-                </a>
+                </Link>
               </li>
             ))}
             <li className="pt-5 pb-3">
               <Cta to={ctaHref} onClick={() => setOpen(false)} className="w-full">
-                Book a free website check
+                {websiteCheck.cta}
               </Cta>
             </li>
           </ul>

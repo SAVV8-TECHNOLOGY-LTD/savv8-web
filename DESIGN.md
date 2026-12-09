@@ -306,13 +306,19 @@ Confident pills with a working arrow.
 ### Inputs / Fields
 - **Style:** paper fill, 12px radius, 48px tall, a 1px inset ink/12 ring instead of a border; 16px text so phones do not zoom.
 - **Focus:** fill turns white and the ring becomes 2px solid ink. Caret is deep malachite.
-- **Error:** a full-width alert-tint banner with alert text. Success replaces the form with a lime 20px card.
+- **Error:** each invalid field gets a 2px alert ring and a one-line alert message under it that names the fix; with more than one, a full-width alert-tint banner counts them. Focus moves to the first invalid field. Success replaces the form with a lime 20px card; the email-app fallback replaces it with a paper card that says to press send and gives the address.
 
 ### Navigation
 White fixed header (68px mobile, 80px desktop) with the wordmark left, stone 15px links in pill hit-areas (hover to paper fill and ink text), the current page underlined in malachite, and the primary pill button right. Below 1024px a 44px round menu toggle opens a full-height white sheet of display-face 24px links separated by hairlines, ending with a full-width primary button.
 
 ### Change Request Card (signature)
-A white 22px floating card captioned "Change request" with an "Example" tag, the request in a paper chat bubble, and a status line that flips once from "Sent to Savv8" (pending dot) to "Live on your site" (lime check). In the home hero, four of these stack inside a 32px pine card and go live one by one. With reduced motion they render already live. They are always labelled as examples.
+A white 22px floating card captioned "Example change request", the request in a paper chat bubble, and a status line that flips once from "Sent to Savv8" (still dot) to "Live on your site" (lime check), starting only once the card is in view. Used on the pub page hero. With reduced motion it renders already live. Not a live region. Always labelled as an example.
+
+### Website Check Card (home hero)
+A white 24px floating card titled "Website check" with an "Example" tag, overlapping the hero photo's left edge (stacked under it on phones). Four findings, each a red alert cross with what was found, turn one by one into a lime tick with what it looks like once Savv8 runs the site; the footer line goes from "4 things out of date or broken" to "Kept up to date every month". It starts when the card is in view. With reduced motion both states show at once (found struck through, fixed beneath).
+
+### Mobile Check Bar
+Below 1024px, a slim white bar with a full-width primary "Book a free website check" button slides up from the bottom once the hero has scrolled away, and hides while the form or footer is on screen.
 
 ### Price Card
 Three cards on the ink band: ink-raised with a white/10 ring for the standard tiers, solid malachite with ink text for the featured tier. Name in title-small, price in the numeral style, a ruled feature list with check icons, and a full-width button (light on ink-raised, ink on malachite).

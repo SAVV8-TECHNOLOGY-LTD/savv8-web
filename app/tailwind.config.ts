@@ -19,8 +19,9 @@ export default {
       },
       colors: {
         ink: "#040405",
-        pine: { DEFAULT: "#0B2A1F", raised: "#12392B", line: "#2A4A3D", soft: "#B9CEC3" },
-        malachite: { DEFAULT: "#1CE783", deep: "#0B7A45", tint: "#E3FBEE" },
+        pine: { DEFAULT: "#0B2A1F", raised: "#12392B", hover: "#174634", line: "#2A4A3D", soft: "#B9CEC3" },
+        malachite: { DEFAULT: "#1CE783", hover: "#3DF095", deep: "#0B7A45", tint: "#E3FBEE" },
+        alert: { DEFAULT: "#8A1F14", tint: "#FBE4E1" },
         lime: { DEFAULT: "#C3FF61", tint: "#F1FFD9" },
         paper: "#F3F5EF",
         stone: "#4A524D",
