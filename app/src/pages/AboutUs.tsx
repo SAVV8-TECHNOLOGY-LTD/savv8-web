@@ -1,11 +1,12 @@
-import { Button } from "@/components/ui/button";
+import Cta from "@/components/Cta";
+import pubWindows from "@/assets/photos/pub-windows.webp";
+import barTaps from "@/assets/photos/bar-taps.webp";
 import { contact } from "@/content/site";
-import { Eyebrow } from "./Home";
 
 const principles = [
   {
-    title: "Hospitality only",
-    body: "We only work with pubs, bars and restaurants, so we know your busy dates, your booking systems and what your customers look for.",
+    title: "Local businesses first",
+    body: "We work with independent local businesses, starting with pubs, bars and restaurants, so we learn the busy dates, booking tools and questions your customers bring.",
   },
   {
     title: "Fixed monthly fees",
@@ -17,38 +18,82 @@ const principles = [
   },
 ];
 
+
 const AboutUs = () => (
-  <div className="bg-white pt-28 pb-24 text-[#040405] md:pt-36">
-    <div className="container max-w-4xl">
-      <Eyebrow>About Savv8</Eyebrow>
-      <h1 className="mt-5 font-display text-5xl font-bold leading-[1.05] tracking-[-0.03em]">
-        Websites that keep up with your venue.
-      </h1>
-      <p className="mt-6 max-w-2xl text-lg leading-relaxed text-gray-700">
-        Savv8 Technology Ltd builds and looks after websites for independent pubs, bars and
-        restaurants, starting in {contact.area}. Instead of a one-off build that goes out of date, every
-        client gets their site, hosting, updates and Google listing care for one monthly fee.
-      </p>
-
-      <ul className="mt-14 grid gap-8 sm:grid-cols-3">
-        {principles.map((p) => (
-          <li key={p.title} className="border-t-2 border-[#040405] pt-5">
-            <h2 className="font-display text-xl font-semibold">{p.title}</h2>
-            <p className="mt-2 text-gray-700">{p.body}</p>
-          </li>
-        ))}
-      </ul>
-
-      <div className="mt-16 rounded-2xl bg-mist p-8 sm:flex sm:items-center sm:justify-between sm:gap-8">
-        <p className="font-display text-2xl font-semibold">Want to see what we'd change on your site?</p>
-        <Button
-          asChild
-          className="mt-5 h-12 shrink-0 rounded-full bg-[#040405] px-7 text-base font-semibold text-white hover:bg-board sm:mt-0"
-        >
-          <a href="/#contact">Book a free website check</a>
-        </Button>
+  <div className="text-ink">
+    <section className="pt-[104px] md:pt-32" aria-labelledby="about-title">
+      <div className="wrap grid items-end gap-12 pb-20 lg:grid-cols-[1.15fr_0.85fr] lg:gap-16 lg:pb-28">
+        <div>
+          <h1 id="about-title" className="display-1 rise max-w-[12ch]">
+            Websites that keep up with your business.
+          </h1>
+          <p className="lede rise mt-8 max-w-xl text-stone" style={{ ["--d" as string]: "120ms" }}>
+            Savv8 Technology Ltd builds and looks after websites for independent local businesses,
+            starting with pubs, bars and restaurants in {contact.area}. Instead of a one-off build that goes out of date,
+            every client gets their site, hosting, updates and Google listing care for one monthly fee.
+          </p>
+          <div className="rise mt-9" style={{ ["--d" as string]: "220ms" }}>
+            <Cta to="/contact">Book a free website check</Cta>
+          </div>
+        </div>
+        <img
+          src={pubWindows}
+          alt="Warm light in the arched windows of a brick pub at night"
+          width={900}
+          height={1200}
+          fetchPriority="high"
+          className="aspect-[4/5] w-full rounded-[28px] object-cover"
+        />
       </div>
-    </div>
+    </section>
+
+    <section className="border-t border-border py-24 md:py-32" aria-labelledby="believe-title">
+      <div className="wrap">
+        <h2 id="believe-title" className="display-2 max-w-[22ch]">
+          What we believe.{" "}
+          <span className="text-stone/70">
+            A business's website should be as easy to change as the sign in the window.
+          </span>
+        </h2>
+        <ul className="mt-16 grid gap-10 md:grid-cols-3 md:gap-8">
+          {principles.map((p) => (
+            <li key={p.title} className="border-t-2 border-ink pt-6">
+              <h3 className="display-3">{p.title}</h3>
+              <p className="mt-3 text-[17px] leading-relaxed text-stone">{p.body}</p>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </section>
+
+    <section className="pb-24 md:pb-32" aria-labelledby="about-cta-title">
+      <div className="wrap">
+        <div className="on-dark grid overflow-hidden rounded-[32px] bg-pine text-white lg:grid-cols-2">
+          <div className="p-6 sm:p-12 lg:p-14">
+            <h2 id="about-cta-title" className="display-2 max-w-[14ch]">
+              Want to see what we'd change on your site?
+            </h2>
+            <p className="lede mt-6 max-w-md text-pine-soft">
+              The website check is free, and we'll do it with you on your phone. No hard sell.
+            </p>
+            <div className="mt-9 flex flex-col gap-3 sm:flex-row">
+              <Cta to="/contact">Book a free website check</Cta>
+              <Cta to="/#sectors" variant="outline-dark">
+                Find your business
+              </Cta>
+            </div>
+          </div>
+          <img
+            src={barTaps}
+            alt="A busy bar lined with beer taps and bottles"
+            width={1200}
+            height={800}
+            loading="lazy"
+            className="h-full min-h-[280px] w-full object-cover"
+          />
+        </div>
+      </div>
+    </section>
   </div>
 );
 

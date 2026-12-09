@@ -5,7 +5,9 @@ export const contact = {
   area: "Essex",
 };
 
+// Pub, bar and restaurant problems. The old or broken website comes first: it's the lead selling point.
 export const problems = [
+  "The website is old or broken: wrong opening hours, last year's menu, a booking form that doesn't send",
   "Menus, opening hours and events online are out of date",
   "Google shows the wrong hours or old photos",
   "Nobody knows how to change the website, or the person who built it has gone",
@@ -92,7 +94,7 @@ export const calendar = [
 ];
 
 export const comparison = [
-  { label: "Who it's for", agency: "Anyone", savv8: "Pubs, bars and restaurants only" },
+  { label: "Who it's for", agency: "Anyone", savv8: "Built for pubs, bars and restaurants" },
   { label: "Pricing", agency: "A custom quote every time", savv8: "Three fixed monthly packages" },
   { label: "After launch", agency: "Job finished", savv8: "Ongoing updates and care" },
   { label: "Changes", agency: "Charged per job, when they get round to it", savv8: "Included, with set turnaround times" },
@@ -123,4 +125,113 @@ export const faqs = [
     q: "Where do you work?",
     a: "We're based in Essex and visit venues across the county. We can also work with venues further afield by phone and video.",
   },
+];
+
+// What a Savv8 site keeps current. Shown under the hero.
+export const keptCurrent = ["Menus", "Opening hours", "Events", "Bookings", "Google listing"];
+
+// Booking tools named in the FAQ. Text only: these are tools we connect, not clients.
+export const bookingTools = ["ResDiary", "OpenTable", "DesignMyNight", "Your own enquiry form"];
+
+// Business types on the neutral home page. Only hospitality has its own page so far;
+// the rest open the enquiry form with the type filled in.
+export type Sector = {
+  slug: string;
+  name: string;
+  blurb: string;
+  href?: string;
+};
+
+export const sectors: Sector[] = [
+  {
+    slug: "pubs-bars-restaurants",
+    name: "Pubs, bars and restaurants",
+    blurb: "Menus, events, bookings and opening hours, kept as current as the board behind the bar.",
+    href: "/pubs-bars-restaurants",
+  },
+  {
+    slug: "cafes-takeaways",
+    name: "Cafés and takeaways",
+    blurb: "Menus, opening hours and ordering links, all in one place.",
+  },
+  {
+    slug: "salons-beauty",
+    name: "Salons and beauty",
+    blurb: "Treatments, prices and booking, easy to find on a phone.",
+  },
+  {
+    slug: "trades-home-services",
+    name: "Trades and home services",
+    blurb: "The jobs you do, the areas you cover and a quick way to ask for a quote.",
+  },
+  {
+    slug: "shops-retail",
+    name: "Shops and local retail",
+    blurb: "Opening hours, what's new in store and how to find you.",
+  },
+  {
+    slug: "other",
+    name: "Something else",
+    blurb: "Tell us about your business and we'll tell you honestly whether we can help.",
+  },
+];
+
+export const sectorBySlug = (slug: string | null) => sectors.find((s) => s.slug === slug);
+
+// Quoted tier above the three monthly packages. No prices are shown: it is a setup fee
+// plus a higher monthly fee, quoted per job.
+export const customTier = {
+  name: "Custom",
+  price: "Quoted",
+  summary:
+    "For busy venues and small groups that need a fully featured website or web application.",
+  pricing: "A setup fee plus a higher monthly fee, quoted for your venue.",
+  features: [
+    "Online ordering and table QR ordering",
+    "Multi-venue groups: one site with a page per venue, or a shared brand across sites",
+    "Ticketed events and private-hire enquiries",
+    "Gift vouchers and loyalty",
+    "A fully custom design",
+  ],
+  cta: "Talk to us about a custom build",
+};
+
+// Neutral home page: lead with the old or broken website, then the promise.
+export const homeHero = {
+  title: ["Old website?", "We rebuild it", "and keep it", "up to date."],
+  lede:
+    "Wrong opening hours, last year's prices, a contact form that doesn't send, a page that falls apart on a phone. Savv8 builds you a new website and keeps it up to date every month, for one fixed fee. You send the changes; there's no technical work for you.",
+};
+
+// The free website check: the main call to action everywhere.
+export const websiteCheck = {
+  cta: "Book a free website check",
+  pitch: "We'll show you what's out of date or broken on your current site.",
+  detail:
+    "We'll go through your website and Google listing with you, on your phone, and show you what's out of date or broken, and what it's costing you. Free, and no hard sell.",
+};
+
+// Problems on the neutral home. The old or broken website leads.
+export const generalProblems = [
+  {
+    title: "Your website is old or broken",
+    examples: [
+      "Wrong opening hours",
+      "Out-of-date menu or prices",
+      "A contact or booking form that doesn't work",
+      "Slow, or a mess on a phone",
+    ],
+  },
+  { title: "Nobody knows how to change it, or the person who built it has gone" },
+  { title: "Google shows the wrong hours or old photos" },
+];
+
+// What every Savv8 site includes, shown on the neutral home.
+export const included = [
+  "A new website, designed and built for you",
+  "Kept up to date every month: send us the changes",
+  "Hosting, security and backups",
+  "Your Google listing kept correct",
+  "Your domain registered in your name",
+  "One fixed monthly fee, agreed up front",
 ];
