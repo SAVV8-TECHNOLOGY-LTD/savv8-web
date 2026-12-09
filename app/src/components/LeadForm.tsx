@@ -5,9 +5,13 @@ import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { contact, sectors, websiteCheck } from "@/content/site";
 
-// Sends to VITE_LEAD_FORM_ENDPOINT (e.g. a Tally or Formspree endpoint) when set.
-// Without it, opens the visitor's email app addressed to Savv8 instead.
-const endpoint = import.meta.env.VITE_LEAD_FORM_ENDPOINT as string | undefined;
+// Where enquiries are sent. In production this is the site's own /api/lead function
+// (app/api/lead.ts), unless VITE_LEAD_FORM_ENDPOINT points somewhere else.
+// In local development there is no function, so the form opens the visitor's email
+// app instead; it does the same in production if the function isn't set up yet (503).
+const endpoint =
+  (import.meta.env.VITE_LEAD_FORM_ENDPOINT as string | undefined) ||
+  (import.meta.env.PROD ? "/api/lead" : undefined);
 
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
@@ -139,14 +143,19 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
       return;
     }
 
-    if (!endpoint) {
+    const openEmailApp = () => {
       const body = Object.entries(data)
+        .filter(([k, v]) => k !== "company_website" && v.trim())
         .map(([k, v]) => `${k}: ${v}`)
         .join("\n");
       window.location.href = `mailto:${contact.email}?subject=${encodeURIComponent(
         `Free website check: ${data.venue}`,
       )}&body=${encodeURIComponent(body)}`;
       setStatus("mailto");
+    };
+
+    if (!endpoint) {
+      openEmailApp();
       return;
     }
 
@@ -157,6 +166,11 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
         headers: { "Content-Type": "application/json", Accept: "application/json" },
         body: JSON.stringify(data),
       });
+      // The function exists but has no email key yet: hand over to the email app.
+      if (res.status === 503) {
+        openEmailApp();
+        return;
+      }
       if (!res.ok) throw new Error(String(res.status));
       setStatus("sent");
       form.reset();
@@ -221,6 +235,11 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
 
   return (
     <form onSubmit={handleSubmit} noValidate className="grid gap-5 sm:grid-cols-2">
+      {/* Spam trap: hidden from people and screen readers; bots tend to fill it in. */}
+      <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+        <label htmlFor="company_website">Leave this empty</label>
+        <input id="company_website" name="company_website" type="text" tabIndex={-1} autoComplete="off" />
+      </div>
       {businessType ? (
         <input type="hidden" name="business" value={businessType} />
       ) : (
