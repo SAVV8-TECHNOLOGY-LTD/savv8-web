@@ -18,6 +18,7 @@ import {
   comparison,
   contact,
   customTier,
+  websiteCheck,
   faqs,
   keptCurrent,
   packageTerms,
@@ -63,6 +64,9 @@ const PubsRestaurants = () => {
                 See packages
               </Cta>
             </div>
+            <p className="rise mt-4 text-[15px] text-stone" style={{ ["--d" as string]: "280ms" }}>
+              {websiteCheck.pitch}
+            </p>
             <div className="mt-12 border-t border-border pt-5">
               <p className="text-sm font-medium text-stone">What we keep up to date for you</p>
               <ul className="mt-3 flex flex-wrap gap-x-1 gap-y-2 font-display text-lg font-medium tracking-[-0.01em]">
@@ -110,7 +114,7 @@ const PubsRestaurants = () => {
             <h2 id="problems-title" className="display-2 max-w-[22ch]">
               Customers check you online before they visit.{" "}
               <span className="text-stone/70">
-                When the hours are wrong or the menu is last year's, they book somewhere else.
+                When the website is old or broken, they book somewhere else.
               </span>
             </h2>
             <p className="mt-10 font-display text-xl font-medium">Sound familiar?</p>
@@ -453,8 +457,7 @@ const PubsRestaurants = () => {
                 See what your customers see.
               </h2>
               <p className="lede mt-6 max-w-md text-pine-soft">
-                We'll go through your website and Google listing with you, on your phone, and show you
-                what's costing you bookings. Free, and no hard sell.
+                {websiteCheck.detail}
               </p>
               <p className="mt-8 text-pine-soft">
                 Prefer email?{" "}

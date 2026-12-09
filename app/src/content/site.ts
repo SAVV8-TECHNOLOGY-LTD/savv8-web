@@ -5,7 +5,9 @@ export const contact = {
   area: "Essex",
 };
 
+// Pub, bar and restaurant problems. The old or broken website comes first: it's the lead selling point.
 export const problems = [
+  "The website is old or broken: wrong opening hours, last year's menu, a booking form that doesn't send",
   "Menus, opening hours and events online are out of date",
   "Google shows the wrong hours or old photos",
   "Nobody knows how to change the website, or the person who built it has gone",
@@ -193,3 +195,43 @@ export const customTier = {
   ],
   cta: "Talk to us about a custom build",
 };
+
+// Neutral home page: lead with the old or broken website, then the promise.
+export const homeHero = {
+  title: ["Old website?", "We rebuild it", "and keep it", "up to date."],
+  lede:
+    "Wrong opening hours, last year's prices, a contact form that doesn't send, a page that falls apart on a phone. Savv8 builds you a new website and keeps it up to date every month, for one fixed fee. You send the changes; there's no technical work for you.",
+};
+
+// The free website check: the main call to action everywhere.
+export const websiteCheck = {
+  cta: "Book a free website check",
+  pitch: "We'll show you what's out of date or broken on your current site.",
+  detail:
+    "We'll go through your website and Google listing with you, on your phone, and show you what's out of date or broken, and what it's costing you. Free, and no hard sell.",
+};
+
+// Problems on the neutral home. The old or broken website leads.
+export const generalProblems = [
+  {
+    title: "Your website is old or broken",
+    examples: [
+      "Wrong opening hours",
+      "Out-of-date menu or prices",
+      "A contact or booking form that doesn't work",
+      "Slow, or a mess on a phone",
+    ],
+  },
+  { title: "Nobody knows how to change it, or the person who built it has gone" },
+  { title: "Google shows the wrong hours or old photos" },
+];
+
+// What every Savv8 site includes, shown on the neutral home.
+export const included = [
+  "A new website, designed and built for you",
+  "Kept up to date every month: send us the changes",
+  "Hosting, security and backups",
+  "Your Google listing kept correct",
+  "Your domain registered in your name",
+  "One fixed monthly fee, agreed up front",
+];

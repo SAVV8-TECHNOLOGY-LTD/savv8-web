@@ -1,7 +1,7 @@
 import { useSearchParams } from "react-router-dom";
 import { Mail, MapPin, Phone } from "lucide-react";
 import LeadForm from "@/components/LeadForm";
-import { contact, sectorBySlug } from "@/content/site";
+import { contact, sectorBySlug, websiteCheck } from "@/content/site";
 
 const Contact = () => {
   const [params] = useSearchParams();
@@ -58,8 +58,7 @@ const Contact = () => {
       <section className="rounded-[32px] bg-white p-6 ring-1 ring-inset ring-border sm:p-10 lg:p-12" aria-labelledby="form-title">
         <h2 id="form-title" className="display-3">Book a free website check</h2>
         <p className="mt-3 max-w-lg text-stone">
-          We'll look at your website and Google listing with you and show you what's costing you
-          bookings.
+          {websiteCheck.pitch} Free, and no hard sell.
         </p>
         <div className="mt-8">
           <LeadForm key={sector?.slug ?? "none"} defaultType={sector?.name} />

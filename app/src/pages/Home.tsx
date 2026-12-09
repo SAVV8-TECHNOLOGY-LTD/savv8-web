@@ -1,5 +1,5 @@
 import { Link } from "react-router-dom";
-import { ArrowUpRight, Check } from "lucide-react";
+import { ArrowUpRight, Check, X } from "lucide-react";
 import {
   Accordion,
   AccordionContent,
@@ -14,7 +14,15 @@ import cafeOwner from "@/assets/photos/cafe-owner.webp";
 import salonStylist from "@/assets/photos/salon-stylist.webp";
 import tradesDrill from "@/assets/photos/trades-drill.webp";
 import shopOwner from "@/assets/photos/shop-owner.webp";
-import { contact, faqs, sectors } from "@/content/site";
+import {
+  contact,
+  faqs,
+  generalProblems,
+  homeHero,
+  included,
+  sectors,
+  websiteCheck,
+} from "@/content/site";
 
 const photos: Record<string, { src: string; alt: string; w: number; h: number }> = {
   "pubs-bars-restaurants": { src: pubBar, alt: "Regulars at the wooden bar of a traditional pub", w: 1100, h: 1650 },
@@ -25,20 +33,12 @@ const photos: Record<string, { src: string; alt: string; w: number; h: number }>
 };
 
 const steps = [
-  { title: "Book a free website check", body: "We look at your current website and Google listing with you and show you what's costing you customers." },
+  { title: "Book a free website check", body: "We show you what's out of date or broken on your current website and Google listing." },
   { title: "Send us what you've got", body: "Logo, photos, prices, opening hours, and how customers get in touch or book." },
   { title: "We build and launch", body: "Your new site goes live on your own domain, and we tidy up your Google listing." },
   { title: "Message us changes", body: "New prices, new hours, a new offer: send it over and we update it for you." },
 ];
 
-const included = [
-  "Your website designed and built for you",
-  "Hosting, security and backups",
-  "Changes made for you, every month",
-  "Your Google listing kept correct",
-  "Your domain registered in your name",
-  "One fixed monthly fee, agreed up front",
-];
 
 // General questions only; hospitality-specific ones live on the pub page.
 const generalFaqs = faqs.filter((f) => /domain|email|Where do you work/i.test(f.q));
@@ -55,22 +55,28 @@ const Home = () => {
         <div className="wrap grid items-center gap-14 pb-16 lg:grid-cols-[1.05fr_1fr] lg:gap-10 lg:pb-24">
           <div>
             <h1 id="hero-title" className="display-1 rise">
-              Your website, <span className="sm:block">built and kept</span>{" "}
-              <span className="sm:block">up to date for you.</span>
+              {homeHero.title.map((line, i) => (
+                <span key={line} className={i === 0 ? "block" : "sm:block"}>
+                  {line}
+                  {i < homeHero.title.length - 1 ? " " : ""}
+                </span>
+              ))}
             </h1>
             <p className="lede rise mt-7 max-w-[34rem] text-stone" style={{ ["--d" as string]: "120ms" }}>
-              Savv8 builds, hosts and updates websites for independent local businesses, for one fixed
-              monthly fee. You run the business; send us the changes.
+              {homeHero.lede}
             </p>
             <div
               className="rise mt-9 flex flex-col gap-3 sm:flex-row sm:items-center"
               style={{ ["--d" as string]: "220ms" }}
             >
-              <Cta to="#sectors">Find your type of business</Cta>
-              <Cta to="/contact" variant="outline">
-                Free website check
+              <Cta to="#contact">{websiteCheck.cta}</Cta>
+              <Cta to="#sectors" variant="outline">
+                Find your type of business
               </Cta>
             </div>
+            <p className="rise mt-4 text-[15px] text-stone" style={{ ["--d" as string]: "280ms" }}>
+              {websiteCheck.pitch}
+            </p>
           </div>
 
           {/* Photo collage with example change requests floating over it */}
@@ -197,25 +203,57 @@ const Home = () => {
         </div>
       </section>
 
-      {/* The problem + what's included */}
-      <section className="py-24 md:py-32" aria-labelledby="included-title">
-        <div className="wrap grid gap-14 lg:grid-cols-[1.3fr_1fr] lg:gap-20">
-          <h2 id="included-title" className="display-2 max-w-[20ch]">
+      {/* The problem first (old or broken website), then what we do about it */}
+      <section className="py-24 md:py-32" aria-labelledby="problems-title">
+        <div className="wrap">
+          <h2 id="problems-title" className="display-2 max-w-[24ch]">
             Customers check you online before they visit.{" "}
             <span className="text-stone/70">
-              When the details are wrong, they go somewhere else. We keep them right.
+              When your website is old or broken, they go somewhere else.
             </span>
           </h2>
-          <ul className="self-end border-t border-border">
-            {included.map((item) => (
-              <li key={item} className="flex items-center gap-4 border-b border-border py-4 text-[17px] font-medium">
-                <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-malachite-tint text-malachite-deep">
-                  <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
-                </span>
-                {item}
-              </li>
-            ))}
-          </ul>
+          <div className="mt-14 grid gap-12 lg:grid-cols-2 lg:gap-20">
+            <div>
+              <h3 className="font-display text-xl font-medium">Sound familiar?</h3>
+              <ul className="mt-4 border-t border-border">
+                {generalProblems.map((p) => (
+                  <li key={p.title} className="flex gap-4 border-b border-border py-5">
+                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-[#FBE4E1] text-[#A3261A]">
+                      <X className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                    <span>
+                      <span className="block text-[17px] font-medium leading-snug">{p.title}</span>
+                      {p.examples && (
+                        <span className="mt-3 flex flex-wrap gap-2">
+                          {p.examples.map((e) => (
+                            <span key={e} className="rounded-full bg-paper px-3 py-1 text-sm text-ink/80">
+                              {e}
+                            </span>
+                          ))}
+                        </span>
+                      )}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+            <div>
+              <h3 className="font-display text-xl font-medium">What we do about it</h3>
+              <ul className="mt-4 border-t border-border">
+                {included.map((item) => (
+                  <li key={item} className="flex items-center gap-4 border-b border-border py-4 text-[17px] font-medium">
+                    <span className="grid h-7 w-7 shrink-0 place-items-center rounded-full bg-malachite-tint text-malachite-deep">
+                      <Check className="h-4 w-4" strokeWidth={2.5} aria-hidden="true" />
+                    </span>
+                    {item}
+                  </li>
+                ))}
+              </ul>
+              <div className="mt-8">
+                <Cta to="#contact">{websiteCheck.cta}</Cta>
+              </div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -286,8 +324,7 @@ const Home = () => {
                 See what your customers see.
               </h2>
               <p className="lede mt-6 max-w-md text-pine-soft">
-                Book a free website check. We'll go through your website and Google listing with you,
-                on your phone. Free, and no hard sell.
+                {websiteCheck.detail}
               </p>
               <p className="mt-8 text-pine-soft">
                 Prefer email?{" "}
