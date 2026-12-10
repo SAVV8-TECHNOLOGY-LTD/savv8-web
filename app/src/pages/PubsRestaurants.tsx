@@ -294,7 +294,7 @@ const PubsRestaurants = () => {
           </div>
 
           <div className="mt-12 grid gap-8 border-t border-white/10 pt-10 lg:grid-cols-[1fr_2fr]">
-            <h3 className="font-display text-xl font-medium">Every monthly package includes</h3>
+            <h3 className="font-display text-xl font-medium">Terms for every monthly package</h3>
             <ul className="grid gap-x-10 gap-y-4 text-white/75 sm:grid-cols-2">
               {packageTerms.map((t) => (
                 <li key={t} className="flex gap-3">
