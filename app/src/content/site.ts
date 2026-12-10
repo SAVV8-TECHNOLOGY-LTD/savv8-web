@@ -73,16 +73,17 @@ export const packages: Package[] = [
     name: "Premium",
     price: 199,
     summary: "For busy venues that want it all handled.",
-    changes: "Priority, same-day changes",
+    changes: "Up to 4 hours of changes a month",
     features: [
       "Everything in Standard",
-      "Social media posts",
+      "Same-day changes when you ask by 12 noon on a working day",
+      "4 social media posts a month",
     ],
   },
 ];
 
 export const packageTerms = [
-  "Setup from £300 to £800, waived when you sign for 12 months.",
+  "Setup from £300 to £800, confirmed before you sign.",
   "After 12 months, rolling monthly with 30 days' notice.",
   "Your domain is registered in your name.",
   "Extra work beyond your package is charged at a fixed hourly rate, agreed first.",
@@ -107,11 +108,11 @@ export const comparison = [
 export const faqs = [
   {
     q: "Who owns the domain and the website?",
-    a: "Your domain is registered in your name. The website is licensed to you while you subscribe, and if you leave you can buy it outright for a fixed fee set in your agreement.",
+    a: "Your domain is registered in your name. The website is licensed to you while you subscribe, and if you leave you can buy a standalone copy of it for a fixed fee set in your agreement.",
   },
   {
     q: "What counts as a change?",
-    a: "Updating a menu, opening hours, an event, photos or a page's text. Essentials includes one change a month, Standard up to two hours, and Premium is handled the same day.",
+    a: "Updating a menu, opening hours, an event, photos or a page's text. Essentials includes one change a month, Standard up to two hours and Premium up to four. Premium changes are made the same day if you ask by 12 noon on a working day.",
   },
   {
     q: "Can you work with my booking system?",
@@ -135,7 +136,7 @@ export const faqs = [
 export const homeFaqs = [
   {
     q: "How much does it cost?",
-    a: "One fixed monthly fee, agreed before we start. There are three monthly packages, and the difference between them is how many changes you need each month: a few, regular updates, or same-day. Setup is a one-off fee, waived when you sign for 12 months. Nothing else lands on your invoice unless you've agreed it first.",
+    a: "One fixed monthly fee, agreed before we start. There are three monthly packages, and the difference between them is how many changes you need each month: a few, regular updates, or more with same-day turnaround. Setup is a one-off fee, confirmed before you sign. Nothing else lands on your invoice unless you've agreed it first.",
   },
   {
     q: "How long does it take?",
@@ -147,7 +148,7 @@ export const homeFaqs = [
   },
   {
     q: "Who owns the domain and the website?",
-    a: "Your domain is registered in your name. The website is licensed to you while you subscribe, and if you leave you can buy it outright for a fixed fee set in your agreement.",
+    a: "Your domain is registered in your name. The website is licensed to you while you subscribe, and if you leave you can buy a standalone copy of it for a fixed fee set in your agreement.",
   },
   {
     q: "Where do you work?",

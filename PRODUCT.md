@@ -22,7 +22,7 @@ Local businesses, starting with hospitality; three fixed monthly packages, and o
 
 ## Capabilities and Constraints
 
-- Packages: Essentials £49/month (1 change a month), Standard £99/month (up to 2 hours of changes), Premium £199/month (priority, same-day changes). 12-month minimum, then rolling monthly with 30 days' notice. Setup £300 to £800, waived on a 12-month agreement.
+- Packages: Essentials £49/month (1 change a month), Standard £99/month (up to 2 hours of changes), Premium £199/month (up to 4 hours of changes, same day if asked by 12 noon on a working day, 4 social posts). 12-month minimum, then rolling monthly with 30 days' notice. Setup £300 to £800, confirmed before signing.
 - Custom tier (added 9 Dec 2026; approved by the owner via the Savv8 planning session and recorded in its blueprint doc): priced "Quoted" (a setup fee plus a higher monthly fee, no numbers shown) for busy venues and small groups needing a fully featured site or web application: online and table QR ordering, multi-venue group sites, ticketed events and private-hire enquiries, gift vouchers and loyalty, fully custom design. The three monthly packages stay the main offer.
 - Domain registered in the venue's name; website licensed while subscribed, with a fixed buy-out fee.
 - Works with existing booking systems (e.g. ResDiary, OpenTable, DesignMyNight) or adds a booking enquiry form. Email is not included.
