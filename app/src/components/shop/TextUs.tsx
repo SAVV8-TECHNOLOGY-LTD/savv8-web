@@ -10,26 +10,31 @@ import Shopfront from "./Shopfront";
 export const useExampleShop = (shop: Shop) => {
   const [name, setName] = useState("");
   const [changed, setChanged] = useState<ReadonlySet<Slot>>(new Set());
-  const [sending, setSending] = useState<Slot | null>(null);
   const [said, setSaid] = useState("");
-  const timer = useRef<number>();
-  useEffect(() => () => window.clearTimeout(timer.current), []);
+  // One timer per change on its way, so a quick second tap is never lost.
+  const onTheWay = useRef(new Map<Slot, number>());
+  useEffect(() => {
+    const timers = onTheWay.current;
+    return () => timers.forEach((t) => window.clearTimeout(t));
+  }, []);
 
   const send = (slot: Slot) => {
-    if (sending || changed.has(slot)) return;
-    setSending(slot);
+    if (onTheWay.current.has(slot) || changed.has(slot)) return;
     setSaid("Sent to Savv8…");
-    timer.current = window.setTimeout(() => {
+    const timer = window.setTimeout(() => {
+      onTheWay.current.delete(slot);
       setChanged((c) => new Set(c).add(slot));
-      setSending(null);
       setSaid(shop.changes.find((c) => c.slot === slot)!.done);
     }, 900);
+    onTheWay.current.set(slot, timer);
   };
   const reset = () => {
+    onTheWay.current.forEach((t) => window.clearTimeout(t));
+    onTheWay.current.clear();
     setChanged(new Set());
     setSaid("Back to how it was.");
   };
-  return { shop, name, setName, changed, sending, said, send, reset };
+  return { shop, name, setName, changed, said, send, reset };
 };
 
 type Example = ReturnType<typeof useExampleShop>;
@@ -47,7 +52,7 @@ export const HeroShop = ({ example, paint }: { example: Example; paint: "cafe" |
 
 /** The road in front of the shop, where the controls are. */
 export const TextUs = ({ example }: { example: Example }) => {
-  const { shop, name, setName, changed, sending, said, send, reset } = example;
+  const { shop, name, setName, changed, said, send, reset } = example;
   return (
     <div className="road on-dark">
       <div className="wrap road-in">
@@ -64,7 +69,7 @@ export const TextUs = ({ example }: { example: Example }) => {
                     type="button"
                     className="text-bubble"
                     data-done={done || undefined}
-                    aria-disabled={done || sending !== null}
+                    aria-disabled={done}
                     onClick={() => send(c.slot)}
                   >
                     {c.text}

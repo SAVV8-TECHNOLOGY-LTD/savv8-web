@@ -165,7 +165,7 @@
   display: flex; align-items: center; gap: 0.8rem; min-height: 52px; padding: 0.55rem 0.6rem 0.55rem 1.1rem; text-align: left; text-wrap: balance; font-weight: 600; line-height: 1.25;
   background: #1ce783; color: #040405; border-radius: 18px 18px 4px 18px; transition: background-color 0.2s, transform 0.2s;
 }
-.text-bubble:not([aria-disabled="true"]):hover { background: #c3ff61; transform: translateY(-2px); }
+@media (hover: hover) { .text-bubble:not([aria-disabled="true"]):hover { background: #c3ff61; transform: translateY(-2px); } }
 .text-bubble[aria-disabled="true"] { cursor: default; }
 .text-bubble[data-done] { background: #fff; }
 .text-tick { display: grid; place-items: center; flex: none; width: 2rem; height: 2rem; border-radius: 50%; background: #040405; color: #fff; }
