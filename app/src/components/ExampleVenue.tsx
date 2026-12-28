@@ -19,8 +19,8 @@ const ExampleVenue = () => (
             className="aspect-[5/4] w-full object-cover"
           />
           <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-ink/85 to-transparent px-5 pb-4 pt-12 text-white">
-            <p className="font-display text-2xl font-medium tracking-[-0.02em]">The Example Arms</p>
-            <p className="text-xs text-white/80">Village pub and kitchen</p>
+            <p className="display-3">The Example Arms</p>
+            <p className="text-xs text-white">Village pub and kitchen</p>
           </div>
         </div>
         <div className="space-y-3 p-4 text-[13px] text-ink">
@@ -29,10 +29,10 @@ const ExampleVenue = () => (
             Open today, 12 till 11
           </p>
           <div className="grid grid-cols-2 gap-2">
-            <span className="rounded-full bg-malachite py-2.5 text-center font-semibold">Book a table</span>
-            <span className="rounded-full bg-paper py-2.5 text-center font-semibold">See menus</span>
+            <span className="rounded-[8px] bg-malachite py-2.5 text-center font-semibold">Book a table</span>
+            <span className="rounded-[8px] bg-paper py-2.5 text-center font-semibold">See menus</span>
           </div>
-          <div className="rounded-2xl bg-paper p-3">
+          <div className="rounded-[10px] bg-paper p-3">
             <p className="flex items-center gap-2 font-semibold">
               <CalendarDays className="h-4 w-4 text-malachite-deep" aria-hidden="true" />
               What's on
@@ -49,7 +49,7 @@ const ExampleVenue = () => (
         </div>
       </div>
     </div>
-    <figcaption className="mt-4 text-center text-sm text-stone">
+    <figcaption className="mt-4 text-center text-sm text-ink">
       Example layout. The Example Arms is not a real venue.
     </figcaption>
   </figure>

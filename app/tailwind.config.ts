@@ -14,13 +14,16 @@ export default {
     },
     extend: {
       fontFamily: {
-        display: ['"Familjen Grotesk"', "ui-sans-serif", "system-ui", "sans-serif"],
+        display: ['Anybody', "ui-sans-serif", "system-ui", "sans-serif"],
         sans: ["\"Schibsted Grotesk\"", "ui-sans-serif", "system-ui", "sans-serif"],
       },
       colors: {
         ink: "#040405",
-        pine: { DEFAULT: "#0B2A1F", raised: "#12392B", hover: "#174634", line: "#2A4A3D", soft: "#B9CEC3" },
-        malachite: { DEFAULT: "#1CE783", hover: "#3DF095", deep: "#0B7A45", tint: "#E3FBEE" },
+        cobalt: { DEFAULT: "#2440F0", deep: "#1A2FC0" },
+        blush: "#FFC9DE",
+        tomato: "#FF5436",
+        marigold: "#FFC42E",
+        malachite: { DEFAULT: "#1CE783", hover: "#3DF095", deep: "#0A6B3D", tint: "#E3FBEE" },
         alert: { DEFAULT: "#8A1F14", tint: "#FBE4E1" },
         lime: { DEFAULT: "#C3FF61", tint: "#F1FFD9" },
         paper: "#F3F5EF",

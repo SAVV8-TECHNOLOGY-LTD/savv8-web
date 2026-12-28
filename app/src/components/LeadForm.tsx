@@ -1,14 +1,13 @@
 import { Fragment, useState } from "react";
-import { ArrowUpRight } from "lucide-react";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
 import { Textarea } from "@/components/ui/textarea";
 import { contact, sectors, websiteCheck } from "@/content/site";
 
-// Where enquiries are sent. In production this is the site's own /api/lead function
+// Where enquiries are sent. In production this is the site’s own /api/lead function
 // (app/api/lead.ts), unless VITE_LEAD_FORM_ENDPOINT points somewhere else.
-// In local development there is no function, so the form opens the visitor's email
-// app instead; it does the same in production if the function isn't set up yet (503).
+// In local development there is no function, so the form opens the visitor’s email
+// app instead; it does the same in production if the function isn’t set up yet (503).
 const endpoint =
   (import.meta.env.VITE_LEAD_FORM_ENDPOINT as string | undefined) ||
   (import.meta.env.PROD ? "/api/lead" : undefined);
@@ -16,7 +15,7 @@ const endpoint =
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const inputCls =
-  "mt-2 rounded-xl border-transparent bg-paper text-base text-ink shadow-[inset_0_0_0_1px_rgba(4,4,5,0.12)] transition-shadow hover:shadow-[inset_0_0_0_1px_rgba(4,4,5,0.3)] focus-visible:bg-white focus-visible:shadow-[inset_0_0_0_2px_#040405] focus-visible:ring-0 focus-visible:ring-offset-0 md:text-base";
+  "mt-2 rounded-[8px] border-transparent bg-white text-base text-ink shadow-[inset_0_0_0_1px_rgba(4,4,5,0.55)] transition-shadow hover:shadow-[inset_0_0_0_1px_#040405] focus-visible:bg-white focus-visible:shadow-[inset_0_0_0_2px_#040405] focus-visible:ring-0 focus-visible:ring-offset-0 md:text-base";
 
 type Field = {
   id: "venue" | "name" | "phone" | "email" | "website";
@@ -113,7 +112,7 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
   const [status, setStatus] = useState<Status>("idle");
   const [errors, setErrors] = useState<Record<string, string>>({});
 
-  // Clear a field's error as soon as it's fixed.
+  // Clear a field’s error as soon as it’s fixed.
   const recheck = (e: React.SyntheticEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name } = e.currentTarget;
     const keys = name === "phone" || name === "email" ? [name, "contact"] : [name];
@@ -181,10 +180,10 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-[20px] bg-lime p-8 text-ink">
-        <p className="font-display text-3xl font-medium tracking-[-0.02em]">Request sent</p>
-        <p className="mt-2 text-ink/80">
-          {contact.replyPromise || "We'll be in touch to arrange your free website check."}
+      <div role="status" className="rounded-[10px] bg-malachite p-8 text-ink">
+        <p className="display-3">Request sent</p>
+        <p className="mt-2 text-ink">
+          {contact.replyPromise || "We’ll be in touch to arrange your free website check."}
         </p>
       </div>
     );
@@ -192,20 +191,20 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
 
   if (status === "mailto") {
     return (
-      <div role="status" className="rounded-[20px] bg-paper p-8 text-ink">
-        <p className="font-display text-3xl font-medium tracking-[-0.02em]">Check your email app</p>
+      <div role="status" className="rounded-[10px] bg-paper p-8 text-ink">
+        <p className="display-3">Check your email app</p>
         <p className="mt-2 text-stone">
           A message to us should have opened with your details filled in. Press send there to book your check.
         </p>
         <p className="mt-4 text-stone">
           Nothing opened? Email{" "}
-          <a className="font-semibold text-malachite-deep underline" href={`mailto:${contact.email}`}>
+          <a className="font-semibold text-ink underline" href={`mailto:${contact.email}`}>
             {contact.email}
           </a>
           {contact.phone && (
             <>
               {" "}or call{" "}
-              <a className="font-semibold text-malachite-deep underline" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
+              <a className="font-semibold text-ink underline" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
                 {contact.phone}
               </a>
             </>
@@ -294,6 +293,8 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
             inputMode={f.inputMode}
             placeholder={f.placeholder}
             onBlur={recheck}
+            // Also while typing: if the message only cleared on blur, the page would shift under a click on the button.
+            onChange={recheck}
             aria-invalid={errors[f.id] || (f.either && errors.contact) ? true : undefined}
             aria-describedby={
               [f.either ? "contact-hint" : "", f.either ? errorId("contact") : "", errorId(f.id)]
@@ -313,7 +314,7 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
         <Textarea id="message" name="message" rows={4} className={inputCls + " py-3"} />
       </div>
       {Object.keys(errors).length > 1 && (
-        <p role="alert" className="rounded-xl bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
+        <p role="alert" className="rounded-[8px] bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
           Check these before we can book your check:{" "}
           {Object.keys(errors)
             .map((k) => names[k] ?? k)
@@ -322,27 +323,17 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
         </p>
       )}
       <div className="flex flex-col items-start gap-3 sm:col-span-2">
-        <button
-          type="submit"
-          disabled={status === "sending"}
-          className="group inline-flex min-h-[52px] w-full items-center justify-between gap-4 rounded-full bg-malachite py-1.5 pl-5 pr-1.5 text-left text-[15px] font-semibold text-ink transition-colors hover:bg-malachite-hover disabled:cursor-wait disabled:opacity-70 sm:w-auto sm:whitespace-nowrap sm:pl-6"
-        >
-          <span>{status === "sending" ? "Sending…" : websiteCheck.cta}</span>
-          <span
-            aria-hidden="true"
-            className="grid h-10 w-10 place-items-center rounded-full bg-ink text-malachite transition-transform duration-300 group-hover:rotate-45"
-          >
-            <ArrowUpRight className="h-[18px] w-[18px]" strokeWidth={2.25} />
-          </span>
+        <button type="submit" disabled={status === "sending"} className="btn btn-ink w-full disabled:cursor-wait disabled:opacity-70 sm:w-auto">
+          {status === "sending" ? "Sending…" : websiteCheck.cta}
         </button>
         <p className="text-sm text-stone">
-          Free, no obligation. {contact.replyPromise || "We'll call or email to arrange a time."}
+          Free, no obligation. {contact.replyPromise || "We’ll call or email to arrange a time."}
           {!endpoint && " Pressing the button opens your email app with your details filled in."}
         </p>
       </div>
       {status === "error" && (
-        <p role="alert" className="rounded-xl bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
-          Your request didn't send. Check your connection and try again, or email {contact.email}.
+        <p role="alert" className="rounded-[8px] bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
+          Your request didn’t send. Check your connection and try again, or email {contact.email}.
         </p>
       )}
     </form>

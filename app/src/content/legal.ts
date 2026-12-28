@@ -26,7 +26,7 @@ export const privacyPolicy: LegalDoc = {
       heading: "Who we are",
       paragraphs: [
         `${who} is the controller of the personal information described here.${
-          company.icoNumber ? ` We are registered with the Information Commissioner's Office under registration number ${company.icoNumber}.` : ""
+          company.icoNumber ? ` We are registered with the Information Commissioner’s Office under registration number ${company.icoNumber}.` : ""
         }`,
         `Questions about this policy or your information: email ${company.email}.`,
       ],
@@ -78,7 +78,7 @@ export const privacyPolicy: LegalDoc = {
     {
       heading: "How long we keep it",
       bullets: [
-        "Enquiries that don't lead to work: up to 24 months after our last contact, then deleted.",
+        "Enquiries that don’t lead to work: up to 24 months after our last contact, then deleted.",
         "Client records: for the length of the agreement and 6 years after it ends, for legal and tax purposes.",
         "Hosting logs: for the short period set by our hosting provider.",
       ],
@@ -93,19 +93,19 @@ export const privacyPolicy: LegalDoc = {
         "ask us to transfer it to you or another organisation",
       ],
       after: [
-        `To use any of these rights, email ${company.email}. We'll reply within one month.`,
-        "If you're unhappy with how we've handled your information, you can complain to the Information Commissioner's Office at ico.org.uk or on 0303 123 1113. We'd appreciate the chance to put things right first.",
+        `To use any of these rights, email ${company.email}. We’ll reply within one month.`,
+        "If you’re unhappy with how we’ve handled your information, you can complain to the Information Commissioner’s Office at ico.org.uk or on 0303 123 1113. We’d appreciate the chance to put things right first.",
       ],
     },
     {
       heading: "Websites we run for our clients",
       paragraphs: [
-        "When Savv8 builds and hosts a website for a business, that business decides how its customers' information is used and is the controller of it. Savv8 processes that information on the business's behalf under our client agreement. Each of those websites has its own privacy notice.",
+        "When Savv8 builds and hosts a website for a business, that business decides how its customers' information is used and is the controller of it. Savv8 processes that information on the business’s behalf under our client agreement. Each of those websites has its own privacy notice.",
       ],
     },
     {
       heading: "Changes to this policy",
-      paragraphs: ["We'll update this page if anything changes, and change the date at the top."],
+      paragraphs: ["We’ll update this page if anything changes, and change the date at the top."],
     },
   ],
 };
@@ -115,10 +115,10 @@ export const cookiePolicy: LegalDoc = {
   intro: "This page explains how savv8.com uses cookies and similar technologies.",
   sections: [
     {
-      heading: "We don't use cookies on savv8.com",
+      heading: "We don’t use cookies on savv8.com",
       paragraphs: [
-        "savv8.com does not set cookies or use similar technologies such as tracking pixels or local storage. We don't use analytics, advertising or social media trackers, so there's nothing to accept or decline.",
-        "Our fonts and images are served from our own website, so visiting savv8.com doesn't load content from other companies' servers.",
+        "savv8.com does not set cookies or use similar technologies such as tracking pixels or local storage. We don’t use analytics, advertising or social media trackers, so there’s nothing to accept or decline.",
+        "Our fonts and images are served from our own website, so visiting savv8.com doesn’t load content from other companies' servers.",
       ],
     },
     {
@@ -130,7 +130,7 @@ export const cookiePolicy: LegalDoc = {
     {
       heading: "If this changes",
       paragraphs: [
-        "If we ever add cookies that aren't strictly necessary, such as analytics, we'll update this page and ask for your consent before setting them.",
+        "If we ever add cookies that aren’t strictly necessary, such as analytics, we’ll update this page and ask for your consent before setting them.",
         `Questions: email ${company.email}.`,
       ],
     },
@@ -144,36 +144,36 @@ export const termsOfUse: LegalDoc = {
     {
       heading: "Our services are covered by a separate agreement",
       paragraphs: [
-        "These terms cover the website only. If you become a client, the website services we provide are governed by the written client agreement you sign before work starts, which sets out what's included, the fees, the minimum term and how to cancel.",
+        "These terms cover the website only. If you become a client, the website services we provide are governed by the written client agreement you sign before work starts, which sets out what’s included, the fees, the minimum term and how to cancel.",
       ],
     },
     {
       heading: "Information on this site",
       paragraphs: [
-        "We work to keep the site accurate and up to date, but it's general information, not an offer. Packages, prices and features shown may change, and the price you pay is the one confirmed in your client agreement. Example websites and businesses shown on the site are illustrations, not real clients.",
+        "We work to keep the site accurate and up to date, but it’s general information, not an offer. Packages, prices and features shown may change, and the price you pay is the one confirmed in your client agreement. Example websites and businesses shown on the site are illustrations, not real clients.",
       ],
     },
     {
       heading: "Using the site",
       bullets: [
-        "Don't misuse the site, for example by trying to gain unauthorised access, introducing viruses or sending spam through our forms.",
+        "Don’t misuse the site, for example by trying to gain unauthorised access, introducing viruses or sending spam through our forms.",
         "Information you send us through the site is handled as described in our privacy policy.",
       ],
     },
     {
       heading: "Our content",
       paragraphs: [
-        `The design, text and graphics on savv8.com belong to ${company.name} or are used with permission. Photographs are used under their creators' licences. You may view and share pages for your own use, but not copy the site's content for commercial use without our permission.`,
+        `The design, text and graphics on savv8.com belong to ${company.name} or are used with permission. Photographs are used under their creators' licences. You may view and share pages for your own use, but not copy the site’s content for commercial use without our permission.`,
       ],
     },
     {
       heading: "Links to other websites",
-      paragraphs: ["Where we link to other websites, we're not responsible for their content or how they handle your information."],
+      paragraphs: ["Where we link to other websites, we’re not responsible for their content or how they handle your information."],
     },
     {
       heading: "Our liability",
       paragraphs: [
-        "We provide the site free of charge and can't promise it will always be available or error-free. We're not liable for any loss arising from your use of the site, except where the law doesn't allow us to limit liability, such as for death or personal injury caused by our negligence, or for fraud.",
+        "We provide the site free of charge and can’t promise it will always be available or error-free. We’re not liable for any loss arising from your use of the site, except where the law doesn’t allow us to limit liability, such as for death or personal injury caused by our negligence, or for fraud.",
       ],
     },
     {

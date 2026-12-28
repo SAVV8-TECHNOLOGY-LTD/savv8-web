@@ -42,7 +42,7 @@ const LegalPage = ({ doc, path }: { doc: LegalDoc; path: string }) => (
         </article>
 
         <aside className="order-first lg:order-none">
-          <nav aria-label="On this page" className="rounded-[24px] bg-paper p-6 lg:sticky lg:top-28">
+          <nav aria-label="On this page" className="rounded-[10px] bg-paper p-6 lg:sticky lg:top-28">
             <p className="text-sm font-semibold">On this page</p>
             <ul className="mt-3 space-y-2 text-[15px] text-stone">
               {doc.sections.map((s) => (
