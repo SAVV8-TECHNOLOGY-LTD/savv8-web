@@ -4,20 +4,12 @@
 
 /* Self-hosted faces (files in /public/fonts, variable: one file serves every weight). */
 @font-face {
-  font-family: "Familjen Grotesk";
+  /* Baskervville (ANRT), a revival of Baskerville. SIL Open Font License. */
+  font-family: "Baskervville";
   font-style: normal;
   font-weight: 400 700;
   font-display: swap;
-  src: url("/fonts/familjen-grotesk-latin.woff2") format("woff2");
-  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-@font-face {
-  font-family: "Familjen Grotesk";
-  font-style: normal;
-  font-weight: 400 700;
-  font-display: swap;
-  src: url("/fonts/familjen-grotesk-latin-ext.woff2") format("woff2");
-  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+  src: url("/fonts/baskervville-latin.woff2") format("woff2");
 }
 @font-face {
   font-family: "Schibsted Grotesk";
@@ -38,7 +30,8 @@
 
 /*
   Savv8 tokens. Brand: Malachite #1CE783, Woodsmoke #040405, logo lime #C3FF61.
-  Pine #0B2A1F is the "pub frontage" green that carries whole bands of the page.
+  Shopfront paints: bottle green #12332A, sage #E8EEEA (page tint), gilt #DFBD78 (shop signs only).
+  Text on dark bands is always pure white.
   shadcn variables are HSL triplets.
 */
 @layer base {
@@ -62,9 +55,9 @@
     --border: 100 10% 86%;
     --input: 100 10% 78%;
     --ring: 240 11% 2%;
-    --radius: 0.875rem;
+    --radius: 0.375rem;
 
-    --focus: #040405;
+    --focus: #12332a;
   }
 }
 
@@ -76,12 +69,11 @@
   html {
     scroll-behavior: smooth;
     -webkit-text-size-adjust: 100%;
-    scrollbar-color: #0b2a1f #eef2ea;
   }
 
   body {
     @apply bg-background text-foreground font-sans antialiased;
-    
+    font-variant-numeric: lining-nums;
   }
 
   h1,
@@ -95,17 +87,17 @@
   }
 
   ::selection {
-    background: #c3ff61;
-    color: #040405;
+    background: #a9f5cd;
+    color: #101513;
   }
 
   :focus-visible {
-    outline: 3px solid var(--focus);
+    outline: 2px solid var(--focus);
     outline-offset: 3px;
   }
 
   .on-dark {
-    --focus: #c3ff61;
+    --focus: #1ce783;
   }
 
   .on-dark ::selection {
@@ -129,71 +121,53 @@
     @apply mx-auto w-full max-w-[1240px] px-5 sm:px-8;
   }
 
-  .display-1 {
-    @apply font-display font-medium;
-    font-size: clamp(2.75rem, 1.6rem + 4.9vw, 5.6rem);
-    line-height: 0.96;
-    letter-spacing: -0.035em;
-  }
-
-  .display-2 {
-    @apply font-display font-medium;
-    font-size: clamp(2.15rem, 1.5rem + 2.6vw, 3.6rem);
-    line-height: 1.02;
-    letter-spacing: -0.03em;
-  }
-
+  .display-1,
+  .display-2,
   .display-3 {
-    @apply font-display font-medium;
-    font-size: clamp(1.5rem, 1.25rem + 0.9vw, 2rem);
+    @apply font-display;
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+  }
+  .display-1 {
+    font-size: clamp(2.8rem, 1.6rem + 4.4vw, 5.4rem);
+    line-height: 1.03;
+    letter-spacing: -0.022em;
+  }
+  .display-2 {
+    font-size: clamp(2.15rem, 1.5rem + 2.4vw, 3.5rem);
     line-height: 1.1;
+    letter-spacing: -0.016em;
+  }
+  .display-3 {
+    font-weight: 450;
+    font-size: clamp(1.4rem, 1.25rem + 0.5vw, 1.65rem);
+    line-height: 1.22;
+    letter-spacing: -0.006em;
+  }
+  .figure {
+    @apply font-display;
+    font-weight: 400;
+    font-variant-numeric: lining-nums;
+    line-height: 0.9;
     letter-spacing: -0.02em;
   }
 
+  .btn {
+    @apply inline-flex min-h-[52px] items-center justify-center rounded-[4px] px-6 py-2 text-center text-base font-medium leading-tight;
+    transition: background-color 0.25s, color 0.25s;
+  }
+  .btn-malachite { background: #1ce783; color: #101513; }
+  .btn-malachite:hover { background: #fff; }
+  .btn-ink { background: #12332a; color: #fff; }
+  .btn-ink:hover { background: #1e5444; }
+  .btn-light { background: #fff; color: #101513; }
+  .btn-light:hover { background: #1ce783; }
+  .btn-line { box-shadow: inset 0 0 0 1px currentColor; }
+  .btn-line:hover { background: rgb(18 51 42 / 0.07); }
+  .on-dark .btn-line:hover { background: rgb(255 255 255 / 0.12); }
+
   .lede {
-    @apply text-lg leading-relaxed sm:text-xl;
-  }
-}
-
-/* One authored entrance: the hero settles in once.
-   .rise fades in (content is hidden only for its short delay plus 0.9s).
-   .rise-text never hides: the headline is readable from the first frame and only comes
-   into focus, so a paused or throttled tab still shows it. */
-@media (prefers-reduced-motion: no-preference) {
-  .rise {
-    animation: rise 0.9s cubic-bezier(0.16, 1, 0.3, 1) both;
-    animation-delay: var(--d, 0ms);
-  }
-
-  .rise-text {
-    animation: rise-text 1s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  /* A finding in the example check turning from found to fixed. */
-  .check-swap {
-    animation: check-swap 0.5s cubic-bezier(0.16, 1, 0.3, 1);
-  }
-
-  @keyframes rise {
-    from {
-      opacity: 0;
-      transform: translateY(18px);
-      filter: blur(6px);
-    }
-  }
-
-  @keyframes rise-text {
-    from {
-      transform: translateY(14px);
-      filter: blur(5px);
-    }
-  }
-
-  @keyframes check-swap {
-    from {
-      opacity: 0;
-      filter: blur(3px);
-    }
+    @apply text-[1.0625rem] leading-relaxed sm:text-[1.1875rem];
   }
 }
 

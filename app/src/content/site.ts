@@ -5,13 +5,13 @@ export const contact = {
   area: "Essex",
   // Optional. When set, shown beside the enquiry forms as a tap-to-call number, e.g. "01245 000000".
   phone: "",
-  // Optional. When set, shown under the form's button, e.g. "We reply within one working day."
+  // Optional. When set, shown under the form’s button, e.g. "We reply within one working day."
   replyPromise: "",
 };
 
-// Pub, bar and restaurant problems. The old or broken website comes first: it's the lead selling point.
+// Pub, bar and restaurant problems. The old or broken website comes first: it’s the lead selling point.
 export const problems = [
-  "The website is old or broken: wrong opening hours, last year's menu, a booking form that doesn't send",
+  "The website is old or broken: wrong opening hours, last year’s menu, a booking form that doesn’t send",
   "Menus, opening hours and events online are out of date",
   "Google shows the wrong hours or old photos",
   "Nobody knows how to change the website, or the person who built it has gone",
@@ -84,22 +84,22 @@ export const packages: Package[] = [
 
 export const packageTerms = [
   "Setup from £300 to £800, confirmed before you sign.",
-  "After 12 months, rolling monthly with 30 days' notice.",
+  "After 12 months, rolling monthly with 30 days’ notice.",
   "Your domain is registered in your name.",
   "Extra work beyond your package is charged at a fixed hourly rate, agreed first.",
 ];
 
 export const calendar = [
-  { month: "Jan", note: "Six Nations screenings, Valentine's menus" },
-  { month: "Mar", note: "Mother's Day bookings, Easter hours" },
+  { month: "Jan", note: "Six Nations screenings, Valentine’s menus" },
+  { month: "Mar", note: "Mother’s Day bookings, Easter hours" },
   { month: "May", note: "Summer menus, beer gardens, bank holidays" },
   { month: "Summer", note: "Fixtures pages before big football tournaments" },
   { month: "Oct", note: "Christmas menus and party bookings" },
-  { month: "Dec", note: "New Year's Eve events, Christmas opening hours" },
+  { month: "Dec", note: "New Year’s Eve events, Christmas opening hours" },
 ];
 
 export const comparison = [
-  { label: "Who it's for", agency: "Anyone", savv8: "Built for pubs, bars and restaurants" },
+  { label: "Who it’s for", agency: "Anyone", savv8: "Built for pubs, bars and restaurants" },
   { label: "Pricing", agency: "A custom quote every time", savv8: "Three fixed monthly packages" },
   { label: "After launch", agency: "Job finished", savv8: "Ongoing updates and care" },
   { label: "Changes", agency: "Charged per job, when they get round to it", savv8: "Included, with set turnaround times" },
@@ -112,11 +112,11 @@ export const faqs = [
   },
   {
     q: "What counts as a change?",
-    a: "Updating a menu, opening hours, an event, photos or a page's text. Essentials includes one change a month, Standard up to two hours and Premium up to four. Premium changes are made the same day if you ask by 12 noon on a working day.",
+    a: "Updating a menu, opening hours, an event, photos or a page’s text. Essentials includes one change a month, Standard up to two hours and Premium up to four. Premium changes are made the same day if you ask by 12 noon on a working day.",
   },
   {
     q: "Can you work with my booking system?",
-    a: "Yes. If you already take table bookings through a system such as ResDiary, OpenTable or DesignMyNight, we add it to your site. If you don't, we set up a simple booking enquiry form.",
+    a: "Yes. If you already take table bookings through a system such as ResDiary, OpenTable or DesignMyNight, we add it to your site. If you don’t, we set up a simple booking enquiry form.",
   },
   {
     q: "Is email included?",
@@ -124,11 +124,11 @@ export const faqs = [
   },
   {
     q: "What happens after the first 12 months?",
-    a: "Your plan continues month to month, and you can cancel with 30 days' notice.",
+    a: "Your plan continues month to month, and you can cancel with 30 days’ notice.",
   },
   {
     q: "Where do you work?",
-    a: "We're based in Essex and visit venues across the county. We can also work with venues further afield by phone and video.",
+    a: "We’re based in Essex and visit venues across the county. We can also work with venues further afield by phone and video.",
   },
 ];
 
@@ -136,7 +136,7 @@ export const faqs = [
 export const homeFaqs = [
   {
     q: "How much does it cost?",
-    a: "One fixed monthly fee, agreed before we start. There are three monthly packages, and the difference between them is how many changes you need each month: a few, regular updates, or more with same-day turnaround. Setup is a one-off fee, confirmed before you sign. Nothing else lands on your invoice unless you've agreed it first.",
+    a: "One fixed monthly fee, agreed before we start. There are three monthly packages, and the difference between them is how many changes you need each month: a few, regular updates, or more with same-day turnaround. Setup is a one-off fee, confirmed before you sign. Nothing else lands on your invoice unless you’ve agreed it first.",
   },
   {
     q: "How long does it take?",
@@ -144,7 +144,7 @@ export const homeFaqs = [
   },
   {
     q: "Am I tied in?",
-    a: "Packages run for 12 months. After that your plan continues month to month, and you can cancel with 30 days' notice.",
+    a: "Packages run for 12 months. After that your plan continues month to month, and you can cancel with 30 days’ notice.",
   },
   {
     q: "Who owns the domain and the website?",
@@ -152,7 +152,7 @@ export const homeFaqs = [
   },
   {
     q: "Where do you work?",
-    a: "We're based in Essex and visit businesses across the county. We can also work with businesses further afield by phone and video.",
+    a: "We’re based in Essex and visit businesses across the county. We can also work with businesses further afield by phone and video.",
   },
 ];
 
@@ -196,7 +196,7 @@ export const sectors: Sector[] = [
   {
     slug: "shops-retail",
     name: "Shops and local retail",
-    blurb: "Opening hours, what's new in store and how to find you.",
+    blurb: "Opening hours, what’s new in store and how to find you.",
   },
   {
     slug: "other",
@@ -225,6 +225,14 @@ export const customTier = {
   cta: "Talk to us about a custom build",
 };
 
+// How it works on the neutral home. The pub page has its own steps, above.
+export const homeSteps = [
+  { title: "We check your current site", body: "Free: we go through your website and Google listing with you, on your phone, and show you what’s out of date or broken." },
+  { title: "Send us what you’ve got", body: "Logo, photos, prices, opening hours, and how customers get in touch or book." },
+  { title: "We build and launch", body: "Your new site goes live on your own domain, and we tidy up your Google listing." },
+  { title: "Message us changes", body: "New prices, new hours, a new offer: send it over and we update it for you." },
+];
+
 // Neutral home page: lead with the old or broken website, then the promise.
 export const homeHero = {
   title: ["Old website?", "We rebuild it", "and keep it", "up to date."],
@@ -238,30 +246,30 @@ export const websiteCheck = {
   next: [
     "We call you to arrange a time that suits you.",
     "We go through your website and Google listing together, on your phone.",
-    "You see what's out of date or broken, and what we'd do about it. No obligation.",
+    "You see what’s out of date or broken, and what we’d do about it. No obligation.",
   ],
-  pitch: "We'll show you what's out of date or broken on your current site.",
+  pitch: "We’ll show you what’s out of date or broken on your current site.",
   detail:
-    "We'll go through your website and Google listing with you, on your phone, and show you what's out of date or broken, and what it's costing you. Free, and no hard sell.",
+    "We’ll go through your website and Google listing with you, on your phone, and show you what’s out of date or broken, and what it’s costing you. Free, and no hard sell.",
 };
 
 // What the free website check covers, shown on the neutral home in place of a problem list.
 export const checkCovers = [
   { title: "Your website on a phone", body: "Is it readable, quick to load and easy to use one-handed?" },
-  { title: "Hours, prices and menus", body: "Does what's online match what's true today?" },
+  { title: "Hours, prices and menus", body: "Does what’s online match what’s true today?" },
   { title: "Contact and booking forms", body: "Do they actually reach you? We send a test." },
   { title: "Your Google listing", body: "Hours, photos and phone number, as customers see them." },
   { title: "Who can change it", body: "Who has the logins, and how long a simple update takes." },
 ];
 
-// An example finding from a website check, used as the home hero's proof.
+// An example finding from a website check, used as the home hero’s proof.
 // Labelled "Example" on the page: it shows how a check reads, it is not a real customer.
 export const exampleCheck = {
   business: "Example café",
   findings: [
     { area: "Opening hours", found: "Site says closed Mondays; Google says open", fixed: "Matches everywhere" },
-    { area: "Winter menu", found: "Last year's menu and prices", fixed: "This week's menu is up" },
-    { area: "Contact form", found: "Messages don't arrive", fixed: "Sends to your inbox" },
+    { area: "Winter menu", found: "Last year’s menu and prices", fixed: "This week’s menu is up" },
+    { area: "Contact form", found: "Messages don’t arrive", fixed: "Sends to your inbox" },
     { area: "On a phone", found: "Text too small, menu cut off", fixed: "Built for phones first" },
   ],
 };

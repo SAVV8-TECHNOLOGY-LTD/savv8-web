@@ -9,33 +9,33 @@ type Props = {
 };
 
 /**
- * The pine contact panel that ends the home and sector pages. On phones the form comes
+ * The contact band that ends the home and sector pages. On phones the form comes
  * straight after the heading, so the "Book a free website check" jump lands near the
  * fields; "What happens next" follows it. From lg the heading and the steps share the
  * left column beside the form.
  */
 const CheckContact = ({ businessType, defaultType }: Props) => (
-  <section id="contact" className="scroll-mt-20 pb-24 md:pb-32" aria-labelledby="contact-title">
+  <section id="contact" className="scroll-mt-16 bg-sage py-16 text-ink md:py-24" aria-labelledby="contact-title">
     <div className="wrap">
-      <div className="on-dark grid gap-8 rounded-[32px] bg-pine p-5 text-white sm:gap-10 sm:p-10 lg:grid-cols-[0.85fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-16 lg:gap-y-10 lg:p-14">
+      <div className="grid gap-8 sm:gap-10 lg:grid-cols-[0.85fr_1.15fr] lg:grid-rows-[auto_1fr] lg:gap-x-16">
         <div className="lg:col-start-1 lg:row-start-1">
-          <h2 id="contact-title" className="display-2 max-w-[12ch]">
+          <h2 id="contact-title" className="display-1 !text-[clamp(2.7rem,1.8rem+2.6vw,4rem)]">
             See what your customers see.
           </h2>
-          <p className="lede mt-5 max-w-md text-pine-soft sm:mt-6">{websiteCheck.pitch} Free, and no hard sell.</p>
+          <p className="lede mt-5 max-w-md sm:mt-6">{websiteCheck.pitch} Free, and no hard sell.</p>
         </div>
 
-        <div className="min-w-0 rounded-[24px] bg-white p-5 text-ink [--focus:#040405] sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
+        <div className="min-w-0 rounded-[4px] bg-white p-5 sm:p-8 lg:col-start-2 lg:row-span-2 lg:row-start-1">
           <LeadForm key={defaultType ?? "none"} businessType={businessType} defaultType={defaultType} />
         </div>
 
         <div className="lg:col-start-1 lg:row-start-2 lg:flex lg:flex-col">
-          <h3 className="text-sm font-semibold text-white">What happens next</h3>
+          <h3 className="display-3">What happens next</h3>
           <ol className="mt-4 space-y-4">
             {websiteCheck.next.map((step, i) => (
-              <li key={step} className="grid grid-cols-[2rem_1fr] gap-3 text-pine-soft">
+              <li key={step} className="grid grid-cols-[2rem_1fr] gap-3">
                 <span
-                  className="grid h-8 w-8 place-items-center rounded-full bg-pine-raised font-display text-sm font-medium text-lime ring-1 ring-inset ring-pine-line"
+                  className="figure pt-0.5 text-[1.75rem]"
                   aria-hidden="true"
                 >
                   {i + 1}
@@ -45,16 +45,16 @@ const CheckContact = ({ businessType, defaultType }: Props) => (
             ))}
           </ol>
 
-          <p className="mt-10 text-pine-soft lg:mt-auto lg:pt-10">
+          <p className="mt-8">
             Prefer email?{" "}
-            <a className="font-semibold text-lime underline" href={`mailto:${contact.email}`}>
+            <a className="font-medium underline" href={`mailto:${contact.email}`}>
               {contact.email}
             </a>
             {contact.phone && (
               <>
                 <br />
                 Or call{" "}
-                <a className="font-semibold text-lime underline" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
+                <a className="font-medium underline" href={`tel:${contact.phone.replace(/\s/g, "")}`}>
                   {contact.phone}
                 </a>
               </>

@@ -1,5 +1,4 @@
 import { useSearchParams } from "react-router-dom";
-import { Mail, MapPin, Phone } from "lucide-react";
 import LeadForm from "@/components/LeadForm";
 import { contact, sectorBySlug, websiteCheck } from "@/content/site";
 
@@ -8,65 +7,43 @@ const Contact = () => {
   const sector = sectorBySlug(params.get("type"));
 
   return (
-  <div className="pt-[92px] pb-24 text-ink md:pt-28 md:pb-32">
-    <div className="wrap grid gap-6 lg:grid-cols-[0.9fr_1.1fr]">
-      <section
-        className="on-dark flex flex-col justify-between gap-12 rounded-[32px] bg-pine p-8 text-white sm:p-12"
-        aria-labelledby="contact-title"
-      >
-        <div>
-          <h1 id="contact-title" className="display-1 rise-text max-w-[9ch]">
-            Talk to Savv8
-          </h1>
-          <p className="lede rise mt-7 max-w-md text-pine-soft" style={{ ["--d" as string]: "120ms" }}>
-            Book a free website check, ask about packages, or tell us what's not working with your
-            current site.
+    <div className="bg-sage pt-[68px] text-ink lg:pt-20">
+      <div className="wrap grid gap-10 py-12 md:py-16 lg:grid-cols-[0.9fr_1.1fr] lg:gap-16">
+        <section aria-labelledby="contact-title">
+          <h1 id="contact-title" className="display-1 max-w-[7ch]">Talk to Savv8</h1>
+          <p className="lede mt-6 max-w-md">
+            Book a free website check, ask about packages, or tell us what’s not working with your current site.
           </p>
-        </div>
-        <ul className="space-y-5">
-          <li className="flex gap-4">
-            <Mail className="mt-1 h-5 w-5 shrink-0 text-lime" aria-hidden="true" />
-            <span>
-              <span className="block text-sm text-pine-soft">Email</span>
-              <a href={`mailto:${contact.email}`} className="font-display text-2xl font-medium text-white underline">
-                {contact.email}
-              </a>
-            </span>
-          </li>
-          <li className="flex gap-4">
-            <Phone className="mt-1 h-5 w-5 shrink-0 text-lime" aria-hidden="true" />
-            <span>
-              <span className="block text-sm text-pine-soft">Prefer a call?</span>
-              <span className="text-white">Leave your number in the form and we'll ring you.</span>
-            </span>
-          </li>
-          <li className="flex gap-4">
-            <MapPin className="mt-1 h-5 w-5 shrink-0 text-lime" aria-hidden="true" />
-            <span>
-              <span className="block text-sm text-pine-soft">Where we work</span>
-              <span className="text-white">
-                Based in {contact.area}, visiting businesses across the county.
-              </span>
-            </span>
-          </li>
-        </ul>
-        <p className="border-t border-pine-line pt-6 text-sm text-pine-soft">
-          Already a client? Use the change request form we sent you, or email us with your business name.
-        </p>
-      </section>
+          <dl className="mt-10 max-w-md space-y-5 border-t border-rule pt-6">
+            <div>
+              <dt className="font-medium">Email</dt>
+              <dd><a href={`mailto:${contact.email}`} className="display-3 underline">{contact.email}</a></dd>
+            </div>
+            <div>
+              <dt className="font-medium">Prefer a call?</dt>
+              <dd>Leave your number in the form and we’ll ring you.</dd>
+            </div>
+            <div>
+              <dt className="font-medium">Where we work</dt>
+              <dd>Based in {contact.area}, visiting businesses across the county.</dd>
+            </div>
+            <div>
+              <dt className="font-medium">Already a client?</dt>
+              <dd>Use the change request form we sent you, or email us with your business name.</dd>
+            </div>
+          </dl>
+        </section>
 
-      <section className="rounded-[32px] bg-white p-6 ring-1 ring-inset ring-border sm:p-10 lg:p-12" aria-labelledby="form-title">
-        <h2 id="form-title" className="display-3">Book a free website check</h2>
-        <p className="mt-3 max-w-lg text-stone">
-          {websiteCheck.pitch} Free, and no hard sell.
-        </p>
-        <div className="mt-8">
-          <LeadForm key={sector?.slug ?? "none"} defaultType={sector?.name} />
-        </div>
-      </section>
+        <section className="self-start rounded-[4px] bg-white p-5 sm:p-8 lg:p-10" aria-labelledby="form-title">
+          <h2 id="form-title" className="display-3">Book a free website check</h2>
+          <p className="mt-2 max-w-lg text-stone">{websiteCheck.pitch} Free, and no hard sell.</p>
+          <div className="mt-7">
+            <LeadForm key={sector?.slug ?? "none"} defaultType={sector?.name} />
+          </div>
+        </section>
+      </div>
     </div>
-  </div>
-);
+  );
 };
 
 export default Contact;

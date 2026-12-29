@@ -39,16 +39,16 @@ const Navbar = () => {
   return (
     <header
       className={`fixed inset-x-0 top-0 z-50 bg-white transition-shadow duration-300 ${
-        scrolled || open ? "shadow-[0_1px_0_rgba(4,4,5,0.08)]" : ""
+        scrolled || open ? "shadow-[0_1px_0_#b9c4bc]" : ""
       }`}
     >
       <a
         href="#main"
-        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-full focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
+        className="sr-only focus:not-sr-only focus:absolute focus:left-4 focus:top-3 focus:z-50 focus:rounded-[4px] focus:bg-ink focus:px-4 focus:py-2 focus:text-white"
       >
         Skip to content
       </a>
-      <nav className="wrap flex h-[68px] items-center justify-between gap-6 md:h-20" aria-label="Main">
+      <nav className="wrap flex h-[68px] items-center justify-between gap-6 lg:h-20" aria-label="Main">
         <Link to="/" className="shrink-0 rounded-md">
           <img src={wordmark} alt="Savv8 home" width={255} height={76} className="h-8 w-auto md:h-9" />
         </Link>
@@ -62,8 +62,8 @@ const Navbar = () => {
                 <Link
                   to={l.href}
                   aria-current={current ? "page" : undefined}
-                  className={`whitespace-nowrap rounded-full px-3 py-2 text-[15px] font-medium transition-colors xl:px-4 hover:bg-paper hover:text-ink ${
-                    current ? "text-ink underline decoration-malachite decoration-2" : "text-stone"
+                  className={`whitespace-nowrap rounded-[4px] px-3 py-2 text-[15px] font-medium text-ink transition-colors hover:bg-sage ${
+                    current ? "underline decoration-bottle decoration-1 !underline-offset-8" : ""
                   }`}
                 >
                   {l.label}
@@ -73,13 +73,13 @@ const Navbar = () => {
           })}
         </ul>
 
-        <Cta to={ctaHref} className="hidden lg:inline-flex">
+        <Cta to={ctaHref} variant="ink" className="hidden min-h-[44px] px-5 text-[15px] lg:inline-flex">
           {websiteCheck.cta}
         </Cta>
 
         <button
           type="button"
-          className="-mr-2 grid h-11 w-11 place-items-center rounded-full text-ink hover:bg-paper lg:hidden"
+          className="-mr-2 grid h-11 w-11 place-items-center rounded-[4px] text-ink hover:bg-paper lg:hidden"
           aria-expanded={open}
           aria-controls="mobile-menu"
           aria-label={open ? "Close menu" : "Open menu"}
@@ -97,14 +97,14 @@ const Navbar = () => {
                 <Link
                   to={l.href}
                   onClick={() => setOpen(false)}
-                  className="flex items-center justify-between border-b border-border py-4 font-display text-2xl font-medium tracking-[-0.02em] text-ink"
+                  className="flex items-center justify-between border-b border-border py-4 font-display text-[1.6rem] text-ink"
                 >
                   {l.label}
                 </Link>
               </li>
             ))}
             <li className="pt-5 pb-3">
-              <Cta to={ctaHref} onClick={() => setOpen(false)} className="w-full">
+              <Cta to={ctaHref} variant="ink" onClick={() => setOpen(false)} className="w-full">
                 {websiteCheck.cta}
               </Cta>
             </li>
