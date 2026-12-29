@@ -44,11 +44,11 @@ const MobileCheckBar = ({ after, until }: Props) => {
 
   return (
     <div
-      className={`fixed inset-x-0 bottom-0 z-40 border-t-2 border-ink bg-white px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 transition-[transform,visibility] duration-300 ease-out lg:hidden ${
+      className={`fixed inset-x-0 bottom-0 z-40 border-t border-rule bg-white px-5 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3 transition-[transform,visibility] duration-300 ease-out lg:hidden ${
         show ? "visible translate-y-0" : "invisible translate-y-full"
       }`}
     >
-      <Cta to={`#${until}`} className="w-full">
+      <Cta to={`#${until}`} variant="ink" className="w-full">
         {websiteCheck.cta}
       </Cta>
     </div>

@@ -24,7 +24,7 @@ const FixShop = () => {
   return (
     <div className="fix">
       <div>
-        <h3 className="fix-title">
+        <h3 className="display-3 fix-title">
           What a check might find <span className="tag">Example</span>
         </h3>
         <ul className="fix-list">

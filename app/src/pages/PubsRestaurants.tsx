@@ -6,6 +6,7 @@ import ExampleVenue from "@/components/ExampleVenue";
 import Faq from "@/components/Faq";
 import MobileCheckBar from "@/components/MobileCheckBar";
 import { HeroShop, TextUs, useExampleShop } from "@/components/shop/TextUs";
+import pubBar from "@/assets/photos/pub-bar.webp";
 import { pub } from "@/content/shops";
 import {
   bookingTools,
@@ -47,11 +48,11 @@ const PubsRestaurants = () => {
               <h1 id="hero-title" className="display-1 pub-title">
                 Your website, kept as current as your specials board.
               </h1>
-              <p className="lede mt-6 max-w-[33rem] font-medium">
+              <p className="lede mt-6 max-w-[31rem]">
                 Savv8 builds, hosts and updates websites for independent pubs, bars and restaurants in{" "}
                 {contact.area}. One fixed monthly fee, from £{fromPrice} a month.
               </p>
-              <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+              <div className="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap">
                 <Cta to="#contact">{websiteCheck.cta}</Cta>
                 <Cta to="#packages" variant="outline">See packages</Cta>
               </div>
@@ -65,69 +66,74 @@ const PubsRestaurants = () => {
         <TextUs example={example} />
       </section>
 
-      <section id="problems" className="scroll-mt-16 bg-marigold py-20 md:py-28" aria-labelledby="problems-title">
-        <div className="wrap">
-          <h2 id="problems-title" className="display-2 max-w-[24ch]">
-            When the website is old or broken, they book somewhere else.
-          </h2>
-          <p className="lede mt-5 font-medium">Customers check you online before they visit. Sound familiar?</p>
-          <ul className="notes">
-            {problems.map((p) => (
-              <li key={p}>{p}</li>
-            ))}
-          </ul>
+      <section id="problems" className="scroll-mt-16 py-20 md:py-28" aria-labelledby="problems-title">
+        <div className="wrap grid items-center gap-12 lg:grid-cols-[0.75fr_1fr] lg:gap-24">
+          <img
+            src={pubBar}
+            alt="Customers sitting at a traditional wooden bar"
+            width={1100}
+            height={1650}
+            loading="lazy"
+            className="order-last aspect-[4/5] w-full object-cover object-bottom lg:order-none"
+          />
+          <div>
+            <h2 id="problems-title" className="display-2 max-w-[18ch]">
+              When the website is old or broken, they book somewhere else.
+            </h2>
+            <p className="lede mt-5 text-stone">Customers check you online before they visit. Sound familiar?</p>
+            <ul className="mt-9 border-t border-rule">
+              {problems.map((p) => (
+                <li key={p} className="display-3 border-b border-rule py-5">{p}</li>
+              ))}
+            </ul>
+          </div>
         </div>
       </section>
 
-      <section id="how-it-works" className="scroll-mt-16 py-20 md:py-28" aria-labelledby="how-title">
-        <div className="wrap grid gap-12 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
-          <div className="lg:sticky lg:top-28 lg:self-start">
-            <h2 id="how-title" className="display-2 max-w-[12ch]">From signed to live in about a week.</h2>
-            <p className="lede mt-5 max-w-md text-stone">
+      <section id="how-it-works" className="scroll-mt-16 bg-sage py-20 md:py-28" aria-labelledby="how-title">
+        <div className="wrap">
+          <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
+            <h2 id="how-title" className="display-2 max-w-[15ch]">From signed to live in about a week.</h2>
+            <p className="lede max-w-md text-stone">
               No briefs, no jargon, no logins to remember. You tell us about your venue, we do the rest.
             </p>
           </div>
-          <ol className="border-t-[3px] border-ink">
+          <ol className="mt-14 grid gap-x-10 gap-y-10 sm:grid-cols-2 lg:grid-cols-4">
             {steps.map((s, i) => (
-              <li key={s.title} className="grid grid-cols-[4rem_1fr] items-center gap-x-4 border-b-[3px] border-ink py-6 sm:grid-cols-[8rem_1fr] md:py-8">
-                <span className="font-display text-[4.5rem] leading-[0.8] sm:text-[7rem]" style={{ fontWeight: 900, fontStretch: "110%" }} aria-hidden="true">
-                  {i + 1}
-                </span>
-                <div>
-                  <h3 className="display-3">
-                    <span className="sr-only">Step {i + 1}: </span>
-                    {s.title}
-                  </h3>
-                  <p className="mt-2 max-w-lg text-[17px] text-stone">{s.body}</p>
-                </div>
+              <li key={s.title} className="border-t border-rule pt-6">
+                <span className="figure text-[3.5rem]" aria-hidden="true">{i + 1}</span>
+                <h3 className="display-3 mt-5">
+                  <span className="sr-only">Step {i + 1}: </span>
+                  {s.title}
+                </h3>
+                <p className="mt-2 text-stone">{s.body}</p>
               </li>
             ))}
           </ol>
         </div>
       </section>
 
-      <section id="calendar" className="scroll-mt-16 bg-malachite pt-20 md:pt-28" aria-labelledby="calendar-title">
+      <section id="calendar" className="scroll-mt-16 py-20 md:py-28" aria-labelledby="calendar-title">
         <div className="wrap">
           <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
             <h2 id="calendar-title" className="display-2 max-w-[16ch]">We plan your year before the busy dates arrive.</h2>
-            <p className="lede max-w-md font-medium">
+            <p className="lede max-w-md text-stone">
               Your site is ready for every big weekend because we remind you before it, not after.
             </p>
           </div>
-          <ol className="boards">
+          <ol className="year">
             {calendar.map((c, i) => (
               <li key={c.month} aria-current={i === nextUp ? "date" : undefined}>
-                <span className="boards-month">{c.month}</span>
-                <span className="boards-note">{c.note}</span>
-                {i === nextUp && <span className="boards-next">Next up</span>}
+                <span className="year-month">{c.month}</span>
+                <span className="year-note">{c.note}</span>
+                {i === nextUp && <span className="year-next">Next up</span>}
               </li>
             ))}
           </ol>
         </div>
-        <div className="pavement" />
       </section>
 
-      <section id="packages" className="on-dark scroll-mt-16 bg-ink py-20 text-white md:py-28" aria-labelledby="packages-title">
+      <section id="packages" className="on-dark scroll-mt-16 bg-bottle py-20 text-white md:py-28" aria-labelledby="packages-title">
         <div className="wrap">
           <div className="grid gap-5 lg:grid-cols-[1.2fr_1fr] lg:items-end lg:gap-16">
             <h2 id="packages-title" className="display-2 max-w-[15ch]">One fixed monthly fee. No surprise invoices.</h2>
@@ -143,21 +149,21 @@ const PubsRestaurants = () => {
                 <article
                   key={p.name}
                   aria-labelledby={`pkg-${p.name}`}
-                  className={`flex flex-col rounded-[14px] p-7 md:p-8 ${hi ? "bg-malachite text-ink [--focus:#040405]" : "border-[3px] border-white"}`}
+                  className={`flex flex-col rounded-[4px] p-7 md:p-9 ${hi ? "bg-white text-ink [--focus:#12332a]" : "border border-white/35"}`}
                 >
                   <div className="flex min-h-8 flex-wrap items-center justify-between gap-x-3 gap-y-2">
                     <h3 id={`pkg-${p.name}`} className="display-3">{p.name}</h3>
-                    {hi && <span className="rounded-[6px] bg-ink px-2.5 py-1 text-sm font-semibold text-white">Best for most venues</span>}
+                    {hi && <span className="rounded-[3px] bg-malachite px-2.5 py-1 text-sm font-medium text-ink">Best for most venues</span>}
                   </div>
                   <p className="mt-6 flex flex-wrap items-end gap-3">
-                    <span className="font-display text-[5.25rem] leading-[0.78]" style={{ fontWeight: 900, fontStretch: "88%" }}>£{p.price}</span>
-                    <span className="whitespace-nowrap font-semibold">a month</span>
+                    <span className="figure text-[4.75rem]">£{p.price}</span>
+                    <span className="whitespace-nowrap pb-1">a month</span>
                   </p>
-                  <p className="mt-6 text-[17px]">{p.summary}</p>
-                  <ul className={`mt-6 flex-1 space-y-3 border-t-2 pt-6 ${hi ? "border-ink" : "border-white"}`}>
+                  <p className="mt-6">{p.summary}</p>
+                  <ul className={`mt-6 flex-1 space-y-3 border-t pt-6 ${hi ? "border-rule" : "border-white/35"}`}>
                     {[p.changes, ...p.features].map((f, i) => (
-                      <li key={f} className={`flex gap-3 ${i === 0 ? "font-semibold" : ""}`}>
-                        <Check className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={3} aria-hidden="true" />
+                      <li key={f} className={`flex gap-3 ${i === 0 ? "font-medium" : ""}`}>
+                        <Check className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
                         {f}
                       </li>
                     ))}
@@ -178,19 +184,19 @@ const PubsRestaurants = () => {
           </div>
 
           {/* Quoted tier: kept below the three packages, which stay the main offer */}
-          <article aria-labelledby="pkg-custom" className="mt-14 grid gap-8 border-t-[3px] border-white pt-10 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
+          <article aria-labelledby="pkg-custom" className="mt-14 grid gap-8 border-t border-white/35 pt-12 lg:grid-cols-[1fr_1.2fr] lg:gap-16">
             <div>
               <h3 id="pkg-custom" className="display-2">
                 {customTier.name}: <span className="lowercase">{customTier.price}</span>
               </h3>
-              <p className="mt-4 max-w-md text-[17px]">{customTier.summary}</p>
-              <p className="mt-2 max-w-md text-[17px]">{customTier.pricing}</p>
+              <p className="mt-4 max-w-md text-base">{customTier.summary}</p>
+              <p className="mt-2 max-w-md text-base">{customTier.pricing}</p>
               <Cta to="#contact" variant="outline" className="mt-7">{customTier.cta}</Cta>
             </div>
-            <ul className="grid content-start gap-3.5 text-[17px]">
+            <ul className="grid content-start gap-3.5 text-base">
               {customTier.features.map((f) => (
                 <li key={f} className="flex gap-3">
-                  <Check className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={3} aria-hidden="true" />
+                  <Check className="mt-0.5 h-5 w-5 shrink-0" strokeWidth={2} aria-hidden="true" />
                   {f}
                 </li>
               ))}
@@ -203,15 +209,15 @@ const PubsRestaurants = () => {
         <div className="wrap grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-16">
           <h2 id="compare-title" className="display-2 max-w-[13ch]">Not a <span className="whitespace-nowrap">one-off</span> build that goes out of date.</h2>
           {/* Phones: one row per comparison, Savv8 answer highlighted */}
-          <dl className="grid gap-3 sm:hidden">
+          <dl className="border-b border-rule sm:hidden">
             {comparison.map((r) => (
-              <div key={r.label} className="rounded-[10px] bg-paper p-5">
-                <dt className="text-lg font-semibold">{r.label}</dt>
+              <div key={r.label} className="border-t border-rule py-5">
+                <dt className="font-display text-xl">{r.label}</dt>
                 <dd className="mt-3 text-sm text-stone">
-                  <span className="font-medium text-ink/70">Typical agency: </span>
+                  <span className="font-medium">Typical agency: </span>
                   {r.agency}
                 </dd>
-                <dd className="mt-2 rounded-[6px] bg-malachite px-3 py-2 font-semibold">
+                <dd className="mt-2 rounded-[3px] bg-sage px-3 py-2 font-medium">
                   <span className="sr-only">Savv8: </span>
                   {r.savv8}
                 </dd>
@@ -229,31 +235,26 @@ const PubsRestaurants = () => {
                   <th scope="col" className="pb-4 pr-4 font-medium text-stone">A typical web agency</th>
                   <th
                     scope="col"
-                    className="rounded-t-[10px] bg-malachite px-5 pb-4 pt-5 text-xl font-semibold"
+                    className="bg-sage px-6 pb-4 pt-5 font-display text-2xl font-normal"
                   >
                     Savv8
                   </th>
                 </tr>
               </thead>
               <tbody>
-                {comparison.map((r, i) => {
-                  const last = i === comparison.length - 1;
-                  return (
+                {comparison.map((r) => (
                     <tr key={r.label}>
-                      <th scope="row" className="border-t border-ink py-5 pr-4 align-top font-medium">
+                      <th scope="row" className="border-t border-rule py-5 pr-4 align-top font-medium">
                         {r.label}
                       </th>
-                      <td className="border-t border-ink py-5 pr-4 align-top text-stone">{r.agency}</td>
+                      <td className="border-t border-rule py-5 pr-4 align-top text-stone">{r.agency}</td>
                       <td
-                        className={`border-t border-ink bg-malachite px-5 py-5 align-top font-semibold ${
-                          last ? "rounded-b-[10px]" : ""
-                        }`}
+                        className="border-t border-rule bg-sage px-6 py-5 align-top font-medium"
                       >
                         {r.savv8}
                       </td>
                     </tr>
-                  );
-                })}
+                ))}
               </tbody>
             </table>
           </div>
@@ -261,7 +262,7 @@ const PubsRestaurants = () => {
       </section>
 
       {/* What a site includes, with an honest note where case studies will go */}
-      <section className="bg-blush py-20 md:py-28" aria-labelledby="work-title">
+      <section className="bg-sage py-20 md:py-28" aria-labelledby="work-title">
         <div className="wrap grid items-center gap-14 lg:grid-cols-[1fr_1.1fr] lg:gap-20">
           <ExampleVenue />
           <div>
@@ -270,11 +271,11 @@ const PubsRestaurants = () => {
               Are you open? What’s on the menu? Can I book? Every Savv8 site answers those first, and works
               properly on a phone.
             </p>
-            <h3 className="mt-8 font-semibold">Works with the booking tools venues already use</h3>
-            <p className="mt-1 text-[17px]">{bookingTools.slice(0, -1).join(", ")}, or a simple enquiry form.</p>
-            <div className="mt-8 border-t-[3px] border-ink pt-5">
-              <h3 className="font-semibold">Case studies coming soon</h3>
-              <p className="mt-1 max-w-lg text-[17px]">
+            <h3 className="mt-8 font-medium">Works with the booking tools venues already use</h3>
+            <p className="mt-1 text-base">{bookingTools.slice(0, -1).join(", ")}, or a simple enquiry form.</p>
+            <div className="mt-8 border-t border-rule pt-6">
+              <h3 className="font-medium">Case studies coming soon</h3>
+              <p className="mt-1 max-w-lg text-base">
                 Savv8 is new. We’ll show real venues here, with their permission, once their sites are live. Until
                 then, the free website check is the best way to see how we work.
               </p>

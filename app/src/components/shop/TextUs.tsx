@@ -45,7 +45,7 @@ export const HeroShop = ({ example, paint }: { example: Example; paint: "cafe" |
     paint={paint}
     name={example.name}
     changed={example.changed}
-    shutter
+    opens
     label={`A drawing of an example shop called ${example.name.trim() || example.shop.name}. Its window is its website, with opening hours, a menu and a button.`}
   />
 );

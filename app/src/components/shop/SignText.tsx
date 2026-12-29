@@ -1,12 +1,10 @@
 import { useLayoutEffect, useRef } from "react";
 
-const MIN = 50;
-const MAX = 150;
+/** Widest letter spacing, in em. Short names are spaced out; long ones close up, then shrink. */
+const OPEN = 0.2;
+const TIGHT = 0.01;
 
-/**
- * Lettering that stretches to fill its sign, the way a signwriter would fit a name to a board.
- * The typeface runs from 50% to 150% wide; a name too long even at 50% is made smaller.
- */
+/** Lettering spaced to fill its sign, the way a signwriter sets out a name on a fascia. */
 const SignText = ({ children, className = "" }: { children: string; className?: string }) => {
   const box = useRef<HTMLSpanElement>(null);
   const text = useRef<HTMLSpanElement>(null);
@@ -16,19 +14,26 @@ const SignText = ({ children, className = "" }: { children: string; className?: 
     const t = text.current;
     if (!b || !t) return;
 
+    const space = (em: number) => {
+      t.style.letterSpacing = `${em}em`;
+      // Letter spacing also falls after the last letter; take it off so the name sits in the middle.
+      t.style.marginRight = `${-em}em`;
+    };
     const fit = () => {
       const room = b.clientWidth;
       if (!room) return;
       t.style.fontSize = "";
-      let lo = MIN;
-      let hi = MAX;
-      for (let i = 0; i < 7; i++) {
+      space(OPEN);
+      if (t.offsetWidth <= room) return;
+      let lo = TIGHT;
+      let hi = OPEN;
+      for (let i = 0; i < 6; i++) {
         const mid = (lo + hi) / 2;
-        t.style.fontStretch = `${mid}%`;
+        space(mid);
         if (t.offsetWidth > room) hi = mid;
         else lo = mid;
       }
-      t.style.fontStretch = `${Math.floor(lo)}%`;
+      space(lo);
       if (t.offsetWidth > room) t.style.fontSize = `${Math.floor((room / t.offsetWidth) * 100)}%`;
     };
 

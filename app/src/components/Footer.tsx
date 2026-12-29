@@ -13,7 +13,7 @@ const Footer = () => {
   const linkCls = "hover:underline";
 
   return (
-    <footer className="on-dark bg-ink text-white">
+    <footer className="on-dark bg-[#0B231D] text-white">
       <div className="pt-16">
         <NightStreet />
       </div>
@@ -27,14 +27,14 @@ const Footer = () => {
             <Cta to={ctaHref} variant="primary">
               {websiteCheck.cta}
             </Cta>
-            <a href={`mailto:${contact.email}`} className="font-semibold underline">
+            <a href={`mailto:${contact.email}`} className="font-medium underline">
               {contact.email}
             </a>
           </div>
         </div>
 
         <nav aria-label="Savv8">
-          <h2 className="font-semibold">Savv8</h2>
+          <h2 className="font-medium">Savv8</h2>
           <ul className="mt-4 space-y-3">
             <li><Link to="/#sectors" className={linkCls}>Who we help</Link></li>
             <li><Link to="/#how-it-works" className={linkCls}>How it works</Link></li>
@@ -45,7 +45,7 @@ const Footer = () => {
         </nav>
 
         <nav aria-label="Legal">
-          <h2 className="font-semibold">Legal</h2>
+          <h2 className="font-medium">Legal</h2>
           <ul className="mt-4 space-y-3">
             <li><Link to="/privacy-policy" className={linkCls}>Privacy policy</Link></li>
             <li><Link to="/terms-of-service" className={linkCls}>Terms</Link></li>
@@ -53,7 +53,7 @@ const Footer = () => {
           </ul>
         </nav>
       </div>
-      <div className="border-t border-white/30">
+      <div className="border-t border-white/20">
         <div className="wrap flex flex-col gap-2 py-6 text-sm sm:flex-row sm:justify-between">
           <p>© {year} {company.name}. Registered in England and Wales, company number {company.number}. All rights reserved.</p>
           <p>Based in {contact.area}, working with businesses across the county.</p>

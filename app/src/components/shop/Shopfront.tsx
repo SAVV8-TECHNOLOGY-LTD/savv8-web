@@ -1,4 +1,6 @@
 import type { Shop, Slot } from "@/content/shops";
+import cafeOwner from "@/assets/photos/cafe-owner.webp";
+import pintFireside from "@/assets/photos/pint-fireside.webp";
 import SignText from "./SignText";
 
 /** What can be wrong with an old website. Matches the findings in exampleCheck. */
@@ -11,11 +13,14 @@ type Props = {
   name?: string;
   changed?: ReadonlySet<Slot>;
   faults?: ReadonlySet<Fault>;
-  /** Start with the shutter down and roll it up. */
-  shutter?: boolean;
+  /** Start with the lights off and the door sign on "Closed", then open up. */
+  opens?: boolean;
   /** Said to screen readers in place of the drawing. */
   label: string;
 };
+
+/** The picture on each example website. */
+const photos = { cafe: cafeOwner, pub: pintFireside };
 
 const none: ReadonlySet<never> = new Set<never>();
 
@@ -24,7 +29,7 @@ const none: ReadonlySet<never> = new Set<never>();
  * the poster and the board outside change with it. Purely a picture: the controls that
  * drive it sit outside, and screen readers get `label`.
  */
-const Shopfront = ({ shop, paint, name, changed = none, faults = none, shutter, label }: Props) => {
+const Shopfront = ({ shop, paint, name, changed = none, faults = none, opens, label }: Props) => {
   const at = (slot: Slot) => (changed.has(slot) ? 1 : 0);
   const sign = name?.trim() || shop.name;
   const tired = faults.size > 0;
@@ -37,64 +42,76 @@ const Shopfront = ({ shop, paint, name, changed = none, faults = none, shutter, 
   const fresh = (slot: Slot) => (changed.has(slot) ? "fresh" : undefined);
 
   return (
-    <div className="shop" data-paint={paint} data-tired={tired || undefined} role="img" aria-label={label}>
+    <div className="shop" data-paint={paint} data-tired={tired || undefined} data-opens={opens || undefined} role="img" aria-label={label}>
       <div className="shop-in" aria-hidden="true">
-        <div className="shop-roof">
-          <i /><i /><i />
+        <div className="shop-up">
+          <i className="sash" /><i className="sash" /><i className="sash" />
         </div>
+        <div className="shop-cornice" />
         <div className="shop-sign">
           <SignText>{sign}</SignText>
         </div>
-        <div className="shop-awning" />
 
         <div className="shop-front">
-          <div className="shop-window">
-            <div className="site" data-cramped={faults.has("phone") || undefined}>
-              <div className="site-bar">
-                <b>{sign}</b>
-                <span>Menu</span>
+          <i className="pilaster" />
+          <div className="shop-bay">
+            <div className="shop-window">
+              <div className="site" data-cramped={faults.has("phone") || undefined}>
+                <div className="site-bar">
+                  <b>{sign}</b>
+                  <span>Menu</span>
+                </div>
+                <div className="site-top">
+                  <div>
+                    <p className="site-title">{shop.title}</p>
+                    <p className="site-hours" key={hours} data-bad={faults.has("hours") || undefined}>
+                      <em className={fresh("hours")}>{hours}</em>
+                    </p>
+                  </div>
+                  <img src={photos[paint]} alt="" />
+                </div>
+                <div className="site-menu" key={String(at("menu")) + faults.has("menu")} data-bad={faults.has("menu") || undefined}>
+                  <p>
+                    <em className={fresh("menu")}>{faults.has("menu") ? "Last year’s menu" : shop.menuTitle[at("menu")]}</em>
+                  </p>
+                  <ul>
+                    {items.map((i) => (
+                      <li key={i.name}>
+                        <span>{i.name}</span>
+                        <span>{i.price}</span>
+                      </li>
+                    ))}
+                  </ul>
+                </div>
+                <div className="site-foot">
+                  <p className="site-news" key={news}>
+                    <em className={fresh("news")}>{news}</em>
+                  </p>
+                  <span className="site-button" data-bad={faults.has("form") || undefined}>
+                    {faults.has("form") ? "Error: not sent" : shop.button}
+                  </span>
+                </div>
               </div>
-              <p className="site-title">{shop.title}</p>
-              <p className="site-hours" key={hours} data-bad={faults.has("hours") || undefined}>
-                <em className={fresh("hours")}>{hours}</em>
-              </p>
-              <div className="site-menu" key={String(at("menu")) + faults.has("menu")} data-bad={faults.has("menu") || undefined}>
-                <p>
-                  <em className={fresh("menu")}>{faults.has("menu") ? "Last year’s menu" : shop.menuTitle[at("menu")]}</em>
-                </p>
-                <ul>
-                  {items.map((i) => (
-                    <li key={i.name}>
-                      <span>{i.name}</span>
-                      <span>{i.price}</span>
-                    </li>
-                  ))}
-                </ul>
-              </div>
-              <p className="site-news" key={news}>
-                <em className={fresh("news")}>{news}</em>
-              </p>
-              <span className="site-button" data-bad={faults.has("form") || undefined}>
-                {faults.has("form") ? "Error: not sent" : shop.button}
-              </span>
+            </div>
+            <div className="shop-stall">
+              <i /><i /><i />
             </div>
           </div>
-
-          <div className="shop-door">
-            <div className="shop-glass">
-              <div className="shop-hanger" key={door}>
-                <span>{door}</span>
+          <i className="pilaster" />
+          <div className="shop-entry">
+            <div className="shop-fanlight">8</div>
+            <div className="shop-door">
+              <div className="shop-glass">
+                <div className="shop-hanger" key={door} data-turns={(opens && !changed.has("hours")) || undefined}>
+                  <span>{door}</span>
+                </div>
+                {changed.has("news") && <div className="shop-poster">{shop.news[1]}</div>}
               </div>
-              {changed.has("news") && <div className="shop-poster">{shop.news[1]}</div>}
+              <i className="shop-panel" />
+              <i className="shop-knob" />
             </div>
-            <i className="shop-handle" />
           </div>
-
-          {shutter && (
-            <div className="shop-shutter">
-              <span>Back in 5 mins</span>
-            </div>
-          )}
+          <i className="pilaster" />
         </div>
 
         <div className="shop-step" />

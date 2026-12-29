@@ -7,8 +7,8 @@ import pintFireside from "@/assets/photos/pint-fireside.webp";
  */
 const ExampleVenue = () => (
   <figure className="mx-auto w-full max-w-[320px]">
-    <div className="rounded-[44px] bg-ink p-2.5 shadow-float">
-      <div className="overflow-hidden rounded-[36px] bg-white">
+    <div className="rounded-[40px] bg-ink p-[7px] shadow-float">
+      <div className="overflow-hidden rounded-[33px] bg-white">
         <div className="relative">
           <img
             src={pintFireside}
@@ -29,13 +29,13 @@ const ExampleVenue = () => (
             Open today, 12 till 11
           </p>
           <div className="grid grid-cols-2 gap-2">
-            <span className="rounded-[8px] bg-malachite py-2.5 text-center font-semibold">Book a table</span>
-            <span className="rounded-[8px] bg-paper py-2.5 text-center font-semibold">See menus</span>
+            <span className="rounded-[3px] bg-bottle py-2.5 text-center font-medium text-white">Book a table</span>
+            <span className="rounded-[3px] bg-paper py-2.5 text-center font-medium">See menus</span>
           </div>
-          <div className="rounded-[10px] bg-paper p-3">
+          <div className="rounded-[3px] bg-paper p-3">
             <p className="flex items-center gap-2 font-semibold">
               <CalendarDays className="h-4 w-4 text-malachite-deep" aria-hidden="true" />
-              What's on
+              What’s on
             </p>
             <ul className="mt-2 space-y-1.5 text-stone">
               <li className="flex justify-between"><span>Quiz night</span><span>Thu 8pm</span></li>

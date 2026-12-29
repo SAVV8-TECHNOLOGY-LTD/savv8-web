@@ -15,7 +15,7 @@ const endpoint =
 type Status = "idle" | "sending" | "sent" | "mailto" | "error";
 
 const inputCls =
-  "mt-2 rounded-[8px] border-transparent bg-white text-base text-ink shadow-[inset_0_0_0_1px_rgba(4,4,5,0.55)] transition-shadow hover:shadow-[inset_0_0_0_1px_#040405] focus-visible:bg-white focus-visible:shadow-[inset_0_0_0_2px_#040405] focus-visible:ring-0 focus-visible:ring-offset-0 md:text-base";
+  "mt-2 rounded-[4px] border-transparent bg-white text-base text-ink shadow-[inset_0_0_0_1px_rgba(4,4,5,0.55)] transition-shadow hover:shadow-[inset_0_0_0_1px_#040405] focus-visible:bg-white focus-visible:shadow-[inset_0_0_0_2px_#040405] focus-visible:ring-0 focus-visible:ring-offset-0 md:text-base";
 
 type Field = {
   id: "venue" | "name" | "phone" | "email" | "website";
@@ -180,7 +180,7 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
 
   if (status === "sent") {
     return (
-      <div role="status" className="rounded-[10px] bg-malachite p-8 text-ink">
+      <div role="status" className="rounded-[4px] bg-malachite p-8 text-ink">
         <p className="display-3">Request sent</p>
         <p className="mt-2 text-ink">
           {contact.replyPromise || "We’ll be in touch to arrange your free website check."}
@@ -191,7 +191,7 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
 
   if (status === "mailto") {
     return (
-      <div role="status" className="rounded-[10px] bg-paper p-8 text-ink">
+      <div role="status" className="rounded-[4px] bg-paper p-8 text-ink">
         <p className="display-3">Check your email app</p>
         <p className="mt-2 text-stone">
           A message to us should have opened with your details filled in. Press send there to book your check.
@@ -314,7 +314,7 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
         <Textarea id="message" name="message" rows={4} className={inputCls + " py-3"} />
       </div>
       {Object.keys(errors).length > 1 && (
-        <p role="alert" className="rounded-[8px] bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
+        <p role="alert" className="rounded-[4px] bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
           Check these before we can book your check:{" "}
           {Object.keys(errors)
             .map((k) => names[k] ?? k)
@@ -332,7 +332,7 @@ const LeadForm = ({ businessType, defaultType }: Props) => {
         </p>
       </div>
       {status === "error" && (
-        <p role="alert" className="rounded-[8px] bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
+        <p role="alert" className="rounded-[4px] bg-alert-tint px-4 py-3 text-sm font-medium text-alert sm:col-span-2">
           Your request didn’t send. Check your connection and try again, or email {contact.email}.
         </p>
       )}
